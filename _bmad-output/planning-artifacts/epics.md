@@ -2,6 +2,7 @@
 stepsCompleted:
   - "step-01-requirements-extracted"
   - "step-02-epics-approved"
+  - "step-03-stories-created"
 inputDocuments:
   - "_bmad-output/planning-artifacts/prd.md"
   - "_bmad-output/planning-artifacts/architecture.md"
@@ -14,6 +15,8 @@ inputDocuments:
 ## Overview
 
 This document provides the complete epic and story breakdown for ios, decomposing the requirements from the PRD, UX Design if it exists, and Architecture requirements into implementable stories.
+
+Epic 1 through Epic 6 have been decomposed into ready-for-dev implementation artifacts under `_bmad-output/implementation-artifacts/`. The master epic sections below link each story summary to its canonical ready-for-dev story file rather than duplicating the full story body inline.
 
 ## Requirements Inventory
 
@@ -256,11 +259,57 @@ Users can manage predefined and custom agents, choose local vs remote AI behavio
 Users can understand plan limits, upgrade for more advanced workflows, and unlock more accounts, stronger AI, and more agents/tools.
 **FRs covered:** FR1, FR27, FR59, FR60, FR61, FR62
 
+## Ready-for-Dev Story Artifact Index
+
+| Story | Status | Canonical story file |
+| --- | --- | --- |
+| Story 1.1: Create the multiplatform app shell | ready-for-dev | [_bmad-output/implementation-artifacts/1-1-create-multiplatform-app-shell.md](../implementation-artifacts/1-1-create-multiplatform-app-shell.md) |
+| Story 1.2: Establish the local app architecture foundation | ready-for-dev | [_bmad-output/implementation-artifacts/1-2-establish-local-app-architecture-foundation.md](../implementation-artifacts/1-2-establish-local-app-architecture-foundation.md) |
+| Story 1.3: Connect an IMAP account during onboarding | ready-for-dev | [_bmad-output/implementation-artifacts/1-3-connect-imap-account-during-onboarding.md](../implementation-artifacts/1-3-connect-imap-account-during-onboarding.md) |
+| Story 1.4: Connect a Gmail account during onboarding | ready-for-dev | [_bmad-output/implementation-artifacts/1-4-connect-gmail-account-during-onboarding.md](../implementation-artifacts/1-4-connect-gmail-account-during-onboarding.md) |
+| Story 1.5: Connect an Outlook account during onboarding | ready-for-dev | [_bmad-output/implementation-artifacts/1-5-connect-outlook-account-during-onboarding.md](../implementation-artifacts/1-5-connect-outlook-account-during-onboarding.md) |
+| Story 1.6: Enforce free-tier account limits during account setup | ready-for-dev | [_bmad-output/implementation-artifacts/1-6-enforce-free-tier-account-limits-during-account-setup.md](../implementation-artifacts/1-6-enforce-free-tier-account-limits-during-account-setup.md) |
+| Story 1.7: Accept suggested starter agents and finish onboarding | ready-for-dev | [_bmad-output/implementation-artifacts/1-7-accept-suggested-starter-agents-and-finish-onboarding.md](../implementation-artifacts/1-7-accept-suggested-starter-agents-and-finish-onboarding.md) |
+| Story 1.8: Show the first triaged inbox on iPhone | ready-for-dev | [_bmad-output/implementation-artifacts/1-8-show-first-triaged-inbox-on-iphone.md](../implementation-artifacts/1-8-show-first-triaged-inbox-on-iphone.md) |
+| Story 1.9: Show the triaged inbox on Mac with native multi-column layout | ready-for-dev | [_bmad-output/implementation-artifacts/1-9-show-triaged-inbox-on-mac-with-native-multi-column-layout.md](../implementation-artifacts/1-9-show-triaged-inbox-on-mac-with-native-multi-column-layout.md) |
+| Story 1.10: Support offline-ready local inbox access and local notifications | ready-for-dev | [_bmad-output/implementation-artifacts/1-10-support-offline-ready-local-inbox-access-and-local-notifications.md](../implementation-artifacts/1-10-support-offline-ready-local-inbox-access-and-local-notifications.md) |
+| Story 2.1: Show the triage dashboard and category summary on iPhone and Mac | ready-for-dev | [_bmad-output/implementation-artifacts/2-1-triage-dashboard-and-category-summary.md](../implementation-artifacts/2-1-triage-dashboard-and-category-summary.md) |
+| Story 2.2: Open a category and review its email list on iPhone and Mac | ready-for-dev | [_bmad-output/implementation-artifacts/2-2-category-detail-and-drill-in.md](../implementation-artifacts/2-2-category-detail-and-drill-in.md) |
+| Story 2.3: Open and read an email detail view on iPhone and Mac | ready-for-dev | [_bmad-output/implementation-artifacts/2-3-email-detail-reading-surface.md](../implementation-artifacts/2-3-email-detail-reading-surface.md) |
+| Story 2.4: Reclassify a miscategorized email and confirm the correction | ready-for-dev | [_bmad-output/implementation-artifacts/2-4-quick-recategorization-and-correction.md](../implementation-artifacts/2-4-quick-recategorization-and-correction.md) |
+| Story 2.5: Move through priority email first in a focused triage flow | ready-for-dev | [_bmad-output/implementation-artifacts/2-5-priority-first-triage-pass.md](../implementation-artifacts/2-5-priority-first-triage-pass.md) |
+| Story 2.6: Preserve triage clarity through offline, empty, and edge-state behavior | ready-for-dev | [_bmad-output/implementation-artifacts/2-6-triage-polish-offline-and-edge-states.md](../implementation-artifacts/2-6-triage-polish-offline-and-edge-states.md) |
+| Story 3.1: Open compose and reply surfaces from triage and email detail | ready-for-dev | [_bmad-output/implementation-artifacts/3-1-compose-and-reply-entry-surfaces.md](../implementation-artifacts/3-1-compose-and-reply-entry-surfaces.md) |
+| Story 3.2: Send email only with explicit user permission and clear confirmation | ready-for-dev | [_bmad-output/implementation-artifacts/3-2-safe-send-with-explicit-permission.md](../implementation-artifacts/3-2-safe-send-with-explicit-permission.md) |
+| Story 3.3: Attach files and photos while composing or replying | ready-for-dev | [_bmad-output/implementation-artifacts/3-3-file-and-photo-attachments.md](../implementation-artifacts/3-3-file-and-photo-attachments.md) |
+| Story 3.4: Generate and review AI-assisted draft replies | ready-for-dev | [_bmad-output/implementation-artifacts/3-4-ai-assisted-draft-replies.md](../implementation-artifacts/3-4-ai-assisted-draft-replies.md) |
+| Story 3.5: Preserve trust through compose, send, and recovery edge states | ready-for-dev | [_bmad-output/implementation-artifacts/3-5-compose-send-polish-and-recovery.md](../implementation-artifacts/3-5-compose-send-polish-and-recovery.md) |
+| Story 4.1: Show why an email is here and what action path led to it | ready-for-dev | [_bmad-output/implementation-artifacts/4-1-explanation-and-action-provenance.md](../implementation-artifacts/4-1-explanation-and-action-provenance.md) |
+| Story 4.2: Turn user corrections into structured learning signals | ready-for-dev | [_bmad-output/implementation-artifacts/4-2-correction-learning-signals.md](../implementation-artifacts/4-2-correction-learning-signals.md) |
+| Story 4.3: Review a timeline of AI and user-directed actions | ready-for-dev | [_bmad-output/implementation-artifacts/4-3-audit-log-timeline.md](../implementation-artifacts/4-3-audit-log-timeline.md) |
+| Story 4.4: Recover cleanly when Ernest gets something wrong | ready-for-dev | [_bmad-output/implementation-artifacts/4-4-trust-recovery-when-ernest-is-wrong.md](../implementation-artifacts/4-4-trust-recovery-when-ernest-is-wrong.md) |
+| Story 4.5: Preserve trust through review, explanation, audit, and recovery edge states | ready-for-dev | [_bmad-output/implementation-artifacts/4-5-trust-review-polish-and-edge-states.md](../implementation-artifacts/4-5-trust-review-polish-and-edge-states.md) |
+| Story 5.1: Choose how Ernest uses local and remote AI for assistance | ready-for-dev | [_bmad-output/implementation-artifacts/5-1-ai-processing-mode-controls.md](../implementation-artifacts/5-1-ai-processing-mode-controls.md) |
+| Story 5.2: Customize predefined agents and choose what actions they may take | ready-for-dev | [_bmad-output/implementation-artifacts/5-2-customize-predefined-agents-and-bounded-actions.md](../implementation-artifacts/5-2-customize-predefined-agents-and-bounded-actions.md) |
+| Story 5.3: Create a custom agent for a category of email | ready-for-dev | [_bmad-output/implementation-artifacts/5-3-create-custom-agents.md](../implementation-artifacts/5-3-create-custom-agents.md) |
+| Story 5.4: Surface follow-up suggestions, extracted tasks, and helpful summaries | ready-for-dev | [_bmad-output/implementation-artifacts/5-4-helpful-automations-followups-tasks-summaries.md](../implementation-artifacts/5-4-helpful-automations-followups-tasks-summaries.md) |
+| Story 5.5: Connect calendar, contacts, and approved external tools for bounded assistance | ready-for-dev | [_bmad-output/implementation-artifacts/5-5-calendar-contacts-and-approved-tools.md](../implementation-artifacts/5-5-calendar-contacts-and-approved-tools.md) |
+| Story 5.6: Choose AI models per workflow and understand when remote AI is required | ready-for-dev | [_bmad-output/implementation-artifacts/5-6-model-selection-and-remote-dependency-clarity.md](../implementation-artifacts/5-6-model-selection-and-remote-dependency-clarity.md) |
+| Story 5.7: Preserve trust through agent, automation, and AI configuration edge states | ready-for-dev | [_bmad-output/implementation-artifacts/5-7-agent-and-automation-polish-recovery.md](../implementation-artifacts/5-7-agent-and-automation-polish-recovery.md) |
+| Story 6.1: Show free vs paid capability boundaries clearly | ready-for-dev | [_bmad-output/implementation-artifacts/6-1-free-vs-paid-capability-visibility.md](../implementation-artifacts/6-1-free-vs-paid-capability-visibility.md) |
+| Story 6.2: Enforce free-tier limits on agents, tools, and advanced AI capability | ready-for-dev | [_bmad-output/implementation-artifacts/6-2-enforce-free-tier-capability-limits.md](../implementation-artifacts/6-2-enforce-free-tier-capability-limits.md) |
+| Story 6.3: Unlock multiple email accounts through upgrade | ready-for-dev | [_bmad-output/implementation-artifacts/6-3-unlock-multiple-accounts-through-upgrade.md](../implementation-artifacts/6-3-unlock-multiple-accounts-through-upgrade.md) |
+| Story 6.4: Guide users through upgrade with clear value explanation | ready-for-dev | [_bmad-output/implementation-artifacts/6-4-upgrade-flow-and-value-explanation.md](../implementation-artifacts/6-4-upgrade-flow-and-value-explanation.md) |
+| Story 6.5: Preserve trust through entitlement, upgrade, and plan-limit edge states | ready-for-dev | [_bmad-output/implementation-artifacts/6-5-entitlement-polish-recovery-and-edge-states.md](../implementation-artifacts/6-5-entitlement-polish-recovery-and-edge-states.md) |
+
 ## Epic 2: Triage Email into Clear Categories and Act on Priority
 
 Users can navigate the triage system, open categories, read email, and move through what matters first instead of brute-forcing the inbox.
 
 ### Story 2.1: Show the triage dashboard and category summary on iPhone and Mac
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/2-1-triage-dashboard-and-category-summary.md](../implementation-artifacts/2-1-triage-dashboard-and-category-summary.md)
 
 As a user,
 I want Ask Ernest to open into a clear triage dashboard with category summaries,
@@ -268,11 +317,17 @@ So that I can immediately understand what matters and choose where to focus firs
 
 ### Story 2.2: Open a category and review its email list on iPhone and Mac
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/2-2-category-detail-and-drill-in.md](../implementation-artifacts/2-2-category-detail-and-drill-in.md)
+
 As a user,
 I want to open a triage category and review the emails inside it,
 So that I can move from summary-level clarity into focused action on the messages that matter.
 
 ### Story 2.3: Open and read an email detail view on iPhone and Mac
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/2-3-email-detail-reading-surface.md](../implementation-artifacts/2-3-email-detail-reading-surface.md)
 
 As a user,
 I want to open an email from a triage category and read it in a clear detail view,
@@ -280,17 +335,26 @@ So that I can understand the message content and decide what to do next without 
 
 ### Story 2.4: Reclassify a miscategorized email and confirm the correction
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/2-4-quick-recategorization-and-correction.md](../implementation-artifacts/2-4-quick-recategorization-and-correction.md)
+
 As a user,
 I want to quickly move a miscategorized email into the correct category,
 So that I can fix mistakes immediately and teach Ernest what should happen next time.
 
 ### Story 2.5: Move through priority email first in a focused triage flow
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/2-5-priority-first-triage-pass.md](../implementation-artifacts/2-5-priority-first-triage-pass.md)
+
 As a user,
 I want Ask Ernest to guide me through the most important email first,
 So that I can make meaningful progress without brute-forcing my inbox.
 
 ### Story 2.6: Preserve triage clarity through offline, empty, and edge-state behavior
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/2-6-triage-polish-offline-and-edge-states.md](../implementation-artifacts/2-6-triage-polish-offline-and-edge-states.md)
 
 As a user,
 I want Ask Ernest to stay clear and trustworthy when triage is empty, updating, offline, or partially unavailable,
@@ -302,11 +366,17 @@ Users can read, reply, compose, and send email with attachments while retaining 
 
 ### Story 3.1: Open compose and reply surfaces from triage and email detail
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/3-1-compose-and-reply-entry-surfaces.md](../implementation-artifacts/3-1-compose-and-reply-entry-surfaces.md)
+
 As a user,
 I want to start composing a new email or replying to an existing one from within Ask Ernest,
 So that I can act on email without leaving the product’s triage workflow.
 
 ### Story 3.2: Send email only with explicit user permission and clear confirmation
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/3-2-safe-send-with-explicit-permission.md](../implementation-artifacts/3-2-safe-send-with-explicit-permission.md)
 
 As a user,
 I want Ask Ernest to send email only when I explicitly choose to send it,
@@ -314,17 +384,26 @@ So that I can trust the product never acts on my behalf without clear permission
 
 ### Story 3.3: Attach files and photos while composing or replying
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/3-3-file-and-photo-attachments.md](../implementation-artifacts/3-3-file-and-photo-attachments.md)
+
 As a user,
 I want to attach files or photos to an outgoing email,
 So that I can complete normal email work from within Ask Ernest.
 
 ### Story 3.4: Generate and review AI-assisted draft replies
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/3-4-ai-assisted-draft-replies.md](../implementation-artifacts/3-4-ai-assisted-draft-replies.md)
+
 As a user,
 I want Ask Ernest to generate a draft reply for an email,
 So that I can respond faster while keeping full control over what gets sent.
 
 ### Story 3.5: Preserve trust through compose, send, and recovery edge states
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/3-5-compose-send-polish-and-recovery.md](../implementation-artifacts/3-5-compose-send-polish-and-recovery.md)
 
 As a user,
 I want compose, reply, attachment, AI drafting, and send flows to remain understandable when something goes wrong,
@@ -336,11 +415,17 @@ Users can correct misclassifications, teach Ernest their preferences, understand
 
 ### Story 4.1: Show why an email is here and what action path led to it
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/4-1-explanation-and-action-provenance.md](../implementation-artifacts/4-1-explanation-and-action-provenance.md)
+
 As a user,
 I want to understand why an email is in a given category and what action path led to that state,
 So that I can trust Ernest’s behavior and judge whether it needs correction.
 
 ### Story 4.2: Turn user corrections into structured learning signals
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/4-2-correction-learning-signals.md](../implementation-artifacts/4-2-correction-learning-signals.md)
 
 As a user,
 I want Ernest to learn from the corrections I make,
@@ -348,17 +433,26 @@ So that future categorization becomes more useful without requiring me to manage
 
 ### Story 4.3: Review a timeline of AI and user-directed actions
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/4-3-audit-log-timeline.md](../implementation-artifacts/4-3-audit-log-timeline.md)
+
 As a user,
 I want to review a timeline of important AI and user-directed actions,
 So that I can see what happened, when it happened, and why I should trust the system’s behavior.
 
 ### Story 4.4: Recover cleanly when Ernest gets something wrong
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/4-4-trust-recovery-when-ernest-is-wrong.md](../implementation-artifacts/4-4-trust-recovery-when-ernest-is-wrong.md)
+
 As a user,
 I want to recover quickly and confidently when Ernest makes a mistake,
 So that I can continue using the product without losing trust.
 
 ### Story 4.5: Preserve trust through review, explanation, audit, and recovery edge states
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/4-5-trust-review-polish-and-edge-states.md](../implementation-artifacts/4-5-trust-review-polish-and-edge-states.md)
 
 As a user,
 I want explanation, correction-learning, audit, and recovery flows to stay understandable when information is incomplete or something goes wrong,
@@ -370,11 +464,17 @@ Users can manage predefined and custom agents, choose local vs remote AI behavio
 
 ### Story 5.1: Choose how Ernest uses local and remote AI for assistance
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/5-1-ai-processing-mode-controls.md](../implementation-artifacts/5-1-ai-processing-mode-controls.md)
+
 As a user,
 I want to control whether Ernest uses local AI only, asks me each time, or allows approved remote AI,
 So that I can balance privacy, trust, and capability in a way that fits my preferences.
 
 ### Story 5.2: Customize predefined agents and choose what actions they may take
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/5-2-customize-predefined-agents-and-bounded-actions.md](../implementation-artifacts/5-2-customize-predefined-agents-and-bounded-actions.md)
 
 As a user,
 I want to customize Ernest’s predefined agents and choose which actions they are allowed to take,
@@ -382,11 +482,17 @@ So that I can shape automation around my preferences without losing control.
 
 ### Story 5.3: Create a custom agent for a category of email
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/5-3-create-custom-agents.md](../implementation-artifacts/5-3-create-custom-agents.md)
+
 As a user,
 I want to create a custom agent for a specific category of email,
 So that Ernest can help me handle workflows that matter to me personally.
 
 ### Story 5.4: Surface follow-up suggestions, extracted tasks, and helpful summaries
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/5-4-helpful-automations-followups-tasks-summaries.md](../implementation-artifacts/5-4-helpful-automations-followups-tasks-summaries.md)
 
 As a user,
 I want Ernest to surface helpful follow-up suggestions, extracted tasks, and summaries from my email,
@@ -394,17 +500,26 @@ So that I can act faster without manually extracting everything myself.
 
 ### Story 5.5: Connect calendar, contacts, and approved external tools for bounded assistance
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/5-5-calendar-contacts-and-approved-tools.md](../implementation-artifacts/5-5-calendar-contacts-and-approved-tools.md)
+
 As a user,
 I want Ernest to use calendar, contacts, and approved external tools when I allow them,
 So that helpful automations can become more context-aware without giving up control.
 
 ### Story 5.6: Choose AI models per workflow and understand when remote AI is required
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/5-6-model-selection-and-remote-dependency-clarity.md](../implementation-artifacts/5-6-model-selection-and-remote-dependency-clarity.md)
+
 As a user,
 I want to choose which AI models Ernest uses for specific workflows and clearly understand when remote AI is required,
 So that I can balance quality, privacy, and trust with more precision.
 
 ### Story 5.7: Preserve trust through agent, automation, and AI configuration edge states
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/5-7-agent-and-automation-polish-recovery.md](../implementation-artifacts/5-7-agent-and-automation-polish-recovery.md)
 
 As a user,
 I want agent, automation, integration, and AI configuration flows to remain understandable when something is unavailable, denied, partial, or fails,
@@ -416,11 +531,17 @@ Users can understand plan limits, upgrade for more advanced workflows, and unloc
 
 ### Story 6.1: Show free vs paid capability boundaries clearly
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/6-1-free-vs-paid-capability-visibility.md](../implementation-artifacts/6-1-free-vs-paid-capability-visibility.md)
+
 As a user,
 I want to understand which capabilities are included for free and which require an upgrade,
 So that I can make informed decisions about how to use and expand Ernest.
 
 ### Story 6.2: Enforce free-tier limits on agents, tools, and advanced AI capability
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/6-2-enforce-free-tier-capability-limits.md](../implementation-artifacts/6-2-enforce-free-tier-capability-limits.md)
 
 As a free-tier user,
 I want Ernest to enforce my plan’s limits clearly and predictably,
@@ -428,11 +549,17 @@ So that I understand what is available now and what requires an upgrade.
 
 ### Story 6.3: Unlock multiple email accounts through upgrade
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/6-3-unlock-multiple-accounts-through-upgrade.md](../implementation-artifacts/6-3-unlock-multiple-accounts-through-upgrade.md)
+
 As a user,
 I want upgrading to unlock support for multiple connected email accounts,
 So that Ernest can become more useful across my full email workflow.
 
 ### Story 6.4: Guide users through upgrade with clear value explanation
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/6-4-upgrade-flow-and-value-explanation.md](../implementation-artifacts/6-4-upgrade-flow-and-value-explanation.md)
 
 As a user,
 I want a clear and trustworthy upgrade flow,
@@ -440,11 +567,12 @@ So that I can understand why upgrading is useful and choose it without confusion
 
 ### Story 6.5: Preserve trust through entitlement, upgrade, and plan-limit edge states
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/6-5-entitlement-polish-recovery-and-edge-states.md](../implementation-artifacts/6-5-entitlement-polish-recovery-and-edge-states.md)
+
 As a user,
 I want plan limits, upgrade states, and entitlement changes to remain understandable when something is partial, delayed, or fails,
 So that I can trust Ernest’s commercial model without confusion or false promises.
-
-<!-- Repeat for each epic in epics_list (N = 1, 2, 3...) -->
 
 ## Epic 1: Connect Accounts and Reach a First Useful Inbox
 
@@ -452,330 +580,90 @@ Users can connect an email account, accept guided setup, and land in a trustwort
 
 ### Story 1.1: Create the multiplatform app shell
 
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/1-1-create-multiplatform-app-shell.md](../implementation-artifacts/1-1-create-multiplatform-app-shell.md)
+
 As a user,
 I want Ask Ernest to launch on iPhone and Mac,
 So that I can access the product on both supported platforms.
 
-**Acceptance Criteria:**
-
-**Given** a supported iPhone or Mac with Ask Ernest installed
-**When** the user launches the app
-**Then** the app opens successfully without crashing
-**And** the user is shown the initial Ask Ernest app shell
-
-**Given** the app is available on both supported platforms
-**When** the app launches on iPhone and Mac
-**Then** the experience uses a shared product identity and consistent top-level information architecture
-**And** each platform uses native presentation appropriate to iPhone or Mac
-
-**Given** the app shell is the first deliverable in Epic 1
-**When** the initial app shell is implemented
-**Then** it provides the navigation entry point needed for onboarding and triage flows in later stories
-**And** it does not require future Epic 1 stories to function as a launchable app shell
-
-**Given** accessibility is required from the start
-**When** the initial app shell is presented
-**Then** standard Apple accessibility primitives are available to the shell structure
-**And** the shell supports future VoiceOver, keyboard, dynamic type, and reduced-motion enhancements
-
 ### Story 1.2: Establish the local app architecture foundation
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/1-2-establish-local-app-architecture-foundation.md](../implementation-artifacts/1-2-establish-local-app-architecture-foundation.md)
 
 As a developer-facing platform outcome,
 I want the app to use SwiftUI and SwiftData with clear module boundaries,
 So that future user-facing features can be added consistently and safely.
 
-**Acceptance Criteria:**
-
-**Given** the Ask Ernest client foundation is being established
-**When** the project is initialized for v1
-**Then** it uses Swift, SwiftUI, and SwiftData as the primary native foundation
-**And** it supports iPhone and Mac targets
-
-**Given** the codebase needs to support consistent future implementation
-**When** the initial structure is created
-**Then** it defines clear top-level boundaries for app shell, features, core services, provider integrations, persistence, AI runtime, and audit/trust concerns
-**And** new work can be added without mixing provider-specific logic directly into feature UI code
-
-**Given** the product has local-first privacy and trust requirements
-**When** the architecture foundation is established
-**Then** the persistence layer is ready for encrypted local mail storage in later stories
-**And** the structure preserves runtime-only decryption boundaries for future implementation
-
-**Given** the app must support both local and optional remote AI paths
-**When** the architecture foundation is established
-**Then** it keeps AI runtime concerns separate from provider sync and UI concerns
-**And** it preserves a clear boundary for optional remote-AI orchestration later
-
 ### Story 1.3: Connect an IMAP account during onboarding
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/1-3-connect-imap-account-during-onboarding.md](../implementation-artifacts/1-3-connect-imap-account-during-onboarding.md)
 
 As a new user,
 I want to connect an IMAP email account during onboarding,
 So that Ask Ernest can access my email and begin setup.
 
-**Acceptance Criteria:**
-
-**Given** a new user is in onboarding
-**When** they choose to add an email account
-**Then** they can select IMAP as an account type
-**And** the flow explains what connection details are required
-
-**Given** the user selects IMAP
-**When** they enter valid IMAP credentials and connection settings
-**Then** Ask Ernest connects the account successfully
-**And** the app returns the user to onboarding in a confirmed connected state
-
-**Given** the user enters invalid credentials or invalid server settings
-**When** the connection attempt fails
-**Then** the app shows a clear, trust-preserving error state
-**And** the user is told what to correct before retrying
-
-**Given** the network is unavailable or the IMAP server cannot be reached
-**When** the connection attempt fails for connectivity reasons
-**Then** the app shows an explicit retryable failure state
-**And** the user’s entered values are preserved where safe and appropriate
-
-**Given** valid IMAP credentials are obtained during setup
-**When** the account is stored locally
-**Then** the credentials are stored using the secure local secret-handling approach defined by the architecture
-**And** sensitive values are not exposed in normal UI or logs
-
-**Given** the IMAP account is connected successfully
-**When** onboarding continues
-**Then** the connected account is available for subsequent setup steps
-**And** later stories can build on this without requiring Gmail or Outlook support first
-
 ### Story 1.4: Connect a Gmail account during onboarding
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/1-4-connect-gmail-account-during-onboarding.md](../implementation-artifacts/1-4-connect-gmail-account-during-onboarding.md)
 
 As a new user,
 I want to connect a Gmail account during onboarding,
 So that Ask Ernest can access my Gmail and begin setup.
 
-**Acceptance Criteria:**
-
-**Given** a new user is in onboarding
-**When** they choose to add an email account
-**Then** they can select Gmail as an account type
-**And** the flow clearly indicates that Google authorization is required
-
-**Given** the user selects Gmail
-**When** they complete the Google authorization flow successfully
-**Then** the Gmail account is connected to Ask Ernest
-**And** the app returns the user to onboarding in a confirmed connected state
-
-**Given** the user cancels or denies the Google authorization flow
-**When** the app does not receive authorization
-**Then** the app shows an explicit, trust-preserving failure or cancellation state
-**And** the user can retry the Gmail connection flow
-
-**Given** the Gmail connection flow fails because of network or provider issues
-**When** authorization cannot complete successfully
-**Then** the app shows a clear retryable failure state
-**And** the user is not left in an ambiguous partially connected state
-
-**Given** Gmail account tokens are obtained during connection
-**When** the account is stored locally
-**Then** tokens are stored using the secure local secret-handling approach defined by the architecture
-**And** sensitive values are not exposed in normal UI or logs
-
-**Given** the Gmail account is connected successfully
-**When** onboarding continues
-**Then** the connected account is available for later setup steps
-**And** the flow remains independent of Outlook support
-
 ### Story 1.5: Connect an Outlook account during onboarding
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/1-5-connect-outlook-account-during-onboarding.md](../implementation-artifacts/1-5-connect-outlook-account-during-onboarding.md)
 
 As a new user,
 I want to connect an Outlook account during onboarding,
 So that Ask Ernest can access my Outlook email and begin setup.
 
-**Acceptance Criteria:**
-
-**Given** a new user is in onboarding
-**When** they choose to add an email account
-**Then** they can select Outlook as an account type
-**And** the flow clearly indicates that Microsoft authorization is required
-
-**Given** the user selects Outlook
-**When** they complete the Microsoft authorization flow successfully
-**Then** the Outlook account is connected to Ask Ernest
-**And** the app returns the user to onboarding in a confirmed connected state
-
-**Given** the user cancels or denies the Microsoft authorization flow
-**When** the app does not receive authorization
-**Then** the app shows an explicit, trust-preserving failure or cancellation state
-**And** the user can retry the Outlook connection flow
-
-**Given** the Outlook connection flow fails because of network or provider issues
-**When** authorization cannot complete successfully
-**Then** the app shows a clear retryable failure state
-**And** the user is not left in an ambiguous partially connected state
-
-**Given** Outlook account tokens are obtained during connection
-**When** the account is stored locally
-**Then** tokens are stored using the secure local secret-handling approach defined by the architecture
-**And** sensitive values are not exposed in normal UI or logs
-
-**Given** the Outlook account is connected successfully
-**When** onboarding continues
-**Then** the connected account is available for later setup steps
-**And** the flow remains independent of Gmail support
-
 ### Story 1.6: Enforce free-tier account limits during account setup
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/1-6-enforce-free-tier-account-limits-during-account-setup.md](../implementation-artifacts/1-6-enforce-free-tier-account-limits-during-account-setup.md)
 
 As a free-tier user,
 I want clear limits on connected accounts,
 So that I understand what is available before upgrading.
 
-**Acceptance Criteria:**
-
-**Given** a user is on the free tier
-**When** they have already connected one email account
-**Then** the app prevents connecting a second account on the free tier
-**And** the user is shown a clear explanation of the limit
-
-**Given** a free-tier user reaches the account limit
-**When** they try to add another account
-**Then** the app presents the upgrade path clearly
-**And** the user can cancel without losing their existing connected account
-
-**Given** a user has not yet reached the free-tier limit
-**When** they connect their first account
-**Then** onboarding continues normally
-**And** the user is not shown an upgrade interruption unnecessarily
-
-**Given** account limits are enforced
-**When** the app evaluates whether another account can be added
-**Then** the limit behavior is consistent across supported provider types
-**And** the user does not encounter ambiguous partially added account states
-
 ### Story 1.7: Accept suggested starter agents and finish onboarding
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/1-7-accept-suggested-starter-agents-and-finish-onboarding.md](../implementation-artifacts/1-7-accept-suggested-starter-agents-and-finish-onboarding.md)
 
 As a new user,
 I want Ernest to suggest a useful starter setup,
 So that I can reach value quickly without complex configuration.
 
-**Acceptance Criteria:**
-
-**Given** a user has connected a supported email account
-**When** onboarding proceeds to agent setup
-**Then** Ask Ernest presents a starter set of suggested agents
-**And** the suggestions are framed as a fast default starting point
-
-**Given** the starter agent suggestions are shown
-**When** the user accepts the suggested setup
-**Then** the default agent configuration is created successfully
-**And** onboarding continues without requiring advanced customization
-
-**Given** the product’s v1 onboarding is trust-sensitive
-**When** starter agents are introduced
-**Then** the UI makes clear that users can accept first and customize later
-**And** the flow avoids overwhelming the user with deep configuration during onboarding
-
-**Given** agent setup cannot be completed successfully
-**When** onboarding attempts to create the starter configuration
-**Then** the app shows an explicit recovery state
-**And** the user is given a clear next step to retry or continue safely if appropriate
-
-**Given** the user finishes the starter setup step
-**When** onboarding completes
-**Then** the user is taken toward their first useful inbox experience
-**And** the resulting setup is ready for later agent customization stories
-
 ### Story 1.8: Show the first triaged inbox on iPhone
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/1-8-show-first-triaged-inbox-on-iphone.md](../implementation-artifacts/1-8-show-first-triaged-inbox-on-iphone.md)
 
 As a user,
 I want a grouped triage dashboard on iPhone,
 So that I can immediately see what matters.
 
-**Acceptance Criteria:**
-
-**Given** a user completes onboarding on iPhone
-**When** their first inbox view is shown
-**Then** the app displays the triage dashboard as the first screen
-**And** the dashboard follows the locked v1 grouped-summary UX direction
-
-**Given** the iPhone triage dashboard is shown
-**When** category rows are rendered
-**Then** each row includes category identity, count, and recent preview information
-**And** the highest-priority category is visually emphasized
-
-**Given** the v1 category model is part of the core product experience
-**When** the dashboard is displayed
-**Then** the top-level categories reflect the canonical v1 category structure
-**And** the grouped list supports quick-glance comprehension of what matters first
-
-**Given** the user is on iPhone
-**When** they view the dashboard
-**Then** the layout uses touch-first native navigation patterns
-**And** search and compose remain globally reachable from the primary navigation structure
-
-**Given** the dashboard has no available content yet or is still preparing content
-**When** the screen loads
-**Then** the app shows a calm empty or loading state consistent with the UX direction
-**And** the user is not shown a confusing or broken first-inbox experience
-
 ### Story 1.9: Show the triaged inbox on Mac with native multi-column layout
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/1-9-show-triaged-inbox-on-mac-with-native-multi-column-layout.md](../implementation-artifacts/1-9-show-triaged-inbox-on-mac-with-native-multi-column-layout.md)
 
 As a Mac user,
 I want the same triage model in a desktop layout,
 So that I can work efficiently with keyboard and larger screen space.
 
-**Acceptance Criteria:**
-
-**Given** a user completes onboarding on Mac
-**When** their first inbox view is shown
-**Then** the app displays the triage experience in a native multi-column Mac layout
-**And** the layout follows the locked v1 Mac UX direction
-
-**Given** the Mac triage inbox is displayed
-**When** the user views the main workspace
-**Then** the interface includes a persistent sidebar, category list, email list, and detail pane structure as appropriate
-**And** the information hierarchy remains consistent with the iPhone triage model
-
-**Given** the canonical v1 categories are part of the triage model
-**When** the sidebar and content areas are rendered
-**Then** the user can understand what matters first from the Mac layout
-**And** the highest-priority category remains easy to identify and access
-
-**Given** the Mac experience is keyboard- and pointer-oriented
-**When** the user navigates the triage interface
-**Then** the layout supports native desktop interaction expectations
-**And** key navigation flows are compatible with keyboard-first use
-
-**Given** the inbox content is not yet available or is still being prepared
-**When** the Mac triage experience loads
-**Then** the app shows clear loading or empty states consistent with the calm trust-preserving UX direction
-**And** the user is not shown a broken or ambiguous first-use state
-
 ### Story 1.10: Support offline-ready local inbox access and local notifications
+
+**Status:** ready-for-dev  
+**Canonical story file:** [_bmad-output/implementation-artifacts/1-10-support-offline-ready-local-inbox-access-and-local-notifications.md](../implementation-artifacts/1-10-support-offline-ready-local-inbox-access-and-local-notifications.md)
 
 As a user,
 I want previously synced email and important local alerts to keep working offline where possible,
 So that Ask Ernest remains useful when connectivity changes.
-
-**Acceptance Criteria:**
-
-**Given** a user has previously synced email locally
-**When** the device is offline
-**Then** the user can still access previously available local inbox content
-**And** the product remains useful without requiring immediate connectivity
-
-**Given** the device is offline or remote services are unavailable
-**When** a feature depends on connectivity or remote processing
-**Then** the app communicates that limitation clearly
-**And** the user is not misled about what can still be done locally
-
-**Given** Ask Ernest identifies important email from locally available data
-**When** notification conditions are met on-device
-**Then** the app can generate local important-email notifications
-**And** the notification behavior does not depend on push notification infrastructure in v1
-
-**Given** connectivity returns after an offline period
-**When** the app resumes normal operation
-**Then** the user can continue from the locally available state without losing trust
-**And** later sync behavior can build on this story without changing the core offline expectation
-
-**Given** offline support is part of a trust-sensitive product experience
-**When** offline states occur
-**Then** the app presents calm, explicit status feedback
-**And** failure states remain recoverable and understandable
