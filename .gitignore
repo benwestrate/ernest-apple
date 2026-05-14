@@ -3,6 +3,8 @@
 
 # Editor
 .cursor/
+xcuserdata/
+*.xcuserstate
 
 # Temporary files
 *.tmp

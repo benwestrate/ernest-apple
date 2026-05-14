@@ -1,6 +1,6 @@
 # Story 1.1: Create the multiplatform app shell
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 
@@ -29,18 +29,25 @@ so that I can access the product on both supported platforms.
 
 ## Tasks / Subtasks
 
-- [ ] Initialize the native multiplatform app shell (AC: 1, 2, 3)
-  - [ ] Create the SwiftUI app entry point for the supported Apple targets.
-  - [ ] Establish a minimal launchable root scene for iPhone and Mac.
-  - [ ] Keep platform-specific presentation hooks explicit rather than hiding them behind web-style abstractions.
-- [ ] Add top-level navigation scaffolding (AC: 2, 3, 4)
-  - [ ] Provide the navigation entry point needed for onboarding.
-  - [ ] Preserve space for later triage dashboard and Mac workspace routing.
-  - [ ] Keep shared product identity consistent across both platforms.
-- [ ] Add baseline accessibility and launch verification (AC: 1, 4)
-  - [ ] Ensure root views expose standard SwiftUI accessibility behavior.
-  - [ ] Verify dynamic type and reduced-motion compatibility are not blocked by shell choices.
-  - [ ] Add smoke coverage for successful launch on iPhone and Mac targets.
+- [x] Initialize the native multiplatform app shell (AC: 1, 2, 3)
+  - [x] Create the SwiftUI app entry point for the supported Apple targets.
+  - [x] Establish a minimal launchable root scene for iPhone and Mac.
+  - [x] Keep platform-specific presentation hooks explicit rather than hiding them behind web-style abstractions.
+- [x] Add top-level navigation scaffolding (AC: 2, 3, 4)
+  - [x] Provide the navigation entry point needed for onboarding.
+  - [x] Preserve space for later triage dashboard and Mac workspace routing.
+  - [x] Keep shared product identity consistent across both platforms.
+- [x] Add baseline accessibility and launch verification (AC: 1, 4)
+  - [x] Ensure root views expose standard SwiftUI accessibility behavior.
+  - [x] Verify dynamic type and reduced-motion compatibility are not blocked by shell choices.
+  - [x] Add smoke coverage for successful launch on iPhone and Mac targets.
+
+### Review Findings
+
+- [x] [Review][Defer] Device install path cannot sign iOS app [project.yml:10] — deferred: keep signing environment-specific for now and handle real-device/archive signing in project setup/CI.
+- [x] [Review][Patch] Mac/sidebar routing is declared but not actually wired [Apps/AskErnestApp/App/RootView.swift:37]
+- [x] [Review][Patch] Root shell presentation is not covered by smoke tests [Tests/AppShellTests/AskErnestAppShellTests.swift:11]
+- [x] [Review][Patch] Primary onboarding action is a silent no-op [Apps/AskErnestApp/App/RootView.swift:64]
 
 ## Dev Notes
 
@@ -103,12 +110,45 @@ GPT-5
 ### Debug Log References
 
 - Split from inline Epic 1 content in `_bmad-output/planning-artifacts/epics.md`.
+- 2026-05-13 20:00 CDT: Confirmed red phase with failing iOS test build for missing `RootView`, `AppShellConfiguration`, and platform navigation types.
+- 2026-05-13 20:01 CDT: Confirmed green phase with `xcodebuild test -project AskErnest.xcodeproj -scheme AskErnestTests -destination 'platform=iOS Simulator,name=iPhone 16,OS=26.0'`.
+- 2026-05-13 20:01 CDT: Confirmed Mac smoke coverage with `xcodebuild test -project AskErnest.xcodeproj -scheme AskErnestMacTests -destination 'platform=macOS,name=My Mac'`.
+- 2026-05-13 20:21 CDT: Addressed code review patches and confirmed iOS smoke coverage with `xcodebuild test -project AskErnest.xcodeproj -scheme AskErnestTests -destination 'platform=iOS Simulator,name=iPhone 16,OS=26.0'`.
+- 2026-05-13 20:21 CDT: Confirmed Mac smoke coverage after review patches with `xcodebuild test -project AskErnest.xcodeproj -scheme AskErnestMacTests -destination 'platform=macOS,name=My Mac'`.
+
+### Implementation Plan
+
+- Use XcodeGen to define repeatable iOS and macOS app/test targets without hand-editing Xcode project internals.
+- Keep the app shell small: SwiftUI app entry, `RootView`, explicit route/platform/navigation types, and a placeholder onboarding entry surface.
+- Validate shared product identity, reserved future routes, native navigation style selection, and accessibility metadata through smoke tests.
 
 ### Completion Notes List
 
 - Created Story 1.1 as a ready-for-dev implementation artifact.
 - Kept scope limited to launchable native app shell and top-level navigation foundation.
+- Added a generated native Xcode project for iPhone and Mac targets backed by `project.yml`.
+- Implemented the launchable SwiftUI app entry, root shell, explicit onboarding/triage/workspace route scaffolding, and iPhone stack vs Mac sidebar navigation selection.
+- Added baseline accessibility labels and non-motion-dependent shell configuration for future VoiceOver, Dynamic Type, keyboard, and reduced-motion work.
+- Added iOS and Mac shell smoke tests covering product identity, initial onboarding route, reserved future routes, native navigation style, and accessibility metadata.
+- Resolved code review patches by wiring Mac route selection to local state, adding placeholder detail content for reserved routes, adding RootView host smoke tests, and removing the no-op onboarding button.
+- Deferred device/archive signing configuration so project setup or CI can provide the real signing strategy without committing a team id prematurely.
 
 ### File List
 
+- `Apps/AskErnestApp/App/AskErnestApp.swift`
+- `Apps/AskErnestApp/App/Navigation/AppPlatform.swift`
+- `Apps/AskErnestApp/App/Navigation/AppRoute.swift`
+- `Apps/AskErnestApp/App/Navigation/AppShellConfiguration.swift`
+- `Apps/AskErnestApp/App/RootView.swift`
+- `AskErnest.xcodeproj/project.pbxproj`
+- `AskErnest.xcodeproj/project.xcworkspace/contents.xcworkspacedata`
+- `Tests/AppShellTests/AskErnestAppShellTests.swift`
 - `_bmad-output/implementation-artifacts/1-1-create-multiplatform-app-shell.md`
+- `_bmad-output/implementation-artifacts/deferred-work.md`
+- `_bmad-output/implementation-artifacts/sprint-status.yaml`
+- `project.yml`
+
+### Change Log
+
+- 2026-05-13: Implemented Story 1.1 native multiplatform app shell and moved story to review.
+- 2026-05-13: Addressed code review findings and moved Story 1.1 to done.
