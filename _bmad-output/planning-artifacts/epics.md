@@ -137,7 +137,7 @@ NFR17: Accessibility should be treated as a first-class product quality attribut
 
 UX-DR1: Implement the locked v1 UX direction from `locked-assets/ask-ernest-v1-locked-ux-direction.jpg` as the canonical visual and interaction reference for dashboard, category detail, email detail, onboarding, and Mac triage layout.
 UX-DR2: Implement a grouped summary list as the home screen foundation, using top-level Email GPS categories as the primary navigation structure.
-UX-DR3: Implement the canonical top-level v1 categories as Your Name / For You, To Respond, Review, Responded, Waiting On, Receipts / Financials, Newsletters, and Other Agents, with the highest-priority category visually emphasized.
+UX-DR3: Implement the canonical top-level v1 Email GPS categories as Your Name / For You, To Respond, Review, Responded, Waiting On, Receipts / Financials, and Newsletters, with the highest-priority category visually emphasized. Treat user-defined/custom agents as a separate agent area, not as a fixed top-level Email GPS category.
 UX-DR4: Build the iPhone triage dashboard to show category rows with category icon, category name, count badge, preview text for recent emails, and clear quick-glance hierarchy.
 UX-DR5: Build a grouped category summary row reusable component with states for needs attention, empty, updating, error, and selected.
 UX-DR6: Add category color variants that consistently style the icon, count badge, and swipe action tray for each top-level bucket.
@@ -340,7 +340,7 @@ So that I can understand the message content and decide what to do next without 
 
 As a user,
 I want to quickly move a miscategorized email into the correct category,
-So that I can fix mistakes immediately and teach Ernest what should happen next time.
+So that I can fix visible triage mistakes immediately and keep my inbox organized.
 
 ### Story 2.5: Move through priority email first in a focused triage flow
 
@@ -592,9 +592,9 @@ So that I can access the product on both supported platforms.
 **Status:** ready-for-dev  
 **Canonical story file:** [_bmad-output/implementation-artifacts/1-2-establish-local-app-architecture-foundation.md](../implementation-artifacts/1-2-establish-local-app-architecture-foundation.md)
 
-As a developer-facing platform outcome,
-I want the app to use SwiftUI and SwiftData with clear module boundaries,
-So that future user-facing features can be added consistently and safely.
+As a user,
+I want Ask Ernest's local app foundation to protect my email data and behave consistently on iPhone and Mac,
+So that I can trust the product before connecting accounts or relying on AI assistance.
 
 ### Story 1.3: Connect an IMAP account during onboarding
 

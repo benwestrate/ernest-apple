@@ -1,31 +1,31 @@
-# Story 1.2: Establish the local app architecture foundation
+# Story 1.2: Establish a trustworthy local app foundation
 
 Status: ready-for-dev
 
 ## Story
 
-As a developer-facing platform outcome,
-I want the app to use SwiftUI and SwiftData with clear module boundaries,
-so that future user-facing features can be added consistently and safely.
+As a user,
+I want Ask Ernest's local app foundation to protect my email data and behave consistently on iPhone and Mac,
+so that I can trust the product before connecting accounts or relying on AI assistance.
 
 ## Acceptance Criteria
 
-1. **Given** the Ask Ernest client foundation is being established
+1. **Given** Ask Ernest is being prepared for first use on supported Apple devices
    **When** the project is initialized for v1
-   **Then** it uses Swift, SwiftUI, and SwiftData as the primary native foundation
-   **And** it supports iPhone and Mac targets.
-2. **Given** the codebase needs to support consistent future implementation
+   **Then** the app foundation supports native iPhone and Mac targets
+   **And** the app can preserve a consistent product identity and top-level behavior across both platforms.
+2. **Given** future email, triage, and AI features will handle trust-sensitive user data
    **When** the initial structure is created
-   **Then** it defines clear top-level boundaries for app shell, features, core services, provider integrations, persistence, AI runtime, and audit/trust concerns
-   **And** new work can be added without mixing provider-specific logic directly into feature UI code.
+   **Then** feature UI, provider integrations, persistence, AI runtime, and audit/trust concerns have clear boundaries
+   **And** provider-specific logic cannot be mixed directly into feature UI code.
 3. **Given** the product has local-first privacy and trust requirements
    **When** the architecture foundation is established
-   **Then** the persistence layer is ready for encrypted local mail storage in later stories
-   **And** the structure preserves runtime-only decryption boundaries for future implementation.
+   **Then** the persistence foundation is prepared for encrypted local mail storage in later stories
+   **And** the structure preserves runtime-only decryption boundaries before real mail content is introduced.
 4. **Given** the app must support both local and optional remote AI paths
    **When** the architecture foundation is established
-   **Then** it keeps AI runtime concerns separate from provider sync and UI concerns
-   **And** it preserves a clear boundary for optional remote-AI orchestration later.
+   **Then** AI runtime concerns stay separate from provider sync and UI concerns
+   **And** optional remote-AI orchestration cannot bypass the local-first trust boundary.
 
 ## Tasks / Subtasks
 
@@ -49,7 +49,7 @@ so that future user-facing features can be added consistently and safely.
 
 ### Story Intent
 
-This story establishes the codebase foundation that later user-facing stories rely on. It is developer-facing, but it is still part of Epic 1 because the first useful inbox cannot be implemented safely without native platform targets, persistence boundaries, provider isolation, and trust-sensitive storage structure.
+This story establishes the user-trust foundation that later email and AI features rely on. It belongs in Epic 1 because the first useful inbox cannot be implemented safely without native platform targets, persistence boundaries, provider isolation, and trust-sensitive storage structure.
 
 ### Relevant Requirements
 
@@ -109,7 +109,7 @@ GPT-5
 ### Completion Notes List
 
 - Created Story 1.2 as a ready-for-dev implementation artifact.
-- Focused this story on foundation, boundaries, and compile-ready structure.
+- Updated Story 1.2 through approved Correct Course proposal to frame the foundation work around user trust, privacy, and cross-platform consistency.
 
 ### File List
 

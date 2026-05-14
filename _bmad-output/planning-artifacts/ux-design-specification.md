@@ -132,7 +132,7 @@ The most important micro-emotions for Ask Ernest are:
 ### Transferable UX Patterns
 
 **Navigation Patterns**
-- Use a **clear top-level bucket structure** similar to Things to anchor the inbox around a few primary views such as Today, Waiting On, Needs Reply, and FYI.
+- Use a **clear top-level bucket structure** similar to Things to anchor the inbox around the canonical Email GPS categories while keeping room for user-defined/custom agent views outside the fixed category set.
 - Support **collapsible deeper structure** beneath simple top-level categories so the product can scale in complexity without overwhelming the user.
 - Preserve **quick-glance clarity** so users can understand the state of their inbox immediately.
 
@@ -592,7 +592,7 @@ Ask Ernest should use **adaptive navigation by platform**, while remaining mostl
   - Waiting On Agent
   - Receipts / Financial Agent
   - Newsletter
-  - Other Agents
+  - Custom Agents
   - Settings
 
 **Mac Navigation**

@@ -99,6 +99,7 @@ This story gives advanced but still understandable control over AI behavior. Use
 
 - App stack remains native Swift + SwiftUI + SwiftData. [Source: _bmad-output/planning-artifacts/architecture.md#Selected-Starter-Native-SwiftUI-App-Foundation]
 - Workflow-level model selection must integrate with local-first persistence and runtime enforcement paths. [Source: _bmad-output/planning-artifacts/architecture.md#Data-Architecture]
+- AI processing modes, workflow model-selection persistence, remote dependency disclosure, and disallowed execution behavior must follow the trust/AI/entitlement contract artifact. [Source: _bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md]
 - Disallowed remote usage must be prevented, not merely discouraged in UI copy. [Source: _bmad-output/planning-artifacts/prd.md#Technical-Constraints]
 - Fallback or prompt behavior must preserve manual or lower-capability paths where possible. [Source: _bmad-output/planning-artifacts/prd.md#Reliability]
 
@@ -149,6 +150,7 @@ This story gives advanced but still understandable control over AI behavior. Use
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Key-Design-Challenges`
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Visual-Patterns`
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Accessibility-Strategy`
+- `_bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md`
 - `_bmad-output/implementation-artifacts/5-1-ai-processing-mode-controls.md`
 
 ## Dev Agent Record
@@ -169,6 +171,7 @@ pi
 - Created Story 5.6 for workflow-level model selection and remote-dependency clarity.
 - Kept it focused on understandable user choice and honest remote-capability disclosure.
 - Avoided duplicating higher-level AI mode behavior already defined in Story 5.1.
+- Updated Story 5.6 through approved Correct Course proposal to reference the trust/AI/entitlement contract artifact.
 
 ### File List
 

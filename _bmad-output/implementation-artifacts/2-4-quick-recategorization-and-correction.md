@@ -6,7 +6,7 @@ Status: ready-for-dev
 
 As a user,
 I want to quickly move a miscategorized email into the correct category,
-so that I can fix mistakes immediately and teach Ernest what should happen next time.
+so that I can fix visible triage mistakes immediately and keep my inbox organized.
 
 ## Acceptance Criteria
 
@@ -22,10 +22,10 @@ so that I can fix mistakes immediately and teach Ernest what should happen next 
    **When** the operation completes
    **Then** the product gives visible post-action confirmation
    **And** the confirmation feels clear, trust-preserving, and non-disruptive.
-4. **Given** a user corrects a miscategorized email
-   **When** the action is processed
-   **Then** the product records the correction in a way that can support Ernest learning from user preference over time
-   **And** the user is not forced through a complex training flow in v1.
+4. **Given** a user recategorizes an email
+   **When** the action is completed
+   **Then** the product emits the minimum correction event needed for later trust and learning workflows
+   **And** the user-facing flow does not claim Ernest has learned from the correction yet.
 5. **Given** a recategorization fails or cannot complete
    **When** the user attempts the correction
    **Then** the product shows explicit failure feedback
@@ -51,9 +51,9 @@ so that I can fix mistakes immediately and teach Ernest what should happen next 
 - [ ] Implement success confirmation behavior (AC: 3)
   - [ ] Show visible post-action confirmation using trust-preserving, non-disruptive feedback.
   - [ ] Ensure the message visibly leaves the old category context when the move succeeds.
-- [ ] Record correction outcome for future learning and trust systems (AC: 4)
-  - [ ] Persist or emit structured correction information through approved architecture boundaries.
-  - [ ] Keep v1 user interaction simple while preserving future learning hooks.
+- [ ] Emit minimal correction event for later trust and learning workflows (AC: 4)
+  - [ ] Emit only the minimum event needed for later Epic 4 learning and audit workflows.
+  - [ ] Avoid user-facing claims that Ernest has learned from the correction in this story.
 - [ ] Implement explicit failure and recovery behavior (AC: 5)
   - [ ] Surface understandable failure states without leaking raw technical details.
   - [ ] Preserve user intent where possible so the correction can be retried.
@@ -66,27 +66,27 @@ so that I can fix mistakes immediately and teach Ernest what should happen next 
 
 ### Story Intent
 
-This story is the trust loop for Epic 2. The user must be able to correct Ernest quickly, see that the correction worked, and feel that the product is learning without requiring a heavy training workflow. Keep the interaction lightweight and confidence-building.
+This story is the immediate triage correction slice for Epic 2. The user must be able to move a miscategorized email quickly, see that the move worked, and keep the visible triage state accurate. Keep structured learning, audit semantics, and trust-recovery ownership in Epic 4.
 
 ### Relationship to Earlier Epic 2 Stories
 
 - Story 2.1 established the dashboard summary surface.
 - Story 2.2 established category drill-in.
 - Story 2.3 established email detail and “Why this is here.”
-- Story 2.4 should now add the correction loop across category detail and email detail while preserving context and trust.
+- Story 2.4 should now add the recategorization action across category detail and email detail while preserving context and trust.
 
 ### Relevant Requirements
 
-- This story directly advances FR41, FR42, FR43, and FR48 in spirit, even though those are grouped under Epic 4 in the coverage map; the PRD and UX clearly establish correction as central to the core triage trust loop, so this story should provide the lightweight correction behavior Epic 2 depends on while leaving deeper trust/audit follow-through for later stories. [Source: _bmad-output/planning-artifacts/prd.md#Trust-Correction--Transparency] [Source: _bmad-output/planning-artifacts/prd.md#Journey-Requirements-Summary]
+- This story supports the immediate recategorization behavior needed by Epic 2 triage flows. FR41, FR42, FR43, and FR48 remain owned by Epic 4; this story only emits the minimum correction event needed for those later trust and learning workflows. [Source: _bmad-output/planning-artifacts/prd.md#Trust-Correction--Transparency] [Source: _bmad-output/planning-artifacts/prd.md#Journey-Requirements-Summary]
 - UX explicitly requires the iPhone category detail screen to support swipe-driven recategorization with visible post-action confirmation, and to provide explicit failure feedback when recategorization fails. [Source: _bmad-output/planning-artifacts/epics.md#UX-Design-Requirements]
 - UX defines the correction flow as a foundational trust loop: quick swipe, choose correct category, immediate move, background learning, and explicit failure recovery. [Source: _bmad-output/planning-artifacts/ux-design-specification.md#Misclassification-Correction--Learning-Loop]
-- Architecture maps category drill-in and correction flows to `Features/CategoryDetail`, and audit/trust recording to `Core/AuditTrust`. [Source: _bmad-output/planning-artifacts/architecture.md#Requirements-to-Structure-Mapping] [Source: _bmad-output/planning-artifacts/architecture.md#Architectural-Boundaries]
+- Architecture maps category drill-in and correction flows to `Features/CategoryDetail`. Structured learning and audit/trust recording are handled by later Epic 4 stories and the trust/AI/entitlement contract artifact. [Source: _bmad-output/planning-artifacts/architecture.md#Requirements-to-Structure-Mapping] [Source: _bmad-output/planning-artifacts/architecture.md#Architectural-Boundaries] [Source: _bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md]
 
 ### Architecture Compliance
 
 - Put category-list correction orchestration in `Features/CategoryDetail/` and email-detail entry integration in `Features/EmailDetail/` only as needed for user entry points; do not duplicate core correction logic across features. Centralize shared orchestration behind feature-safe boundaries. [Source: _bmad-output/planning-artifacts/architecture.md#Feature-Boundaries]
 - Use unified internal models only. Do not encode provider-specific move behavior directly in UI layers. [Source: _bmad-output/planning-artifacts/architecture.md#Architectural-Boundaries]
-- Record correction events using structured domain events and approved audit/trust boundaries. Example naming pattern should follow camelCase dot notation. [Source: _bmad-output/planning-artifacts/architecture.md#Communication-Patterns]
+- Emit the minimum correction event required by the trust/AI/entitlement contract artifact without implementing the full learning or audit-history behavior in this story. [Source: _bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md]
 - Maintain feature-owned state, unidirectional flow, and user-safe error handling. [Source: _bmad-output/planning-artifacts/architecture.md#Communication-Patterns] [Source: _bmad-output/planning-artifacts/architecture.md#Process-Patterns]
 - Keep remote-vs-local complexity hidden unless required; this interaction should feel immediate and local-first. [Source: _bmad-output/planning-artifacts/architecture.md#Frontend--Client-Architecture]
 
@@ -102,7 +102,7 @@ This story is the trust loop for Epic 2. The user must be able to correct Ernest
 
 - Use native Swift + SwiftUI + SwiftData stack and feature-first organization. [Source: _bmad-output/planning-artifacts/architecture.md#Selected-Starter-Native-SwiftUI-App-Foundation]
 - Correction state should update local canonical models coherently so offline/local-first behavior remains trustworthy. [Source: _bmad-output/planning-artifacts/architecture.md#Data-Architecture]
-- Trust-sensitive actions should be represented in local-first append-only audit records through proper boundaries. [Source: _bmad-output/planning-artifacts/architecture.md#API--Communication-Patterns] [Source: _bmad-output/planning-artifacts/architecture.md#Implementation-Handoff]
+- Trust-sensitive learning and audit handling should follow the trust/AI/entitlement contract artifact and remain owned by Epic 4 stories. [Source: _bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md]
 - Failure must preserve recoverability and avoid silent harmful behavior. [Source: _bmad-output/planning-artifacts/prd.md#Reliability]
 - The product’s trust posture depends on easy correction more than perfect accuracy. [Source: _bmad-output/planning-artifacts/prd.md#Risk-Mitigations]
 
@@ -116,15 +116,16 @@ This story is the trust loop for Epic 2. The user must be able to correct Ernest
 
 ### Testing Requirements
 
-- Add feature tests for successful move behavior, source-category removal, destination-category update, preserved retry intent, and learning/audit event dispatch. [Source: _bmad-output/planning-artifacts/architecture.md#Test-Organization]
+- Add feature tests for successful move behavior, source-category removal, destination-category update, preserved retry intent, no premature learning claim, and minimal correction event emission. [Source: _bmad-output/planning-artifacts/architecture.md#Test-Organization] [Source: _bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md]
 - Add UI tests for quick correction on iPhone and equivalent entry on Mac. [Source: _bmad-output/planning-artifacts/ux-design-specification.md#Testing-Strategy]
 - Include accessibility checks for gesture alternatives, labels, and understandable feedback states. [Source: _bmad-output/planning-artifacts/ux-design-specification.md#Accessibility-Strategy]
 
 ### Scope Boundaries / Anti-Drift
 
-- Do not implement the full audit history UI here; only capture the event through proper boundaries.
+- Do not implement the full audit history UI here.
+- Do not implement structured learning-signal capture here beyond the minimal correction event.
 - Do not implement deep preference management or agent-rule editing here.
-- Do not turn correction into a complex training/configuration workflow.
+- Do not claim Ernest has learned from the correction in this story.
 - Do not add reply/compose behavior here.
 
 ### Project Structure Notes
@@ -144,6 +145,7 @@ This story is the trust loop for Epic 2. The user must be able to correct Ernest
 - `_bmad-output/planning-artifacts/architecture.md#Communication-Patterns`
 - `_bmad-output/planning-artifacts/architecture.md#Process-Patterns`
 - `_bmad-output/planning-artifacts/architecture.md#Implementation-Handoff`
+- `_bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md`
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Misclassification-Correction--Learning-Loop`
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Feedback-Patterns`
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Accessibility-Strategy`
@@ -165,6 +167,7 @@ pi
 
 - Created Story 2.4 as the correction loop slice for Epic 2.
 - Balanced Epic 2 triage needs with Epic 4 trust/audit responsibilities by keeping this story lightweight and implementation-focused.
+- Updated Story 2.4 through approved Correct Course proposal to own immediate recategorization only and leave structured learning/audit semantics to Epic 4.
 - Kept deep audit UI and advanced preference teaching out of scope.
 
 ### File List

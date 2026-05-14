@@ -77,7 +77,7 @@ This story completes the core Epic 2 experience by making the already-built piec
 
 - Epic 2 exists so users can navigate triage, open categories, read email, and move through what matters first instead of brute-forcing the inbox. This story is the orchestration layer that fulfills that promise. [Source: _bmad-output/planning-artifacts/epics.md#Epic-2-Triage-Email-into-Clear-Categories-and-Act-on-Priority]
 - This story supports FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, and FR18 at a flow level by ensuring the system’s hierarchy is understandable and usable in sequence. [Source: _bmad-output/planning-artifacts/prd.md#Inbox-Clarity--Triage]
-- The PRD defines the key user outcome as quickly understanding what needs attention now, what is waiting on others, what needs a reply, and what is FYI, with inbox clarity within 5 minutes. [Source: _bmad-output/planning-artifacts/prd.md#User-Success] [Source: _bmad-output/planning-artifacts/prd.md#Measurable-Outcomes]
+- The PRD defines the key user outcome as quickly reaching inbox clarity across the canonical Email GPS categories, with priority-first triage helping users identify what needs attention and reach clarity within 5 minutes. [Source: _bmad-output/planning-artifacts/prd.md#User-Success] [Source: _bmad-output/planning-artifacts/prd.md#Measurable-Outcomes]
 - UX explicitly defines the day-to-day flow as Summary → Section → Email Action, with highest-priority-first drilling and detail view as the main action surface. [Source: _bmad-output/planning-artifacts/ux-design-specification.md#Summary--Section--Email-Action] [Source: _bmad-output/planning-artifacts/ux-design-specification.md#Journey-Patterns]
 
 ### Architecture Compliance

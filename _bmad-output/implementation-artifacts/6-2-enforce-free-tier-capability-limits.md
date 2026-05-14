@@ -95,6 +95,7 @@ This story should make plan enforcement feel predictable and fair. The user shou
 - Enforcement should remain consistent with previously established free-tier account-limit behavior. [Source: _bmad-output/implementation-artifacts/1-6-enforce-free-tier-account-limits-during-account-setup.md]
 - Plan-limit blocking must not disrupt features that are genuinely included in the free tier. [Source: _bmad-output/planning-artifacts/prd.md#Reliability]
 - Advanced-AI gating must remain compatible with remote-AI trust boundaries and mode controls already defined in Epic 5. [Source: _bmad-output/implementation-artifacts/5-1-ai-processing-mode-controls.md]
+- Capability states, required limit checks, blocked-state rendering rules, and the distinction between local product limits and backend billing enforcement must follow the trust/AI/entitlement contract artifact. [Source: _bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md]
 
 ### Suggested File Targets
 
@@ -139,6 +140,7 @@ This story should make plan enforcement feel predictable and fair. The user shou
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Project-Vision`
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Visual-Patterns`
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Accessibility-Strategy`
+- `_bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md`
 - `_bmad-output/implementation-artifacts/1-6-enforce-free-tier-account-limits-during-account-setup.md`
 - `_bmad-output/implementation-artifacts/5-1-ai-processing-mode-controls.md`
 - `_bmad-output/implementation-artifacts/6-1-free-vs-paid-capability-visibility.md`
@@ -161,6 +163,7 @@ pi
 - Created Story 6.2 for free-tier enforcement of agents, tools, and advanced AI capability limits.
 - Focused it on honest entitlement enforcement and clear distinction from technical failures.
 - Kept billing flow and multiple-account unlocking out of scope for later stories.
+- Updated Story 6.2 through approved Correct Course proposal to reference the trust/AI/entitlement contract artifact.
 
 ### File List
 

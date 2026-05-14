@@ -99,6 +99,7 @@ This story should turn the user’s correction action into a real, structured le
 
 - App stack remains native Swift + SwiftUI + SwiftData. [Source: _bmad-output/planning-artifacts/architecture.md#Selected-Starter-Native-SwiftUI-App-Foundation]
 - Structured learning signals should integrate with local-first storage/audit semantics and later AI runtime consumption paths. [Source: _bmad-output/planning-artifacts/architecture.md#Data-Architecture] [Source: _bmad-output/planning-artifacts/architecture.md#Implementation-Handoff]
+- Correction-learning signal shape, allowed v1 learning claims, audit linkage, and failure semantics must follow the trust/AI/entitlement contract artifact. [Source: _bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md]
 - Failure to capture a learning signal must not break the primary correction outcome or suggest false success. [Source: _bmad-output/planning-artifacts/prd.md#Reliability]
 - The distinction between user correction, system learning signal, and eventual future behavior should remain explicit. [Source: _bmad-output/planning-artifacts/prd.md#Risk-Mitigations]
 
@@ -145,6 +146,7 @@ This story should turn the user’s correction action into a real, structured le
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Emotional-Design-Principles`
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Feedback-Patterns`
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Accessibility-Strategy`
+- `_bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md`
 - `_bmad-output/implementation-artifacts/2-4-quick-recategorization-and-correction.md`
 - `_bmad-output/implementation-artifacts/4-1-explanation-and-action-provenance.md`
 
@@ -166,6 +168,7 @@ pi
 - Created Story 4.2 to formalize correction outcomes into structured learning signals.
 - Preserved lightweight UX while requiring honest trust/audit-backed capture semantics.
 - Kept deeper preference-editing and measurable learning-performance claims out of scope.
+- Updated Story 4.2 through approved Correct Course proposal to reference the trust/AI/entitlement contract artifact.
 
 ### File List
 

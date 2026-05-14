@@ -38,7 +38,7 @@ workflowType: 'prd'
 
 Ask Ernest is a private, AI-native email client for iPhone and Mac for busy professionals burdened by email volume, noise, and response friction. It reduces the cognitive load of email by surfacing what matters, suppressing what does not, and helping users respond faster with confidence. The goal is to turn email from mental overhead into a calm, useful workflow users trust.
 
-The core outcome is immediate inbox clarity. Users open Ask Ernest and quickly understand what needs attention, what is waiting on others, what requires a reply, and what is only informational. By combining prioritization, follow-up detection, task extraction, category-based triage, and AI-assisted drafting, Ask Ernest offloads cognitive work users currently manage manually.
+The core outcome is immediate inbox clarity. Users open Ask Ernest and quickly understand their email through the canonical v1 Email GPS categories: Your Name / For You, To Respond, Review, Responded, Waiting On, Receipts / Financials, and Newsletters, with a separate user-defined agent area for custom or additional agents. By combining prioritization, follow-up detection, task extraction, category-based triage, and AI-assisted drafting, Ask Ernest offloads cognitive work users currently manage manually.
 
 Ask Ernest is a greenfield product with high complexity. It is a full cross-account email client for Gmail, Outlook, and IMAP on iPhone and Mac, built around privacy-sensitive AI behavior, bounded agent actions, and user trust. It must never send or fully delete email without explicit permission.
 
@@ -61,11 +61,16 @@ This position is strengthened by three qualities: Apple-first design, local-firs
 
 Users experience Ask Ernest as an immediate reduction in email burden. Email is separated into logical labels or buckets so important messages are surfaced prominently while less important messages are grouped into separate categories. The core “aha” moment is realizing they spend less time on email because the app creates clarity for them.
 
-A primary usability target for v1 is reaching **inbox clarity within 5 minutes of opening the app**. Inbox clarity means users can quickly understand:
-- what needs attention now
-- what is waiting on others
-- what needs a reply
-- what is FYI
+A primary usability target for v1 is reaching **inbox clarity within 5 minutes of opening the app**. Inbox clarity means users can quickly understand email through the canonical v1 Email GPS categories:
+- Your Name / For You
+- To Respond
+- Review
+- Responded
+- Waiting On
+- Receipts / Financials
+- Newsletters
+
+The product may also provide a separate user-defined agent area for custom or additional agents, but that area is not a fixed top-level Email GPS category.
 
 ### Business Success
 
@@ -99,7 +104,7 @@ The MVP should prove that Ask Ernest can reduce the burden of email through a tr
 - full email client experience on **iPhone and Mac**
 - support for **Gmail, Outlook, and IMAP**
 - unified cross-account view
-- **Today / Waiting On / Needs Reply / FYI** style clarity
+- canonical v1 Email GPS category clarity: Your Name / For You, To Respond, Review, Responded, Waiting On, Receipts / Financials, and Newsletters, with a separate user-defined agent area for custom or additional agents
 - logical bucketing of important vs non-important email
 - inbox prioritization
 - follow-up suggestions
@@ -428,7 +433,7 @@ The most important competitive contrast is that Ask Ernest treats trust, auditab
 
 ### Validation Approach
 
-This innovation should be validated through usage behavior rather than stated preference alone. A strong signal is sustained product use by users who actively engage with important-email and for-your-eyes sections, then optionally return later to lower-priority buckets such as FYI or marketing email. That would indicate the system is successfully reshaping user attention and trust.
+This innovation should be validated through usage behavior rather than stated preference alone. A strong signal is sustained product use by users who actively engage with high-priority Email GPS categories such as Your Name / For You and To Respond, then optionally return later to lower-priority buckets such as Review, Receipts / Financials, or Newsletters. That would indicate the system is successfully reshaping user attention and trust.
 
 Validation should also look for signs that users repeatedly rely on Ernest’s categorization and workflow structure rather than treating it as a one-time novelty.
 

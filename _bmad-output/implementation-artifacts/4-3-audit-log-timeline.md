@@ -98,6 +98,7 @@ This story provides the dedicated audit-log review capability for Epic 4. Users 
 
 - App stack remains native Swift + SwiftUI + SwiftData. [Source: _bmad-output/planning-artifacts/architecture.md#Selected-Starter-Native-SwiftUI-App-Foundation]
 - Audit records are local-first, append-only, and immutable; the UI should reflect those assumptions rather than enabling destructive editing patterns. [Source: _bmad-output/planning-artifacts/architecture.md#API--Communication-Patterns] [Source: _bmad-output/planning-artifacts/architecture.md#Implementation-Handoff]
+- Audit event payload fields, immutability rules, user-visible summary constraints, and partial-history semantics must follow the trust/AI/entitlement contract artifact. [Source: _bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md]
 - Audit history should remain useful offline wherever local records are available. [Source: _bmad-output/planning-artifacts/prd.md#Offline-Mode]
 - Missing or stale sync detail must not imply that no action ever occurred. [Source: _bmad-output/planning-artifacts/prd.md#Reliability]
 
@@ -146,6 +147,7 @@ This story provides the dedicated audit-log review capability for Epic 4. Users 
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Project-Vision`
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Feedback-Patterns`
 - `_bmad-output/planning-artifacts/ux-design-specification.md#Accessibility-Strategy`
+- `_bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md`
 - `_bmad-output/implementation-artifacts/4-2-correction-learning-signals.md`
 - `_bmad-output/implementation-artifacts/4-1-explanation-and-action-provenance.md`
 
@@ -167,6 +169,7 @@ pi
 - Created Story 4.3 as the audit log timeline story for Epic 4.
 - Grounded the UI in local-first append-only audit records and honest partial-data disclosure.
 - Kept advanced filtering and analytics out of scope for MVP-oriented planning.
+- Updated Story 4.3 through approved Correct Course proposal to reference the trust/AI/entitlement contract artifact.
 
 ### File List
 
