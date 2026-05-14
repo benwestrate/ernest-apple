@@ -1,5 +1,5 @@
 # generated: 2026-05-13 19:53:39 CDT
-# last_updated: 2026-05-13 20:42:58 CDT
+# last_updated: 2026-05-14 00:09:00 CDT
 # project: ios
 # project_key: NOKEY
 # tracking_system: file-system
@@ -35,7 +35,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 
 generated: 2026-05-13 19:53:39 CDT
-last_updated: 2026-05-13 20:42:58 CDT
+last_updated: 2026-05-14 00:09:00 CDT
 project: ios
 project_key: NOKEY
 tracking_system: file-system
@@ -45,7 +45,7 @@ development_status:
   epic-1: in-progress
   1-1-create-the-multiplatform-app-shell: done
   1-2-establish-the-local-app-architecture-foundation: done
-  1-3-connect-an-imap-account-during-onboarding: ready-for-dev
+  1-3-connect-an-imap-account-during-onboarding: done
   1-4-connect-a-gmail-account-during-onboarding: ready-for-dev
   1-5-connect-an-outlook-account-during-onboarding: ready-for-dev
   1-6-enforce-free-tier-account-limits-during-account-setup: ready-for-dev

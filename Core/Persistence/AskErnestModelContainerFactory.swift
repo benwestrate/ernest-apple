@@ -5,7 +5,8 @@ enum AskErnestModelContainerFactory {
     static let modelTypes: [any PersistentModel.Type] = [
         PersistedMailAccount.self,
         PersistedMailMessageRecord.self,
-        PersistedAuditEvent.self
+        PersistedAuditEvent.self,
+        PersistedSecretCleanupReference.self
     ]
 
     @MainActor

@@ -1,8 +1,10 @@
 import SwiftUI
+import SwiftData
 
 struct RootView: View {
     private let configuration: AppShellConfiguration
     private let platform: AppPlatform
+    @Environment(\.modelContext) private var modelContext
     @State private var selectedRoute: AppRoute
 
     init(
@@ -25,11 +27,17 @@ struct RootView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(configuration.accessibilityLabel)
+        .task {
+            processPendingSecretCleanup()
+        }
     }
 
     private var phoneShell: some View {
         NavigationStack {
-            OnboardingEntryView(configuration: configuration)
+            OnboardingEntryView(
+                productName: configuration.productName,
+                makeAccountConnectionService: makeAccountConnectionService
+            )
                 .navigationTitle(configuration.productName)
         }
     }
@@ -59,7 +67,10 @@ struct RootView: View {
     private func routeContent(for route: AppRoute) -> some View {
         switch route {
         case .onboarding:
-            OnboardingEntryView(configuration: configuration)
+            OnboardingEntryView(
+                productName: configuration.productName,
+                makeAccountConnectionService: makeAccountConnectionService
+            )
         case .triage:
             PlaceholderRouteView(
                 title: "Triage",
@@ -72,24 +83,31 @@ struct RootView: View {
             )
         }
     }
-}
 
-private struct OnboardingEntryView: View {
-    let configuration: AppShellConfiguration
+    private func makeAccountConnectionService() -> MailAccountConnectionServicing {
+        IMAPAccountConnectionService()
+    }
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text(configuration.productName)
-                .font(.largeTitle)
-                .fontWeight(.semibold)
-                .accessibilityAddTraits(.isHeader)
-
-            Text("Your calm email workspace starts here.")
-                .font(.body)
-                .foregroundStyle(.secondary)
+    private func processPendingSecretCleanup() {
+        let secretStore = KeychainSecureSecretStore()
+        try? SwiftDataSecretCleanupScheduler(modelContext: modelContext)
+            .processPendingCleanup(using: secretStore)
+        guard let activeSecretReferences = try? activeSecretReferences() else {
+            return
         }
-        .padding()
-        .frame(maxWidth: 520, alignment: .leading)
+        try? FileBackedSecretCleanupFallback()
+            .processPendingCleanup(using: secretStore, protecting: activeSecretReferences)
+    }
+
+    private func activeSecretReferences() throws -> Set<StoredSecretReference> {
+        let accounts = try modelContext.fetch(FetchDescriptor<PersistedMailAccount>())
+        return Set(
+            accounts.compactMap { account in
+                account.secretReferenceIdentifier.isEmpty
+                    ? nil
+                    : StoredSecretReference(identifier: account.secretReferenceIdentifier)
+            }
+        )
     }
 }
 

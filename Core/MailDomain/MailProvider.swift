@@ -1,6 +1,6 @@
 import Foundation
 
-enum MailProvider: String, Hashable {
+enum MailProvider: String, Hashable, Sendable {
     case gmail
     case outlook
     case imap

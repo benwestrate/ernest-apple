@@ -1,6 +1,6 @@
 import Foundation
 
-struct MailAccountID: Hashable, RawRepresentable {
+struct MailAccountID: Hashable, RawRepresentable, Sendable {
     let rawValue: String
 
     init(_ rawValue: String) {
@@ -12,7 +12,7 @@ struct MailAccountID: Hashable, RawRepresentable {
     }
 }
 
-struct MailMessageID: Hashable, RawRepresentable {
+struct MailMessageID: Hashable, RawRepresentable, Sendable {
     let rawValue: String
 
     init(_ rawValue: String) {
@@ -24,7 +24,7 @@ struct MailMessageID: Hashable, RawRepresentable {
     }
 }
 
-struct MailThreadID: Hashable, RawRepresentable {
+struct MailThreadID: Hashable, RawRepresentable, Sendable {
     let rawValue: String
 
     init(_ rawValue: String) {
@@ -36,7 +36,7 @@ struct MailThreadID: Hashable, RawRepresentable {
     }
 }
 
-struct ProviderMessageID: Hashable, RawRepresentable {
+struct ProviderMessageID: Hashable, RawRepresentable, Sendable {
     let rawValue: String
 
     init(_ rawValue: String) {

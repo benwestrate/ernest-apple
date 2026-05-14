@@ -51,6 +51,8 @@ targets:
       - path: Tests/AppShellTests
       - path: Tests/CoreTests
         optional: true
+      - path: Tests/OnboardingTests
+        optional: true
     dependencies:
       - target: AskErnest
     settings:
@@ -63,6 +65,8 @@ targets:
     sources:
       - path: Tests/AppShellTests
       - path: Tests/CoreTests
+        optional: true
+      - path: Tests/OnboardingTests
         optional: true
     dependencies:
       - target: AskErnestMac

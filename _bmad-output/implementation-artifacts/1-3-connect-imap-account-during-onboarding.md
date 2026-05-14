@@ -1,6 +1,6 @@
 # Story 1.3: Connect an IMAP account during onboarding
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 
@@ -37,24 +37,35 @@ so that Ask Ernest can access my email and begin setup.
 
 ## Tasks / Subtasks
 
-- [ ] Add IMAP provider selection in onboarding (AC: 1)
-  - [ ] Present IMAP as a supported account type.
-  - [ ] Explain required connection settings in user-safe language.
-  - [ ] Keep the flow consistent with later Gmail and Outlook account selection.
-- [ ] Build IMAP credential entry and validation flow (AC: 2, 3, 4)
-  - [ ] Collect only the settings needed for initial connection.
-  - [ ] Validate required fields before attempting connection.
-  - [ ] Preserve entered values where safe after retryable failures.
-- [ ] Integrate secure credential storage handoff (AC: 5)
-  - [ ] Route credentials through the secure secret-handling layer.
-  - [ ] Ensure sensitive values are not printed, logged, or shown after submission.
-  - [ ] Store an account record suitable for later sync work.
-- [ ] Return to onboarding with connected account state (AC: 2, 6)
-  - [ ] Make successful IMAP connection visible in onboarding state.
-  - [ ] Keep the state provider-agnostic for downstream setup steps.
-- [ ] Add tests for IMAP onboarding behavior (AC: 1, 2, 3, 4, 5, 6)
-  - [ ] Feature tests for validation, success, invalid credentials, and network failure paths.
-  - [ ] Tests or checks that sensitive values are not exposed in UI-facing error messages.
+- [x] Add IMAP provider selection in onboarding (AC: 1)
+  - [x] Present IMAP as a supported account type.
+  - [x] Explain required connection settings in user-safe language.
+  - [x] Keep the flow consistent with later Gmail and Outlook account selection.
+- [x] Build IMAP credential entry and validation flow (AC: 2, 3, 4)
+  - [x] Collect only the settings needed for initial connection.
+  - [x] Validate required fields before attempting connection.
+  - [x] Preserve entered values where safe after retryable failures.
+- [x] Integrate secure credential storage handoff (AC: 5)
+  - [x] Route credentials through the secure secret-handling layer.
+  - [x] Ensure sensitive values are not printed, logged, or shown after submission.
+  - [x] Store an account record suitable for later sync work.
+- [x] Return to onboarding with connected account state (AC: 2, 6)
+  - [x] Make successful IMAP connection visible in onboarding state.
+  - [x] Keep the state provider-agnostic for downstream setup steps.
+- [x] Add tests for IMAP onboarding behavior (AC: 1, 2, 3, 4, 5, 6)
+  - [x] Feature tests for validation, success, invalid credentials, and network failure paths.
+  - [x] Tests or checks that sensitive values are not exposed in UI-facing error messages.
+
+### Review Findings
+
+- [x] [Review][Patch] IMAP connection succeeds without contacting an IMAP server [Integrations/IMAPProvider/IMAPProviderBoundary.swift:7]
+- [x] [Review][Patch] Connected account is not persisted for later onboarding steps [Apps/AskErnestApp/App/RootView.swift:81]
+- [x] [Review][Patch] Secure storage omits the required local wrapping encryption [Core/SecurityEncryption/SecretValue.swift:41]
+- [x] [Review][Patch] Account type list does not actually let the user select IMAP [Apps/AskErnestApp/App/RootView.swift:103]
+- [x] [Review][Patch] Repository save failure can leave an orphaned stored secret [Features/Onboarding/IMAPOnboardingFlow.swift:95]
+- [x] [Review][Patch] Unexpected connection failures are reported as account persistence failures [Features/Onboarding/IMAPOnboardingFlow.swift:102]
+- [x] [Review][Patch] Text fields validate trimmed values but submit untrimmed values [Features/Onboarding/IMAPOnboardingFlow.swift:87]
+- [x] [Review][Patch] Sanitized account IDs can collide for distinct email addresses [Integrations/IMAPProvider/IMAPProviderBoundary.swift:30]
 
 ## Dev Notes
 
@@ -118,12 +129,65 @@ GPT-5
 ### Debug Log References
 
 - Split from inline Epic 1 content in `_bmad-output/planning-artifacts/epics.md`.
+- 2026-05-13 21:03 CDT: Started Story 1.3 via BMAD dev cycle automation.
+- 2026-05-13 21:03 CDT: Confirmed RED for IMAP onboarding tests; build failed on missing onboarding connection models, secure secret store contract, and IMAP flow types.
+- 2026-05-13 21:06 CDT: Confirmed GREEN for `xcodebuild test -project AskErnest.xcodeproj -scheme AskErnest -destination 'platform=iOS Simulator,name=iPhone 17'` (23 tests passing).
+- 2026-05-13 21:07 CDT: Confirmed Mac regression with `xcodebuild test -project AskErnest.xcodeproj -scheme AskErnestMac -destination 'platform=macOS'` (23 tests passing).
+- 2026-05-13 21:08 CDT: Reconfirmed iOS and Mac regression after syncing the visible IMAP form to the sanitized post-submit flow state (23 tests passing per scheme).
+- 2026-05-13 22:23 CDT: Addressed BMAD review findings for real TLS IMAP authentication, SwiftData persistence, local wrapping encryption, async UI submit, transactional secret replacement, provider normalization, and durable secret-cleanup scheduling.
+- 2026-05-13 22:23 CDT: Confirmed iOS regression with `xcodebuild test -project AskErnest.xcodeproj -scheme AskErnest -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath /tmp/AskErnestTestDD -quiet`.
+- 2026-05-13 22:23 CDT: Confirmed Mac regression with `xcodebuild test -project AskErnest.xcodeproj -scheme AskErnestMac -destination 'platform=macOS' -derivedDataPath /tmp/AskErnestMacTestDD -quiet`.
+- 2026-05-14 00:09 CDT: Confirmed final iOS build/test, Mac test, and targeted onboarding suite after BMAD review hardening for real IMAP TLS authentication, provider-agnostic account configuration, durable secret cleanup, custom TLS ports, and async UI submission.
+- 2026-05-14 00:09 CDT: Final BMAD review pass clean: Blind Hunter `No findings`, Edge Case Hunter `[]`, Acceptance Auditor `No findings`.
+
+### Implementation Plan
+
+- Add provider-agnostic account connection domain models so onboarding can request IMAP connection without depending on integration-layer types.
+- Add onboarding selection/form state for IMAP, with Gmail and Outlook represented as later provider flows.
+- Add a secure secret value and Keychain-backed secret store boundary so credentials are redacted and stored through the security layer.
+- Add an IMAP provider connection service boundary for validated IMAP account handoff.
+- Add onboarding tests covering selection, validation, success, invalid credentials, network failure, retry preservation, and secret redaction.
 
 ### Completion Notes List
 
 - Created Story 1.3 as a ready-for-dev implementation artifact.
 - Kept full sync and provider-normalization work out of scope except for the connected-account handoff.
+- Task 1 complete: IMAP appears as a supported onboarding account type with required connection settings described in user-safe language alongside later Gmail and Outlook flows.
+- Task 2 complete: IMAP onboarding flow validates required fields, handles success and failure states, and preserves only safe retry values after retryable failures.
+- Task 3 complete: credentials pass through a redacted `SecretValue` and Keychain-backed secret store boundary before connected account persistence.
+- Task 4 complete: successful IMAP connection updates onboarding state with a provider-agnostic connected account.
+- Task 5 complete: added IMAP onboarding tests for provider selection, validation, success, invalid credentials, network failure, retry preservation, and sensitive-value redaction.
+- Story ready for review: all tasks/subtasks complete, sprint status synchronized to `review`, and iOS/Mac regression passed.
+- Review fixes complete: IMAP now performs TLS authentication before success, supports custom TLS ports while blocking cleartext port 143, persists provider-agnostic connected account configuration, stores wrapped secrets under replace-safe references, protects active secrets during cleanup, keeps onboarding UI in `Features/Onboarding`, and keeps provider technical failures mapped to user-safe retry states.
+- Story done: implementation, tests, and BMAD review all passed.
 
 ### File List
 
 - `_bmad-output/implementation-artifacts/1-3-connect-imap-account-during-onboarding.md`
+- `_bmad-output/implementation-artifacts/sprint-status.yaml`
+- `Apps/AskErnestApp/App/RootView.swift`
+- `AskErnest.xcodeproj/project.pbxproj`
+- `Core/MailDomain/MailAccountConnection.swift`
+- `Core/MailDomain/MailIdentifiers.swift`
+- `Core/MailDomain/MailProvider.swift`
+- `Core/MailDomain/MailAccountRepository.swift`
+- `Core/Persistence/AskErnestModelContainerFactory.swift`
+- `Core/Persistence/PersistedMailAccount.swift`
+- `Core/Persistence/PersistedSecretCleanupReference.swift`
+- `Core/Persistence/SwiftDataMailAccountRepository.swift`
+- `Core/Persistence/SwiftDataSecretCleanupScheduler.swift`
+- `Core/SecurityEncryption/SecretCleanupQueue.swift`
+- `Core/SecurityEncryption/SecretValue.swift`
+- `Features/Onboarding/IMAPOnboardingFlow.swift`
+- `Features/Onboarding/OnboardingAccountSelectionState.swift`
+- `Features/Onboarding/OnboardingEntryView.swift`
+- `Integrations/IMAPProvider/IMAPProviderBoundary.swift`
+- `Tests/CoreTests/ArchitectureBoundaryTests.swift`
+- `Tests/CoreTests/PersistenceFoundationTests.swift`
+- `Tests/OnboardingTests/IMAPOnboardingFlowTests.swift`
+- `project.yml`
+
+### Change Log
+
+- 2026-05-13: Started Story 1.3 and completed IMAP onboarding provider selection, validation, secure secret handoff, connected account state, and feature test coverage.
+- 2026-05-14: Completed review hardening, final verification, and marked Story 1.3 done.

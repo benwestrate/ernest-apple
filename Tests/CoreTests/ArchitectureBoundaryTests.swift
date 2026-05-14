@@ -65,7 +65,8 @@ final class ArchitectureBoundaryTests: XCTestCase {
             "ProviderMailNormalizer",
             "GmailProviderBoundary",
             "OutlookProviderBoundary",
-            "IMAPProviderBoundary"
+            "IMAPProviderBoundary",
+            "IMAPAccountConnectionService"
         ]
 
         for directory in restrictedDirectories {

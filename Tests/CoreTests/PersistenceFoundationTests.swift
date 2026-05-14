@@ -17,6 +17,7 @@ final class PersistenceFoundationTests: XCTestCase {
             id: "account-1",
             provider: .gmail,
             displayName: "Primary",
+            providerConfiguration: .none,
             createdAt: Date(timeIntervalSince1970: 1_714_000_000)
         )
         let message = PersistedMailMessageRecord(
@@ -58,6 +59,7 @@ final class PersistenceFoundationTests: XCTestCase {
             id: "account-1",
             provider: .gmail,
             displayName: "Primary",
+            providerConfiguration: .none,
             createdAt: Date(timeIntervalSince1970: 1_714_000_000)
         )
 
