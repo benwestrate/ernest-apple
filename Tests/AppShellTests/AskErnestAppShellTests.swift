@@ -31,6 +31,125 @@ final class AskErnestAppShellTests: XCTestCase {
         XCTAssertFalse(configuration.allowsMotionDependentNavigation)
     }
 
+    func testIOSInfoPlistDeclaresNativeLaunchScreenForFullHeightPhones() throws {
+        let plistURL = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appending(path: "Config/AskErnestInfo.plist")
+        let data = try Data(contentsOf: plistURL)
+        let plist = try XCTUnwrap(
+            PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any]
+        )
+
+        XCTAssertNotNil(plist["UILaunchScreen"] as? [String: Any])
+    }
+
+    func testDebugIMAPHarnessConfigurationRequiresExplicitEnvironmentOptIn() throws {
+        #if DEBUG
+        let disabled = IMAPHarnessRuntimeConfiguration.fromEnvironment([:])
+
+        XCTAssertFalse(disabled.isEnabled)
+        XCTAssertNil(disabled.tlsConfiguration())
+        #else
+        throw XCTSkip("Harness runtime configuration is debug-only.")
+        #endif
+    }
+
+    func testDebugIMAPHarnessConfigurationPinsGeneratedCertificateWhenEnabled() throws {
+        #if DEBUG
+        let configuration = IMAPHarnessRuntimeConfiguration.fromEnvironment([
+            "ASK_ERNEST_IMAP_HARNESS": "1",
+            "ASK_ERNEST_IMAP_HARNESS_CERT_DER_BASE64": Data([0x01, 0x02, 0x03]).base64EncodedString()
+        ])
+
+        XCTAssertTrue(configuration.isEnabled)
+        XCTAssertNotNil(configuration.tlsConfiguration())
+        #else
+        throw XCTSkip("Harness runtime configuration is debug-only.")
+        #endif
+    }
+
+    func testDebugIMAPHarnessConfigurationKeepsFilePathFallbackForTests() throws {
+        #if DEBUG
+        let certificateURL = FileManager.default.temporaryDirectory
+            .appending(path: "ask-ernest-test-greenmail.der")
+        try Data([0x01, 0x02, 0x03]).write(to: certificateURL)
+        defer {
+            try? FileManager.default.removeItem(at: certificateURL)
+        }
+
+        let configuration = IMAPHarnessRuntimeConfiguration.fromEnvironment([
+            "ASK_ERNEST_IMAP_HARNESS": "1",
+            "ASK_ERNEST_IMAP_HARNESS_CERT_DER_PATH": certificateURL.path
+        ])
+
+        XCTAssertNotNil(configuration.tlsConfiguration())
+        #else
+        throw XCTSkip("Harness runtime configuration is debug-only.")
+        #endif
+    }
+
+    func testDebugIMAPHarnessConfigurationAcceptsSimulatorChildEnvironmentNames() throws {
+        #if DEBUG
+        let configuration = IMAPHarnessRuntimeConfiguration.fromEnvironment([
+            "SIMCTL_CHILD_ASK_ERNEST_IMAP_HARNESS": "1",
+            "SIMCTL_CHILD_ASK_ERNEST_IMAP_HARNESS_CERT_DER_BASE64": Data([0x01, 0x02, 0x03]).base64EncodedString()
+        ])
+
+        XCTAssertTrue(configuration.isEnabled)
+        XCTAssertNotNil(configuration.tlsConfiguration())
+        #else
+        throw XCTSkip("Harness runtime configuration is debug-only.")
+        #endif
+    }
+
+    func testDebugIMAPHarnessConfigurationProvidesManualEntryDefaults() throws {
+        #if DEBUG
+        let configuration = IMAPHarnessRuntimeConfiguration.fromEnvironment([
+            "ASK_ERNEST_IMAP_HARNESS": "1",
+            "ASK_ERNEST_IMAP_EMAIL": "test1@localhost",
+            "ASK_ERNEST_IMAP_HOST": "127.0.0.1",
+            "ASK_ERNEST_IMAP_PORT": "3993",
+            "ASK_ERNEST_IMAP_USERNAME": "test1",
+            "ASK_ERNEST_IMAP_PASSWORD": "pwd1"
+        ])
+
+        let form = try XCTUnwrap(configuration.manualEntryForm())
+        XCTAssertEqual(form.emailAddress, "test1@localhost")
+        XCTAssertEqual(form.incomingServer, "127.0.0.1")
+        XCTAssertEqual(form.port, 3993)
+        XCTAssertEqual(form.username, "test1")
+        XCTAssertEqual(form.password, SecretValue("pwd1"))
+        #else
+        throw XCTSkip("Harness runtime configuration is debug-only.")
+        #endif
+    }
+
+    func testDebugIMAPHarnessConfigurationAcceptsLaunchArguments() throws {
+        #if DEBUG
+        let configuration = IMAPHarnessRuntimeConfiguration.fromProcessInfo(
+            arguments: [
+                "--ask-ernest-imap-harness=1",
+                "--ask-ernest-imap-email=test1@localhost",
+                "--ask-ernest-imap-host=127.0.0.1",
+                "--ask-ernest-imap-port=3993",
+                "--ask-ernest-imap-username=test1",
+                "--ask-ernest-imap-password=pwd1",
+                "--ask-ernest-imap-harness-cert-der-base64=\(Data([0x01, 0x02, 0x03]).base64EncodedString())"
+            ],
+            environment: [:]
+        )
+
+        XCTAssertTrue(configuration.isEnabled)
+        XCTAssertNotNil(configuration.tlsConfiguration())
+        XCTAssertEqual(configuration.manualEntryForm()?.incomingServer, "127.0.0.1")
+        XCTAssertEqual(configuration.manualEntryForm()?.port, 3993)
+        #else
+        throw XCTSkip("Harness runtime configuration is debug-only.")
+        #endif
+    }
+
     func testPhoneRootShellCanBeHosted() {
         let rootView = RootView(configuration: .initial, platform: .phone)
 

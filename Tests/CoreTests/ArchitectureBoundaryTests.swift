@@ -10,10 +10,12 @@ final class ArchitectureBoundaryTests: XCTestCase {
     func testFeatureDependenciesUseCoreContractsInsteadOfProviderImplementations() {
         let dependencies = OnboardingFeatureDependencies(
             accountRepository: MailAccountRepositoryContractPlaceholder(),
+            agentConfigurationRepository: AgentConfigurationRepositoryContractPlaceholder(),
             auditRecorder: AuditTrustRecorderContractPlaceholder()
         )
 
         XCTAssertTrue(dependencies.usesCoreMailDomainContract)
+        XCTAssertTrue(dependencies.usesAgentConfigurationBoundary)
         XCTAssertTrue(dependencies.usesAuditTrustContract)
         XCTAssertFalse(dependencies.exposesProviderSpecificImplementation)
     }

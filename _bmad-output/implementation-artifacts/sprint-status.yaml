@@ -1,5 +1,5 @@
 # generated: 2026-05-13 19:53:39 CDT
-# last_updated: 2026-06-19 14:47:42 CDT
+# last_updated: 2026-06-19 16:12:00 CDT
 # project: ios
 # project_key: NOKEY
 # tracking_system: file-system
@@ -35,7 +35,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 
 generated: 2026-05-13 19:53:39 CDT
-last_updated: 2026-06-19 14:47:42 CDT
+last_updated: 2026-06-19 16:12:00 CDT
 project: ios
 project_key: NOKEY
 tracking_system: file-system
@@ -49,7 +49,7 @@ development_status:
   1-4-connect-a-gmail-account-during-onboarding: review
   1-5-connect-an-outlook-account-during-onboarding: review
   1-6-enforce-free-tier-account-limits-during-account-setup: review
-  1-7-accept-suggested-starter-agents-and-finish-onboarding: ready-for-dev
+  1-7-accept-suggested-starter-agents-and-finish-onboarding: review
   1-8-show-the-first-triaged-inbox-on-iphone: ready-for-dev
   1-9-show-the-triaged-inbox-on-mac-with-native-multi-column-layout: ready-for-dev
   1-10-support-offline-ready-local-inbox-access-and-local-notifications: ready-for-dev
