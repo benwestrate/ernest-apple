@@ -27,12 +27,6 @@ struct OnboardingAccountSelectionState: Equatable, Sendable {
                 displayName: "Gmail",
                 connectionExplanation: "Connect with Google authorization. Ask Ernest stores account tokens securely and never shows them in setup.",
                 requiredConnectionDetails: []
-            ),
-            OnboardingAccountType(
-                provider: .outlook,
-                displayName: "Outlook",
-                connectionExplanation: "Microsoft sign-in will be added in a separate provider flow.",
-                requiredConnectionDetails: []
             )
         ]
     )

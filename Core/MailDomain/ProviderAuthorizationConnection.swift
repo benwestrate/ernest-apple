@@ -37,23 +37,39 @@ enum ProviderAuthorizationFailure: Error, Equatable, Sendable {
     }
 
     var userFacingMessage: String {
+        userFacingMessage(for: .gmail)
+    }
+
+    func userFacingMessage(for provider: MailProvider) -> String {
+        let providerName = Self.providerName(for: provider)
         switch self {
         case .cancelled:
-            return "Google authorization was cancelled. You can retry when you are ready."
+            return "\(providerName) authorization was cancelled. You can retry when you are ready."
         case .denied:
-            return "Google authorization was not approved. Ask Ernest needs approval before connecting Gmail."
+            return "\(providerName) authorization was not approved. Ask Ernest needs approval before connecting \(providerName)."
         case .networkUnavailable:
-            return "Ask Ernest could not reach Google. Check your connection and try again."
+            return "Ask Ernest could not reach \(providerName). Check your connection and try again."
         case .providerUnavailable:
-            return "Google authorization is unavailable right now. Try again before continuing."
+            return "\(providerName) authorization is unavailable right now. Try again before continuing."
         case .configurationUnavailable:
-            return "Google authorization is not configured for this build."
+            return "\(providerName) authorization is not configured for this build."
         case .authorizationFailed:
-            return "Ask Ernest could not complete Google authorization. Try again before continuing."
+            return "Ask Ernest could not complete \(providerName) authorization. Try again before continuing."
         case .secureStorageUnavailable:
-            return "Ask Ernest could not store the Gmail account securely. Try again before continuing."
+            return "Ask Ernest could not store the \(providerName) account securely. Try again before continuing."
         case .accountPersistenceFailed:
-            return "Ask Ernest could not save the connected Gmail account. Try again before continuing."
+            return "Ask Ernest could not save the connected \(providerName) account. Try again before continuing."
+        }
+    }
+
+    private static func providerName(for provider: MailProvider) -> String {
+        switch provider {
+        case .gmail:
+            return "Google"
+        case .outlook:
+            return "Outlook"
+        case .imap:
+            return "provider"
         }
     }
 }
