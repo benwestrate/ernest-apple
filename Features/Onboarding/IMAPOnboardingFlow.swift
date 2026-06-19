@@ -39,6 +39,7 @@ struct IMAPConnectionForm: Equatable {
 enum OnboardingIMAPConnectionState: Equatable {
     case idle
     case connecting
+    case blockedByAccountLimit(AccountConnectionLimitPresentation)
     case connected(ConnectedMailAccount)
     case failed(AccountConnectionFailure)
 
@@ -56,6 +57,7 @@ struct IMAPOnboardingFlow {
     private let secretStore: SecureSecretStoring
     private let secretCleanupScheduler: SecretCleanupScheduling
     private let secretCleanupFallbackScheduler: SecretCleanupScheduling
+    private let accountLimitPolicy: AccountConnectionLimitPolicy
 
     private(set) var form: IMAPConnectionForm = .empty
     private(set) var state: OnboardingIMAPConnectionState = .idle
@@ -68,13 +70,15 @@ struct IMAPOnboardingFlow {
         accountRepository: MailAccountRepository,
         secretStore: SecureSecretStoring,
         secretCleanupScheduler: SecretCleanupScheduling = NoopSecretCleanupScheduler(),
-        secretCleanupFallbackScheduler: SecretCleanupScheduling = FileBackedSecretCleanupFallback()
+        secretCleanupFallbackScheduler: SecretCleanupScheduling = FileBackedSecretCleanupFallback(),
+        accountLimitPolicy: AccountConnectionLimitPolicy = AccountConnectionLimitPolicy()
     ) {
         self.accountConnectionService = accountConnectionService
         self.accountRepository = accountRepository
         self.secretStore = secretStore
         self.secretCleanupScheduler = secretCleanupScheduler
         self.secretCleanupFallbackScheduler = secretCleanupFallbackScheduler
+        self.accountLimitPolicy = accountLimitPolicy
     }
 
     var userFacingMessage: String {
@@ -83,6 +87,8 @@ struct IMAPOnboardingFlow {
             return ""
         case .connecting:
             return "Connecting IMAP account..."
+        case .blockedByAccountLimit(let presentation):
+            return presentation.message
         case .connected:
             return "IMAP account connected."
         case .failed(let failure):
@@ -93,6 +99,20 @@ struct IMAPOnboardingFlow {
     mutating func submit(form submittedForm: IMAPConnectionForm) {
         let normalizedForm = submittedForm.normalized
         form = normalizedForm
+
+        do {
+            guard try applyAccountLimitGate(
+                for: .imap,
+                normalizedForm: normalizedForm,
+                allowsKnownReconnect: hasKnownReconnectCandidate(for: .imap, emailAddress: normalizedForm.emailAddress)
+            ) else {
+                return
+            }
+        } catch {
+            state = .failed(.accountPersistenceFailed)
+            form = normalizedForm.safeRetryCopy
+            return
+        }
 
         let missingFields = Self.missingRequiredFields(in: normalizedForm)
         guard missingFields.isEmpty else {
@@ -163,6 +183,20 @@ struct IMAPOnboardingFlow {
     mutating func submitFromUserInterface(form submittedForm: IMAPConnectionForm) async {
         let normalizedForm = submittedForm.normalized
         form = normalizedForm
+
+        do {
+            guard try applyAccountLimitGate(
+                for: .imap,
+                normalizedForm: normalizedForm,
+                allowsKnownReconnect: hasKnownReconnectCandidate(for: .imap, emailAddress: normalizedForm.emailAddress)
+            ) else {
+                return
+            }
+        } catch {
+            state = .failed(.accountPersistenceFailed)
+            form = normalizedForm.safeRetryCopy
+            return
+        }
 
         let missingFields = Self.missingRequiredFields(in: normalizedForm)
         guard missingFields.isEmpty else {
@@ -319,6 +353,35 @@ struct IMAPOnboardingFlow {
             connectedAccounts[existingIndex] = account
         } else {
             connectedAccounts.append(account)
+        }
+    }
+
+    private mutating func applyAccountLimitGate(
+        for provider: MailProvider,
+        normalizedForm: IMAPConnectionForm,
+        allowsKnownReconnect: Bool = false
+    ) throws -> Bool {
+        if allowsKnownReconnect {
+            return true
+        }
+
+        let decision = accountLimitPolicy.evaluateConnectionRequest(
+            provider: provider,
+            existingAccountCount: try accountRepository.connectedAccountCount()
+        )
+        switch decision {
+        case .allowed:
+            return true
+        case .blocked(let presentation):
+            state = .blockedByAccountLimit(presentation)
+            form = normalizedForm.safeRetryCopy
+            return false
+        }
+    }
+
+    private func hasKnownReconnectCandidate(for provider: MailProvider, emailAddress: String) -> Bool {
+        connectedAccounts.contains {
+            $0.provider == provider && $0.emailAddress.caseInsensitiveCompare(emailAddress) == .orderedSame
         }
     }
 

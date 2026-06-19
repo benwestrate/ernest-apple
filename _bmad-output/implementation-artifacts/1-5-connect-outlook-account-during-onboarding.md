@@ -1,6 +1,6 @@
 # Story 1.5: Connect an Outlook account during onboarding
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -37,22 +37,26 @@ so that Ask Ernest can access my Outlook email and begin setup.
 
 ## Tasks / Subtasks
 
-- [ ] Add Outlook provider selection in onboarding (AC: 1)
-  - [ ] Present Outlook as a supported account type.
-  - [ ] Explain that Microsoft authorization is required.
-- [ ] Integrate Outlook authorization flow (AC: 2, 3, 4)
-  - [ ] Start the Microsoft authorization flow from onboarding.
-  - [ ] Handle success, cancellation, denial, provider failure, and connectivity failure distinctly.
-  - [ ] Prevent ambiguous partially connected account states.
-- [ ] Store Outlook token/account state securely (AC: 5, 6)
-  - [ ] Route tokens through secure local secret handling.
-  - [ ] Create/update the provider-agnostic connected account record.
-  - [ ] Return onboarding to a confirmed connected state.
-- [ ] Add tests for Outlook onboarding behavior (AC: 1, 2, 3, 4, 5, 6)
-  - [ ] Feature tests for success, cancellation, denial, and retryable failure.
-  - [ ] Checks that tokens and raw provider errors are not exposed in user-facing surfaces.
+- [x] Add Outlook provider selection in onboarding (AC: 1)
+  - [x] Present Outlook as a supported account type.
+  - [x] Explain that Microsoft authorization is required.
+- [x] Integrate Outlook authorization flow (AC: 2, 3, 4)
+  - [x] Start the Microsoft authorization flow from onboarding.
+  - [x] Handle success, cancellation, denial, provider failure, and connectivity failure distinctly.
+  - [x] Prevent ambiguous partially connected account states.
+- [x] Store Outlook token/account state securely (AC: 5, 6)
+  - [x] Route tokens through secure local secret handling.
+  - [x] Create/update the provider-agnostic connected account record.
+  - [x] Return onboarding to a confirmed connected state.
+- [x] Add tests for Outlook onboarding behavior (AC: 1, 2, 3, 4, 5, 6)
+  - [x] Feature tests for success, cancellation, denial, and retryable failure.
+  - [x] Checks that tokens and raw provider errors are not exposed in user-facing surfaces.
 
 ## Dev Notes
+
+### Version 2 Deferral
+
+Outlook account connection has been moved out of the current onboarding release and is hidden from the default account setup choices. The provider implementation remains compiled and tested so it can be re-enabled for v2 without rebuilding the integration from scratch.
 
 ### Story Intent
 
@@ -118,12 +122,57 @@ GPT-5
 ### Debug Log References
 
 - Split from inline Epic 1 content in `_bmad-output/planning-artifacts/epics.md`.
+- 2026-06-19 13:34 CDT: Red test run failed as expected on missing Outlook authorization types.
+- 2026-06-19 13:41 CDT: Focused onboarding tests passed on iPhone 17 Pro simulator (23 tests).
+- 2026-06-19 13:43 CDT: Full iOS regression suite passed with `-parallel-testing-enabled NO` (66 tests).
+- 2026-06-19 13:44 CDT: macOS regression suite passed with `xcodebuild -project AskErnest.xcodeproj -scheme AskErnestMac -configuration Debug -parallel-testing-enabled NO test` (66 tests).
+- 2026-06-19 13:54 CDT: Manually verified iOS Simulator onboarding UI: selected Outlook, confirmed Microsoft authorization copy, clicked Connect Outlook, and observed `Outlook authorization is not configured for this build.`
+- 2026-06-19 13:54 CDT: Manually verified macOS onboarding UI: selected Outlook, confirmed Microsoft authorization copy, clicked Connect Outlook, and observed `Outlook authorization is not configured for this build.`
+- 2026-06-19 14:12 CDT: Focused onboarding tests passed on iPhone 17 Pro simulator after Microsoft Graph scope/config hardening (25 tests).
+- 2026-06-19 14:12 CDT: Full iOS regression suite passed with `-parallel-testing-enabled NO` (68 tests).
+- 2026-06-19 14:12 CDT: macOS regression suite passed with `xcodebuild -project AskErnest.xcodeproj -scheme AskErnestMac -configuration Debug -parallel-testing-enabled NO test` (68 tests).
+- 2026-06-19 14:13 CDT: Confirmed no `OUTLOOK_OAUTH_CLIENT_ID` is configured in the worktree or process environment; live Microsoft authorization requires a real Entra app registration client ID for `com.askernest.oauth.outlook:/oauth2redirect/microsoft`.
+- 2026-06-19 14:14 CDT: Rebuilt and launched current iOS app on iPhone 17 Pro simulator; Computer Use selected Outlook and confirmed the missing-client-ID failure remains explicit.
+- 2026-06-19 14:15 CDT: Re-launched current macOS app; Computer Use listed the running app but could not attach due bundle-id mismatch, so System Events accessibility selected Outlook and confirmed the missing-client-ID failure remains explicit.
+- 2026-06-19 14:28 CDT: Focused onboarding tests passed after hiding Outlook from default account selection (25 tests).
+- 2026-06-19 14:28 CDT: Full iOS regression suite passed with `-parallel-testing-enabled NO` after hiding Outlook (68 tests).
+- 2026-06-19 14:29 CDT: macOS regression suite passed with `xcodebuild -project AskErnest.xcodeproj -scheme AskErnestMac -configuration Debug -parallel-testing-enabled NO test` after hiding Outlook (68 tests).
+- 2026-06-19 14:31 CDT: Reinstalled and launched current iOS app on iPhone 17 Pro simulator; onboarding shows IMAP and Gmail only, with no Outlook setup button.
+- 2026-06-19 14:31 CDT: Re-launched current macOS app; System Events accessibility reports two content buttons in onboarding, matching IMAP and Gmail only.
 
 ### Completion Notes List
 
 - Created Story 1.5 as a ready-for-dev implementation artifact.
 - Kept the story focused on Outlook authorization and connected-account state.
+- Added Outlook as a selectable onboarding provider with Microsoft authorization copy and retry-accessible presentation.
+- Implemented Outlook authorization service, OAuth configuration validation, Microsoft authorization session wiring, Graph user handoff, provider-agnostic connected account creation, and secure token routing through `SecureSecretStoring`.
+- Reused the existing local connected-account persistence and deferred secret cleanup behavior so failed/cancelled flows do not leave partially connected accounts.
+- Added tests for Outlook selection, configuration validation, success, cancellation, denial, provider/network retryable failures, missing scopes, and redaction of tokens/provider internals.
+- Completed manual UI checks on iOS Simulator and macOS for the Outlook selection and local configuration-failure recovery path.
+- Hardened Microsoft OAuth handling to request and validate fully-qualified Graph scopes, include requested scopes during token exchange, accept short Graph scope aliases in responses, and allow local runtime configuration via `OUTLOOK_OAUTH_*` environment variables.
+- Live end-to-end Microsoft sign-in remains blocked until a Microsoft Entra app registration client ID is provided for the app's registered redirect URI.
+- Rechecked iOS Simulator and macOS onboarding UI after hardening; both platforms still present Outlook authorization and fail clearly when the client ID is absent.
+- Moved Outlook setup to v2 by removing it from the default onboarding account type list while keeping the underlying provider implementation dormant and tested.
 
 ### File List
 
+- `Apps/AskErnestApp/App/RootView.swift`
+- `AskErnest.xcodeproj/project.pbxproj`
+- `Config/AskErnestInfo.plist`
+- `Config/AskErnestMacInfo.plist`
+- `Core/MailDomain/ProviderAuthorizationConnection.swift`
+- `Features/Onboarding/GmailOnboardingFlow.swift`
+- `Features/Onboarding/OnboardingAccountSelectionState.swift`
+- `Features/Onboarding/OnboardingEntryView.swift`
+- `Integrations/OutlookProvider/OutlookProviderBoundary.swift`
+- `Tests/OnboardingTests/GmailOnboardingFlowTests.swift`
 - `_bmad-output/implementation-artifacts/1-5-connect-outlook-account-during-onboarding.md`
+- `_bmad-output/implementation-artifacts/sprint-status.yaml`
+- `project.yml`
+
+### Change Log
+
+- 2026-06-19 13:44 CDT: Implemented Outlook onboarding authorization and secure connected-account handoff; story ready for review.
+- 2026-06-19 14:13 CDT: Hardened Outlook OAuth scope/config behavior and re-ran iOS/macOS regression suites.
+- 2026-06-19 14:15 CDT: Rechecked iOS/macOS Outlook onboarding UI on current build; live sign-in remains waiting on Microsoft client ID.
+- 2026-06-19 14:31 CDT: Hid Outlook from onboarding for v2 deferral and re-ran iOS/macOS verification.

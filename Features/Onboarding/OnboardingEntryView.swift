@@ -5,6 +5,7 @@ struct OnboardingEntryView: View {
     let productName: String
     let makeAccountConnectionService: () -> MailAccountConnectionServicing
     let makeProviderAuthorizationService: (MailProvider) -> ProviderAuthorizationServicing
+    let onAccountLimitUpgradeRequested: () -> Void
     @Environment(\.modelContext) private var modelContext
     private let selectionState: OnboardingAccountSelectionState
     @State private var form = IMAPConnectionForm.empty
@@ -12,20 +13,24 @@ struct OnboardingEntryView: View {
     @State private var selectedProvider: MailProvider?
     @State private var flow: IMAPOnboardingFlow?
     @State private var gmailFlow: GmailOnboardingFlow?
+    @State private var outlookFlow: OutlookOnboardingFlow?
     @State private var isSubmittingIMAPConnection = false
     @State private var isSubmittingGmailConnection = false
+    @State private var isSubmittingOutlookConnection = false
     @State private var submissionTask: Task<Void, Never>?
 
     init(
         productName: String,
         selectionState: OnboardingAccountSelectionState = .default,
         makeAccountConnectionService: @escaping () -> MailAccountConnectionServicing,
-        makeProviderAuthorizationService: @escaping (MailProvider) -> ProviderAuthorizationServicing
+        makeProviderAuthorizationService: @escaping (MailProvider) -> ProviderAuthorizationServicing,
+        onAccountLimitUpgradeRequested: @escaping () -> Void = {}
     ) {
         self.productName = productName
         self.selectionState = selectionState
         self.makeAccountConnectionService = makeAccountConnectionService
         self.makeProviderAuthorizationService = makeProviderAuthorizationService
+        self.onAccountLimitUpgradeRequested = onAccountLimitUpgradeRequested
     }
 
     var body: some View {
@@ -46,7 +51,7 @@ struct OnboardingEntryView: View {
                     AccountTypeSelectionView(
                         accountTypes: selectionState.supportedAccountTypes,
                         selectedProvider: $selectedProvider,
-                        isDisabled: isSubmittingIMAPConnection || isSubmittingGmailConnection
+                        isDisabled: isSubmittingIMAPConnection || isSubmittingGmailConnection || isSubmittingOutlookConnection
                     )
                 }
                 .padding()
@@ -61,17 +66,25 @@ struct OnboardingEntryView: View {
             submissionTask = nil
             isSubmittingIMAPConnection = false
             isSubmittingGmailConnection = false
+            isSubmittingOutlookConnection = false
         }
         .task {
             let processor = SwiftDataSecretCleanupScheduler(modelContext: modelContext)
             makeIMAPOnboardingFlow().processPendingSecretCleanup(using: processor)
             makeGmailOnboardingFlow().processPendingSecretCleanup(using: processor)
+            makeOutlookOnboardingFlow().processPendingSecretCleanup(using: processor)
         }
     }
 
     @ViewBuilder
     private var selectedProviderConnectionView: some View {
-        if selectedProvider == .imap {
+        if let presentation = activeAccountLimitPresentation {
+            AccountLimitBlockedView(
+                presentation: presentation,
+                onUpgrade: requestAccountLimitUpgrade,
+                onCancel: cancelAccountLimitBlock
+            )
+        } else if selectedProvider == .imap {
             IMAPConnectionFormView(
                 explanation: imapConnectionExplanation,
                 form: $form,
@@ -90,9 +103,39 @@ struct OnboardingEntryView: View {
                 isSubmitting: isSubmittingGmailConnection,
                 onSubmit: submitGmailAuthorization
             )
+        } else if selectedProvider == .outlook {
+            OutlookAuthorizationView(
+                explanation: outlookConnectionExplanation,
+                authorizationExplanation: outlookFlow?.authorizationExplanation ?? "Microsoft authorization is required before Ask Ernest can connect Outlook.",
+                state: isSubmittingOutlookConnection ? .authorizing : outlookFlow?.state,
+                message: isSubmittingOutlookConnection ? "Opening Microsoft authorization..." : (outlookFlow?.userFacingMessage ?? ""),
+                isSubmitting: isSubmittingOutlookConnection,
+                onSubmit: submitOutlookAuthorization
+            )
         } else if let selectedProvider {
             ProviderUnavailableView(provider: selectedProvider)
         }
+    }
+
+    private var activeAccountLimitPresentation: AccountConnectionLimitPresentation? {
+        switch selectedProvider {
+        case .imap:
+            if case .blockedByAccountLimit(let presentation) = flow?.state {
+                return presentation
+            }
+        case .gmail:
+            if case .blockedByAccountLimit(let presentation) = gmailFlow?.state {
+                return presentation
+            }
+        case .outlook:
+            if case .blockedByAccountLimit(let presentation) = outlookFlow?.state {
+                return presentation
+            }
+        case nil:
+            return nil
+        }
+
+        return nil
     }
 
     private var onboardingBackground: Color {
@@ -111,6 +154,10 @@ struct OnboardingEntryView: View {
 
     private var gmailConnectionExplanation: String {
         selectionState.supportedAccountTypes.first { $0.provider == .gmail }?.connectionExplanation ?? ""
+    }
+
+    private var outlookConnectionExplanation: String {
+        selectionState.supportedAccountTypes.first { $0.provider == .outlook }?.connectionExplanation ?? ""
     }
 
     private func submitIMAPConnection() {
@@ -145,6 +192,14 @@ struct OnboardingEntryView: View {
         }
     }
 
+    private func requestAccountLimitUpgrade() {
+        onAccountLimitUpgradeRequested()
+    }
+
+    private func cancelAccountLimitBlock() {
+        selectedProvider = nil
+    }
+
     private func submitGmailAuthorization() {
         guard isSubmittingGmailConnection == false else {
             return
@@ -167,6 +222,28 @@ struct OnboardingEntryView: View {
         }
     }
 
+    private func submitOutlookAuthorization() {
+        guard isSubmittingOutlookConnection == false else {
+            return
+        }
+
+        isSubmittingOutlookConnection = true
+        let startingFlow = outlookFlow ?? makeOutlookOnboardingFlow()
+
+        submissionTask = Task {
+            defer {
+                isSubmittingOutlookConnection = false
+                submissionTask = nil
+            }
+            var submittedFlow = startingFlow
+            await submittedFlow.authorizeFromUserInterface()
+            guard Task.isCancelled == false else {
+                return
+            }
+            outlookFlow = submittedFlow
+        }
+    }
+
     private func makeIMAPOnboardingFlow() -> IMAPOnboardingFlow {
         IMAPOnboardingFlow(
             accountConnectionService: makeAccountConnectionService(),
@@ -179,6 +256,15 @@ struct OnboardingEntryView: View {
     private func makeGmailOnboardingFlow() -> GmailOnboardingFlow {
         GmailOnboardingFlow(
             authorizationService: makeProviderAuthorizationService(.gmail),
+            accountRepository: SwiftDataMailAccountRepository(modelContext: modelContext),
+            secretStore: KeychainSecureSecretStore(),
+            secretCleanupScheduler: SwiftDataSecretCleanupScheduler(modelContext: modelContext)
+        )
+    }
+
+    private func makeOutlookOnboardingFlow() -> OutlookOnboardingFlow {
+        OutlookOnboardingFlow(
+            authorizationService: makeProviderAuthorizationService(.outlook),
             accountRepository: SwiftDataMailAccountRepository(modelContext: modelContext),
             secretStore: KeychainSecureSecretStore(),
             secretCleanupScheduler: SwiftDataSecretCleanupScheduler(modelContext: modelContext)
@@ -263,6 +349,37 @@ private struct ProviderUnavailableView: View {
     }
 }
 
+private struct AccountLimitBlockedView: View {
+    let presentation: AccountConnectionLimitPresentation
+    let onUpgrade: () -> Void
+    let onCancel: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label(presentation.title, systemImage: "lock")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+
+            Text(presentation.message)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .accessibilityLabel(presentation.accessibilityLabel)
+
+            HStack(spacing: 12) {
+                Button(action: onUpgrade) {
+                    Label(presentation.upgradeButtonLabel, systemImage: "arrow.up.circle")
+                }
+                .buttonStyle(.borderedProminent)
+
+                Button(action: onCancel) {
+                    Text(presentation.cancelButtonLabel)
+                }
+                .buttonStyle(.bordered)
+            }
+        }
+    }
+}
+
 private struct GmailAuthorizationView: View {
     let explanation: String
     let authorizationExplanation: String
@@ -308,6 +425,8 @@ private struct GmailAuthorizationView: View {
         switch state {
         case .connected:
             return .green
+        case .blockedByAccountLimit:
+            return .secondary
         case .failed:
             return .red
         case .idle, .authorizing, nil:
@@ -334,6 +453,82 @@ struct GmailAuthorizationPresentation: Equatable {
         }
 
         return failure.isRetryable ? "Retry Gmail authorization" : "Connect Gmail"
+    }
+}
+
+private struct OutlookAuthorizationView: View {
+    let explanation: String
+    let authorizationExplanation: String
+    let state: OnboardingOutlookConnectionState?
+    let message: String
+    let isSubmitting: Bool
+    let onSubmit: () -> Void
+
+    var body: some View {
+        let presentation = OutlookAuthorizationPresentation(state: state, message: message)
+
+        VStack(alignment: .leading, spacing: 12) {
+            Text(presentation.title)
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+
+            Text(explanation)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            Text(authorizationExplanation)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+
+            Button(action: onSubmit) {
+                Label(presentation.retryButtonLabel, systemImage: presentation.retryButtonSystemImage)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(isSubmitting)
+            .accessibilityLabel(presentation.retryButtonAccessibilityLabel)
+
+            if message.isEmpty == false {
+                Text(message)
+                    .font(.callout)
+                    .foregroundStyle(messageColor)
+                    .accessibilityLabel(presentation.messageAccessibilityLabel)
+            }
+        }
+        .disabled(isSubmitting)
+    }
+
+    private var messageColor: Color {
+        switch state {
+        case .connected:
+            return .green
+        case .blockedByAccountLimit:
+            return .secondary
+        case .failed:
+            return .red
+        case .idle, .authorizing, nil:
+            return .secondary
+        }
+    }
+}
+
+struct OutlookAuthorizationPresentation: Equatable {
+    let title = "Outlook authorization"
+    let retryButtonLabel = "Connect Outlook"
+    let retryButtonSystemImage = "checkmark.shield"
+    let retryButtonAccessibilityLabel: String
+    let messageAccessibilityLabel: String
+
+    init(state: OnboardingOutlookConnectionState?, message: String) {
+        retryButtonAccessibilityLabel = Self.retryButtonAccessibilityLabel(for: state)
+        messageAccessibilityLabel = message
+    }
+
+    private static func retryButtonAccessibilityLabel(for state: OnboardingOutlookConnectionState?) -> String {
+        guard case .failed(let failure) = state else {
+            return "Connect Outlook"
+        }
+
+        return failure.isRetryable ? "Retry Outlook authorization" : "Connect Outlook"
     }
 }
 
@@ -408,6 +603,8 @@ private struct IMAPConnectionFormView: View {
         switch state {
         case .connected:
             return .green
+        case .blockedByAccountLimit:
+            return .secondary
         case .failed:
             return .red
         case .idle, .connecting, nil:

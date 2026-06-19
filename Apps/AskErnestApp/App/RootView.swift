@@ -106,7 +106,9 @@ struct RootView: View {
         switch provider {
         case .gmail:
             return GmailAccountAuthorizationService()
-        case .outlook, .imap:
+        case .outlook:
+            return OutlookAccountAuthorizationService()
+        case .imap:
             return UnavailableProviderAuthorizationService()
         }
     }

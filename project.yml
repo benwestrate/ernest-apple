@@ -19,10 +19,16 @@ targets:
         GmailOAuthClientID: $(GMAIL_OAUTH_CLIENT_ID)
         GmailOAuthRedirectURI: $(GMAIL_OAUTH_REDIRECT_URI)
         GmailOAuthRedirectScheme: $(GMAIL_OAUTH_REDIRECT_SCHEME)
+        OutlookOAuthClientID: $(OUTLOOK_OAUTH_CLIENT_ID)
+        OutlookOAuthRedirectURI: $(OUTLOOK_OAUTH_REDIRECT_URI)
+        OutlookOAuthRedirectScheme: $(OUTLOOK_OAUTH_REDIRECT_SCHEME)
         CFBundleURLTypes:
           - CFBundleURLName: Gmail OAuth
             CFBundleURLSchemes:
               - $(GMAIL_OAUTH_REDIRECT_SCHEME)
+          - CFBundleURLName: Outlook OAuth
+            CFBundleURLSchemes:
+              - $(OUTLOOK_OAUTH_REDIRECT_SCHEME)
     sources:
       - path: Apps/AskErnestApp
       - path: Features
@@ -41,6 +47,9 @@ targets:
         GMAIL_OAUTH_CLIENT_ID: ""
         GMAIL_OAUTH_REDIRECT_URI: com.askernest.oauth.gmail:/oauth2redirect/google
         GMAIL_OAUTH_REDIRECT_SCHEME: com.askernest.oauth.gmail
+        OUTLOOK_OAUTH_CLIENT_ID: ""
+        OUTLOOK_OAUTH_REDIRECT_URI: com.askernest.oauth.outlook:/oauth2redirect/microsoft
+        OUTLOOK_OAUTH_REDIRECT_SCHEME: com.askernest.oauth.outlook
   AskErnestMac:
     type: application
     platform: macOS
@@ -51,10 +60,16 @@ targets:
         GmailOAuthClientID: $(GMAIL_OAUTH_CLIENT_ID)
         GmailOAuthRedirectURI: $(GMAIL_OAUTH_REDIRECT_URI)
         GmailOAuthRedirectScheme: $(GMAIL_OAUTH_REDIRECT_SCHEME)
+        OutlookOAuthClientID: $(OUTLOOK_OAUTH_CLIENT_ID)
+        OutlookOAuthRedirectURI: $(OUTLOOK_OAUTH_REDIRECT_URI)
+        OutlookOAuthRedirectScheme: $(OUTLOOK_OAUTH_REDIRECT_SCHEME)
         CFBundleURLTypes:
           - CFBundleURLName: Gmail OAuth
             CFBundleURLSchemes:
               - $(GMAIL_OAUTH_REDIRECT_SCHEME)
+          - CFBundleURLName: Outlook OAuth
+            CFBundleURLSchemes:
+              - $(OUTLOOK_OAUTH_REDIRECT_SCHEME)
     sources:
       - path: Apps/AskErnestApp
       - path: Features
@@ -70,6 +85,9 @@ targets:
         GMAIL_OAUTH_CLIENT_ID: ""
         GMAIL_OAUTH_REDIRECT_URI: com.askernest.oauth.gmail:/oauth2redirect/google
         GMAIL_OAUTH_REDIRECT_SCHEME: com.askernest.oauth.gmail
+        OUTLOOK_OAUTH_CLIENT_ID: ""
+        OUTLOOK_OAUTH_REDIRECT_URI: com.askernest.oauth.outlook:/oauth2redirect/microsoft
+        OUTLOOK_OAUTH_REDIRECT_SCHEME: com.askernest.oauth.outlook
   AskErnestTests:
     type: bundle.unit-test
     platform: iOS
