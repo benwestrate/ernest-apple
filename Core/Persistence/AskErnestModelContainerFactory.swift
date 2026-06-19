@@ -6,7 +6,8 @@ enum AskErnestModelContainerFactory {
         PersistedMailAccount.self,
         PersistedMailMessageRecord.self,
         PersistedAuditEvent.self,
-        PersistedSecretCleanupReference.self
+        PersistedSecretCleanupReference.self,
+        PersistedAgentConfiguration.self
     ]
 
     @MainActor

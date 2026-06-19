@@ -10,7 +10,8 @@ struct ArchitectureModuleManifest: Equatable {
     static let baseline = ArchitectureModuleManifest(
         appShellPath: "Apps/AskErnestApp",
         featurePaths: [
-            "Features/Onboarding"
+            "Features/Onboarding",
+            "Features/Agents"
         ],
         corePaths: [
             "Core/MailDomain",

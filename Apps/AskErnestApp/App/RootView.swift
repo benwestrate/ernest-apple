@@ -34,25 +34,12 @@ struct RootView: View {
 
     private var phoneShell: some View {
         NavigationStack {
-            phoneOnboardingContent
+            routeContent(for: selectedRoute)
+                .navigationTitle(configuration.productName)
+                #if os(iOS)
+                .navigationBarTitleDisplayMode(.inline)
+                #endif
         }
-    }
-
-    @ViewBuilder
-    private var phoneOnboardingContent: some View {
-        let content = OnboardingEntryView(
-            productName: configuration.productName,
-            makeAccountConnectionService: makeAccountConnectionService,
-            makeProviderAuthorizationService: makeProviderAuthorizationService
-        )
-            .navigationTitle(configuration.productName)
-
-        #if os(iOS)
-        content
-            .navigationBarTitleDisplayMode(.inline)
-        #else
-        content
-        #endif
     }
 
     private var macShell: some View {
@@ -80,10 +67,28 @@ struct RootView: View {
     private func routeContent(for route: AppRoute) -> some View {
         switch route {
         case .onboarding:
+            #if DEBUG
+            let harnessConfiguration = IMAPHarnessRuntimeConfiguration.fromProcessInfo()
+            #endif
             OnboardingEntryView(
                 productName: configuration.productName,
+                initialSelectedProvider: {
+                    #if DEBUG
+                    return harnessConfiguration.manualEntryForm() == nil ? nil : .imap
+                    #else
+                    return nil
+                    #endif
+                }(),
+                initialIMAPForm: {
+                    #if DEBUG
+                    return harnessConfiguration.manualEntryForm() ?? .empty
+                    #else
+                    return .empty
+                    #endif
+                }(),
                 makeAccountConnectionService: makeAccountConnectionService,
-                makeProviderAuthorizationService: makeProviderAuthorizationService
+                makeProviderAuthorizationService: makeProviderAuthorizationService,
+                onOnboardingCompleted: completeOnboarding
             )
         case .triage:
             PlaceholderRouteView(
@@ -99,7 +104,20 @@ struct RootView: View {
     }
 
     private func makeAccountConnectionService() -> MailAccountConnectionServicing {
-        IMAPAccountConnectionService()
+        #if DEBUG
+        let harnessConfiguration = IMAPHarnessRuntimeConfiguration.fromProcessInfo()
+        if let tlsConfiguration = harnessConfiguration.tlsConfiguration() {
+            print("AskErnest IMAP harness TLS pinning enabled.")
+            return IMAPAccountConnectionService(
+                authenticator: NetworkIMAPAuthenticator(tlsConfiguration: tlsConfiguration)
+            )
+        }
+        if harnessConfiguration.isEnabled {
+            print("AskErnest IMAP harness requested but no certificate was available.")
+        }
+        #endif
+
+        return IMAPAccountConnectionService()
     }
 
     private func makeProviderAuthorizationService(for provider: MailProvider) -> ProviderAuthorizationServicing {
@@ -111,6 +129,10 @@ struct RootView: View {
         case .imap:
             return UnavailableProviderAuthorizationService()
         }
+    }
+
+    private func completeOnboarding() {
+        selectedRoute = .triage
     }
 
     private func processPendingSecretCleanup() {
@@ -135,6 +157,110 @@ struct RootView: View {
         )
     }
 }
+
+#if DEBUG
+struct IMAPHarnessRuntimeConfiguration: Equatable {
+    let isEnabled: Bool
+    let emailAddress: String?
+    let host: String?
+    let port: String?
+    let username: String?
+    let password: String?
+    let certificateDERBase64: String?
+    let certificateDERPath: String?
+
+    static func fromEnvironment(
+        _ environment: [String: String] = ProcessInfo.processInfo.environment
+    ) -> IMAPHarnessRuntimeConfiguration {
+        fromProcessInfo(arguments: [], environment: environment)
+    }
+
+    static func fromProcessInfo(
+        arguments: [String] = ProcessInfo.processInfo.arguments,
+        environment: [String: String] = ProcessInfo.processInfo.environment
+    ) -> IMAPHarnessRuntimeConfiguration {
+        IMAPHarnessRuntimeConfiguration(
+            isEnabled: Self.value("ASK_ERNEST_IMAP_HARNESS", argument: "ask-ernest-imap-harness", in: environment, arguments: arguments) == "1",
+            emailAddress: Self.value("ASK_ERNEST_IMAP_EMAIL", argument: "ask-ernest-imap-email", in: environment, arguments: arguments),
+            host: Self.value("ASK_ERNEST_IMAP_HOST", argument: "ask-ernest-imap-host", in: environment, arguments: arguments),
+            port: Self.value("ASK_ERNEST_IMAP_PORT", argument: "ask-ernest-imap-port", in: environment, arguments: arguments),
+            username: Self.value("ASK_ERNEST_IMAP_USERNAME", argument: "ask-ernest-imap-username", in: environment, arguments: arguments),
+            password: Self.value("ASK_ERNEST_IMAP_PASSWORD", argument: "ask-ernest-imap-password", in: environment, arguments: arguments),
+            certificateDERBase64: Self.value("ASK_ERNEST_IMAP_HARNESS_CERT_DER_BASE64", argument: "ask-ernest-imap-harness-cert-der-base64", in: environment, arguments: arguments),
+            certificateDERPath: Self.value("ASK_ERNEST_IMAP_HARNESS_CERT_DER_PATH", argument: "ask-ernest-imap-harness-cert-der-path", in: environment, arguments: arguments)
+        )
+    }
+
+    func tlsConfiguration() -> IMAPTLSConfiguration? {
+        guard isEnabled,
+              let certificateDER else {
+            return nil
+        }
+
+        return .allowPinnedCertificateForLocalHarness(certificateDER)
+    }
+
+    func manualEntryForm() -> IMAPConnectionForm? {
+        guard isEnabled,
+              let emailAddress,
+              let host,
+              let portText = port,
+              let port = Int(portText),
+              let username,
+              let password else {
+            return nil
+        }
+
+        return IMAPConnectionForm(
+            emailAddress: emailAddress,
+            incomingServer: host,
+            port: port,
+            username: username,
+            password: SecretValue(password)
+        )
+    }
+
+    private var certificateDER: Data? {
+        if let certificateDERBase64,
+           certificateDERBase64.isEmpty == false,
+           let certificateDER = Data(base64Encoded: certificateDERBase64) {
+            return certificateDER
+        }
+
+        guard let certificateDERPath,
+              certificateDERPath.isEmpty == false else {
+            return nil
+        }
+
+        return try? Data(contentsOf: URL(fileURLWithPath: certificateDERPath))
+    }
+
+    private static func value(
+        _ key: String,
+        argument: String,
+        in environment: [String: String],
+        arguments: [String]
+    ) -> String? {
+        argumentValue(argument, in: arguments)
+            ?? environment[key]
+            ?? environment["SIMCTL_CHILD_\(key)"]
+    }
+
+    private static func argumentValue(_ key: String, in arguments: [String]) -> String? {
+        let prefix = "--\(key)="
+        if let inline = arguments.first(where: { $0.hasPrefix(prefix) }) {
+            return String(inline.dropFirst(prefix.count))
+        }
+
+        guard let index = arguments.firstIndex(of: "--\(key)"),
+              arguments.indices.contains(arguments.index(after: index)) else {
+            return nil
+        }
+
+        return arguments[arguments.index(after: index)]
+    }
+}
+#endif
 
 private struct PlaceholderRouteView: View {
     let title: String

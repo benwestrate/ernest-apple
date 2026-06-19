@@ -12,6 +12,7 @@ final class ArchitectureModuleManifestTests: XCTestCase {
 
         XCTAssertEqual(manifest.appShellPath, "Apps/AskErnestApp")
         XCTAssertTrue(manifest.featurePaths.contains("Features/Onboarding"))
+        XCTAssertTrue(manifest.featurePaths.contains("Features/Agents"))
         XCTAssertTrue(manifest.corePaths.contains("Core/MailDomain"))
         XCTAssertTrue(manifest.corePaths.contains("Core/Persistence"))
         XCTAssertTrue(manifest.corePaths.contains("Core/SecurityEncryption"))

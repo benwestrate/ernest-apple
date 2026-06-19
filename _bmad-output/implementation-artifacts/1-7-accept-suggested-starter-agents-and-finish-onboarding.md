@@ -1,6 +1,6 @@
 # Story 1.7: Accept suggested starter agents and finish onboarding
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -33,20 +33,20 @@ so that I can reach value quickly without complex configuration.
 
 ## Tasks / Subtasks
 
-- [ ] Build starter-agent suggestion step in onboarding (AC: 1, 3)
-  - [ ] Present a small useful starter set of predefined agents.
-  - [ ] Explain the accept-first/customize-later model clearly.
-  - [ ] Avoid deep configuration controls during onboarding.
-- [ ] Create default starter configuration on acceptance (AC: 2, 5)
-  - [ ] Persist selected starter-agent defaults using the agent configuration boundary.
-  - [ ] Ensure the resulting setup is available to later agent customization stories.
-  - [ ] Advance onboarding toward the first useful inbox.
-- [ ] Implement recovery for starter setup failure (AC: 4)
-  - [ ] Show explicit, trust-preserving failure states.
-  - [ ] Offer retry or safe continuation where product rules allow.
-- [ ] Add tests for starter setup and onboarding completion (AC: 1, 2, 3, 4, 5)
-  - [ ] Feature tests for suggestions, acceptance, persistence, failure, retry, and completion routing.
-  - [ ] UI/accessibility tests for the starter-agent card or setup surface.
+- [x] Build starter-agent suggestion step in onboarding (AC: 1, 3)
+  - [x] Present a small useful starter set of predefined agents.
+  - [x] Explain the accept-first/customize-later model clearly.
+  - [x] Avoid deep configuration controls during onboarding.
+- [x] Create default starter configuration on acceptance (AC: 2, 5)
+  - [x] Persist selected starter-agent defaults using the agent configuration boundary.
+  - [x] Ensure the resulting setup is available to later agent customization stories.
+  - [x] Advance onboarding toward the first useful inbox.
+- [x] Implement recovery for starter setup failure (AC: 4)
+  - [x] Show explicit, trust-preserving failure states.
+  - [x] Offer retry or safe continuation where product rules allow.
+- [x] Add tests for starter setup and onboarding completion (AC: 1, 2, 3, 4, 5)
+  - [x] Feature tests for suggestions, acceptance, persistence, failure, retry, and completion routing.
+  - [x] UI/accessibility tests for the starter-agent card or setup surface.
 
 ## Dev Notes
 
@@ -112,12 +112,37 @@ GPT-5
 ### Debug Log References
 
 - Split from inline Epic 1 content in `_bmad-output/planning-artifacts/epics.md`.
+- 2026-06-19 16:10 CDT: Focused iOS onboarding suite passed with `test_sim -only-testing:AskErnestTests/StarterAgentSetupFlowTests` (6 tests).
+- 2026-06-19 16:10 CDT: Full iOS simulator suite passed with `test_sim` on `AskErnest` / iPhone 17 Pro (80 passed, 1 skipped harness test).
+- 2026-06-19 16:11 CDT: macOS regression passed with `xcodebuild test -project AskErnest.xcodeproj -scheme AskErnestMac -destination 'platform=macOS' -derivedDataPath /tmp/AskErnestStory17MacDD -parallel-testing-enabled NO` (81 executed, 1 skipped harness test).
 
 ### Completion Notes List
 
 - Created Story 1.7 as a ready-for-dev implementation artifact.
 - Scoped this to suggested starter setup and onboarding completion.
+- Added a starter-agent catalog and configuration boundary under `Features/Agents`.
+- Persisted accepted starter-agent defaults through SwiftData for later customization stories.
+- Added onboarding presentation that appears after account connection with accept-first/customize-later copy and no advanced controls.
+- Added explicit failure recovery with retry and safe continuation without creating autonomous agents.
+- Routed completed onboarding toward the reserved triage destination.
+
+### Change Log
+
+- 2026-06-19: Implemented starter-agent suggestion, persistence, recovery, completion routing, and tests; moved story to review.
 
 ### File List
 
 - `_bmad-output/implementation-artifacts/1-7-accept-suggested-starter-agents-and-finish-onboarding.md`
+- `_bmad-output/implementation-artifacts/sprint-status.yaml`
+- `Apps/AskErnestApp/App/RootView.swift`
+- `AskErnest.xcodeproj/project.pbxproj`
+- `Core/Architecture/ArchitectureModuleManifest.swift`
+- `Core/Persistence/AskErnestModelContainerFactory.swift`
+- `Core/Persistence/PersistedAgentConfiguration.swift`
+- `Core/Persistence/SwiftDataAgentConfigurationRepository.swift`
+- `Features/Agents/StarterAgentConfiguration.swift`
+- `Features/Onboarding/OnboardingEntryView.swift`
+- `Features/Onboarding/OnboardingFeatureDependencies.swift`
+- `Tests/CoreTests/ArchitectureBoundaryTests.swift`
+- `Tests/CoreTests/ArchitectureModuleManifestTests.swift`
+- `Tests/OnboardingTests/StarterAgentSetupFlowTests.swift`

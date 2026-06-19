@@ -6,10 +6,12 @@ struct OnboardingEntryView: View {
     let makeAccountConnectionService: () -> MailAccountConnectionServicing
     let makeProviderAuthorizationService: (MailProvider) -> ProviderAuthorizationServicing
     let onAccountLimitUpgradeRequested: () -> Void
+    let onOnboardingCompleted: () -> Void
+    let makeAgentConfigurationRepository: (ModelContext) -> AgentConfigurationRepository
     @Environment(\.modelContext) private var modelContext
     private let selectionState: OnboardingAccountSelectionState
-    @State private var form = IMAPConnectionForm.empty
-    @State private var portText = "993"
+    @State private var form: IMAPConnectionForm
+    @State private var portText: String
     @State private var selectedProvider: MailProvider?
     @State private var flow: IMAPOnboardingFlow?
     @State private var gmailFlow: GmailOnboardingFlow?
@@ -17,20 +19,33 @@ struct OnboardingEntryView: View {
     @State private var isSubmittingIMAPConnection = false
     @State private var isSubmittingGmailConnection = false
     @State private var isSubmittingOutlookConnection = false
+    @State private var isSubmittingStarterAgentSetup = false
     @State private var submissionTask: Task<Void, Never>?
+    @State private var starterAgentFlow: StarterAgentSetupFlow?
 
     init(
         productName: String,
         selectionState: OnboardingAccountSelectionState = .default,
+        initialSelectedProvider: MailProvider? = nil,
+        initialIMAPForm: IMAPConnectionForm = .empty,
         makeAccountConnectionService: @escaping () -> MailAccountConnectionServicing,
         makeProviderAuthorizationService: @escaping (MailProvider) -> ProviderAuthorizationServicing,
-        onAccountLimitUpgradeRequested: @escaping () -> Void = {}
+        onAccountLimitUpgradeRequested: @escaping () -> Void = {},
+        onOnboardingCompleted: @escaping () -> Void = {},
+        makeAgentConfigurationRepository: @escaping (ModelContext) -> AgentConfigurationRepository = {
+            SwiftDataAgentConfigurationRepository(modelContext: $0)
+        }
     ) {
         self.productName = productName
         self.selectionState = selectionState
         self.makeAccountConnectionService = makeAccountConnectionService
         self.makeProviderAuthorizationService = makeProviderAuthorizationService
         self.onAccountLimitUpgradeRequested = onAccountLimitUpgradeRequested
+        self.onOnboardingCompleted = onOnboardingCompleted
+        self.makeAgentConfigurationRepository = makeAgentConfigurationRepository
+        _form = State(initialValue: initialIMAPForm)
+        _portText = State(initialValue: String(initialIMAPForm.port))
+        _selectedProvider = State(initialValue: initialSelectedProvider)
     }
 
     var body: some View {
@@ -46,13 +61,25 @@ struct OnboardingEntryView: View {
                         .font(.body)
                         .foregroundStyle(.secondary)
 
-                    selectedProviderConnectionView
+                    if let connectedAccount {
+                        ConnectedAccountSummaryView(account: connectedAccount)
 
-                    AccountTypeSelectionView(
-                        accountTypes: selectionState.supportedAccountTypes,
-                        selectedProvider: $selectedProvider,
-                        isDisabled: isSubmittingIMAPConnection || isSubmittingGmailConnection || isSubmittingOutlookConnection
-                    )
+                        StarterAgentSetupView(
+                            flow: starterAgentFlow ?? makeStarterAgentSetupFlow(),
+                            isSubmitting: isSubmittingStarterAgentSetup,
+                            onAccept: acceptStarterAgentSetup,
+                            onRetry: acceptStarterAgentSetup,
+                            onContinueSafely: continueSafelyWithoutAgents
+                        )
+                    } else {
+                        selectedProviderConnectionView
+
+                        AccountTypeSelectionView(
+                            accountTypes: selectionState.supportedAccountTypes,
+                            selectedProvider: $selectedProvider,
+                            isDisabled: isSubmittingIMAPConnection || isSubmittingGmailConnection || isSubmittingOutlookConnection
+                        )
+                    }
                 }
                 .padding()
                 .frame(maxWidth: 520, alignment: .leading)
@@ -67,6 +94,7 @@ struct OnboardingEntryView: View {
             isSubmittingIMAPConnection = false
             isSubmittingGmailConnection = false
             isSubmittingOutlookConnection = false
+            isSubmittingStarterAgentSetup = false
         }
         .task {
             let processor = SwiftDataSecretCleanupScheduler(modelContext: modelContext)
@@ -130,6 +158,27 @@ struct OnboardingEntryView: View {
         case .outlook:
             if case .blockedByAccountLimit(let presentation) = outlookFlow?.state {
                 return presentation
+            }
+        case nil:
+            return nil
+        }
+
+        return nil
+    }
+
+    private var connectedAccount: ConnectedMailAccount? {
+        switch selectedProvider {
+        case .imap:
+            if case .connected(let account) = flow?.state {
+                return account
+            }
+        case .gmail:
+            if case .connected(let account) = gmailFlow?.state {
+                return account
+            }
+        case .outlook:
+            if case .connected(let account) = outlookFlow?.state {
+                return account
             }
         case nil:
             return nil
@@ -244,6 +293,35 @@ struct OnboardingEntryView: View {
         }
     }
 
+    private func acceptStarterAgentSetup() {
+        guard isSubmittingStarterAgentSetup == false else {
+            return
+        }
+
+        isSubmittingStarterAgentSetup = true
+        var submittedFlow = starterAgentFlow ?? makeStarterAgentSetupFlow()
+        submittedFlow.acceptSuggestedSetup()
+        starterAgentFlow = submittedFlow
+        isSubmittingStarterAgentSetup = false
+
+        if submittedFlow.state.hasFinishedSetupStep {
+            onOnboardingCompleted()
+        }
+    }
+
+    private func continueSafelyWithoutAgents() {
+        var submittedFlow = starterAgentFlow ?? makeStarterAgentSetupFlow()
+        submittedFlow.continueSafelyWithoutAgents()
+        starterAgentFlow = submittedFlow
+        onOnboardingCompleted()
+    }
+
+    private func makeStarterAgentSetupFlow() -> StarterAgentSetupFlow {
+        StarterAgentSetupFlow(
+            repository: makeAgentConfigurationRepository(modelContext)
+        )
+    }
+
     private func makeIMAPOnboardingFlow() -> IMAPOnboardingFlow {
         IMAPOnboardingFlow(
             accountConnectionService: makeAccountConnectionService(),
@@ -269,6 +347,214 @@ struct OnboardingEntryView: View {
             secretStore: KeychainSecureSecretStore(),
             secretCleanupScheduler: SwiftDataSecretCleanupScheduler(modelContext: modelContext)
         )
+    }
+}
+
+private struct ConnectedAccountSummaryView: View {
+    let account: ConnectedMailAccount
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Account connected", systemImage: "checkmark.shield")
+                .font(.headline)
+                .foregroundStyle(.green)
+                .accessibilityAddTraits(.isHeader)
+
+            Text(account.displayName)
+                .font(.subheadline)
+
+            Text("Next, choose the starter agents that help Ernest sort the first inbox.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Account connected. Next, choose starter agents.")
+    }
+}
+
+private struct StarterAgentSetupView: View {
+    let flow: StarterAgentSetupFlow
+    let isSubmitting: Bool
+    let onAccept: () -> Void
+    let onRetry: () -> Void
+    let onContinueSafely: () -> Void
+
+    var body: some View {
+        let presentation = StarterAgentSetupPresentation(flow: flow)
+
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(presentation.title)
+                    .font(.title2)
+                    .fontWeight(.semibold)
+                    .accessibilityAddTraits(.isHeader)
+
+                Text(presentation.subtitle)
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+
+                Text(presentation.acceptFirstCustomizeLaterCopy)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+
+            VStack(alignment: .leading, spacing: 10) {
+                ForEach(presentation.suggestionRows) { row in
+                    StarterAgentSuggestionRow(row: row)
+                }
+            }
+
+            Text(presentation.message)
+                .font(.callout)
+                .foregroundStyle(presentation.messageColor)
+                .accessibilityLabel(presentation.message)
+
+            HStack(spacing: 12) {
+                Button(action: primaryAction(for: presentation)) {
+                    Label(presentation.primaryButtonLabel, systemImage: presentation.primaryButtonSystemImage)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(isSubmitting || presentation.primaryActionDisabled)
+                .accessibilityLabel(presentation.primaryButtonAccessibilityLabel)
+
+                if presentation.showsSafeContinuation {
+                    Button(action: onContinueSafely) {
+                        Text(presentation.safeContinuationLabel)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(isSubmitting)
+                    .accessibilityLabel(presentation.safeContinuationAccessibilityLabel)
+                }
+            }
+        }
+        .disabled(isSubmitting)
+    }
+
+    private func primaryAction(for presentation: StarterAgentSetupPresentation) -> () -> Void {
+        presentation.primaryActionIsRetry ? onRetry : onAccept
+    }
+}
+
+private struct StarterAgentSuggestionRow: View {
+    let row: StarterAgentSuggestionRowPresentation
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: row.systemImage)
+                .foregroundStyle(.tint)
+                .frame(width: 24)
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(row.title)
+                    .font(.headline)
+
+                Text(row.purpose)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(row.title). \(row.purpose)")
+    }
+}
+
+struct StarterAgentSetupPresentation {
+    let title = "Suggested starter agents"
+    let subtitle = "Ernest can begin with a small default setup that handles common email patterns."
+    let acceptFirstCustomizeLaterCopy: String
+    let suggestionRows: [StarterAgentSuggestionRowPresentation]
+    let message: String
+    let messageColor: Color
+    let primaryButtonLabel: String
+    let primaryButtonSystemImage: String
+    let primaryButtonAccessibilityLabel: String
+    let primaryActionIsRetry: Bool
+    let primaryActionDisabled: Bool
+    let showsSafeContinuation: Bool
+    let safeContinuationLabel: String
+    let safeContinuationAccessibilityLabel: String
+
+    init(flow: StarterAgentSetupFlow) {
+        acceptFirstCustomizeLaterCopy = flow.acceptFirstCustomizeLaterCopy
+        suggestionRows = flow.suggestions.map(StarterAgentSuggestionRowPresentation.init(template:))
+        message = flow.userFacingMessage
+
+        switch flow.state {
+        case .ready:
+            messageColor = .secondary
+            primaryButtonLabel = "Accept starter setup"
+            primaryButtonSystemImage = "checkmark.circle"
+            primaryButtonAccessibilityLabel = "Accept suggested starter agents"
+            primaryActionIsRetry = false
+            primaryActionDisabled = false
+            showsSafeContinuation = false
+            safeContinuationLabel = ""
+            safeContinuationAccessibilityLabel = ""
+        case .saving:
+            messageColor = .secondary
+            primaryButtonLabel = "Saving"
+            primaryButtonSystemImage = "hourglass"
+            primaryButtonAccessibilityLabel = "Saving starter agents"
+            primaryActionIsRetry = false
+            primaryActionDisabled = true
+            showsSafeContinuation = false
+            safeContinuationLabel = ""
+            safeContinuationAccessibilityLabel = ""
+        case .completed:
+            messageColor = .green
+            primaryButtonLabel = "Continue"
+            primaryButtonSystemImage = "arrow.right.circle"
+            primaryButtonAccessibilityLabel = "Continue to first inbox"
+            primaryActionIsRetry = false
+            primaryActionDisabled = true
+            showsSafeContinuation = false
+            safeContinuationLabel = ""
+            safeContinuationAccessibilityLabel = ""
+        case .failed(let failure):
+            messageColor = .red
+            primaryButtonLabel = failure.recoveryActionLabel
+            primaryButtonSystemImage = "arrow.clockwise"
+            primaryButtonAccessibilityLabel = failure.recoveryActionLabel
+            primaryActionIsRetry = true
+            primaryActionDisabled = false
+            showsSafeContinuation = true
+            safeContinuationLabel = failure.safeContinuationLabel
+            safeContinuationAccessibilityLabel = failure.safeContinuationLabel
+        case .continuedWithoutAgents:
+            messageColor = .secondary
+            primaryButtonLabel = "Continue"
+            primaryButtonSystemImage = "arrow.right.circle"
+            primaryButtonAccessibilityLabel = "Continue to first inbox"
+            primaryActionIsRetry = false
+            primaryActionDisabled = true
+            showsSafeContinuation = false
+            safeContinuationLabel = ""
+            safeContinuationAccessibilityLabel = ""
+        }
+    }
+}
+
+struct StarterAgentSuggestionRowPresentation: Equatable, Identifiable {
+    let id: PredefinedAgentTemplateID
+    let title: String
+    let purpose: String
+    let systemImage: String
+
+    init(template: PredefinedAgentTemplate) {
+        id = template.id
+        title = template.displayName
+        purpose = template.purpose
+        switch template.id {
+        case .forMe:
+            systemImage = "person.crop.circle.badge.exclamationmark"
+        case .purchases:
+            systemImage = "creditcard"
+        case .toDo:
+            systemImage = "checklist"
+        case .marketing:
+            systemImage = "megaphone"
+        }
     }
 }
 

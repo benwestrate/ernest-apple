@@ -51,5 +51,7 @@
 	<string>$(OUTLOOK_OAUTH_REDIRECT_SCHEME)</string>
 	<key>OutlookOAuthRedirectURI</key>
 	<string>$(OUTLOOK_OAUTH_REDIRECT_URI)</string>
+	<key>UILaunchScreen</key>
+	<dict/>
 </dict>
 </plist>
