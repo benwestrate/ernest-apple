@@ -26,16 +26,24 @@ struct ConnectedMailAccount: Equatable, Sendable, CustomDebugStringConvertible {
 
 enum MailAccountProviderConfiguration: Codable, Equatable, Sendable, CustomDebugStringConvertible {
     case none
+    case oauth(OAuthMailAccountConfiguration)
     case imap(IMAPMailAccountConfiguration)
 
     var debugDescription: String {
         switch self {
         case .none:
             return "none"
+        case .oauth:
+            return "oauth(providerAccountID: [REDACTED], scopes: [REDACTED])"
         case .imap(let configuration):
             return "imap(incomingServer: \(configuration.incomingServer), incomingPort: \(configuration.incomingPort), username: \(configuration.username))"
         }
     }
+}
+
+struct OAuthMailAccountConfiguration: Codable, Equatable, Sendable {
+    let providerAccountID: String
+    let authorizedScopes: [String]
 }
 
 struct IMAPMailAccountConfiguration: Codable, Equatable, Sendable {

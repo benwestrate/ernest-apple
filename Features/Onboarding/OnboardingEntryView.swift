@@ -4,61 +4,113 @@ import SwiftData
 struct OnboardingEntryView: View {
     let productName: String
     let makeAccountConnectionService: () -> MailAccountConnectionServicing
+    let makeProviderAuthorizationService: (MailProvider) -> ProviderAuthorizationServicing
     @Environment(\.modelContext) private var modelContext
-    private let selectionState = OnboardingAccountSelectionState.default
+    private let selectionState: OnboardingAccountSelectionState
     @State private var form = IMAPConnectionForm.empty
     @State private var portText = "993"
     @State private var selectedProvider: MailProvider?
     @State private var flow: IMAPOnboardingFlow?
+    @State private var gmailFlow: GmailOnboardingFlow?
     @State private var isSubmittingIMAPConnection = false
+    @State private var isSubmittingGmailConnection = false
     @State private var submissionTask: Task<Void, Never>?
 
+    init(
+        productName: String,
+        selectionState: OnboardingAccountSelectionState = .default,
+        makeAccountConnectionService: @escaping () -> MailAccountConnectionServicing,
+        makeProviderAuthorizationService: @escaping (MailProvider) -> ProviderAuthorizationServicing
+    ) {
+        self.productName = productName
+        self.selectionState = selectionState
+        self.makeAccountConnectionService = makeAccountConnectionService
+        self.makeProviderAuthorizationService = makeProviderAuthorizationService
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            Text(productName)
-                .font(.largeTitle)
-                .fontWeight(.semibold)
-                .accessibilityAddTraits(.isHeader)
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    Text(productName)
+                        .font(.largeTitle)
+                        .fontWeight(.semibold)
+                        .accessibilityAddTraits(.isHeader)
 
-            Text("Your calm email workspace starts here.")
-                .font(.body)
-                .foregroundStyle(.secondary)
+                    Text("Your calm email workspace starts here.")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
 
-            AccountTypeSelectionView(
-                accountTypes: selectionState.supportedAccountTypes,
-                selectedProvider: $selectedProvider,
-                isDisabled: isSubmittingIMAPConnection
-            )
+                    selectedProviderConnectionView
 
-            if selectedProvider == .imap {
-                IMAPConnectionFormView(
-                    explanation: imapConnectionExplanation,
-                    form: $form,
-                    portText: $portText,
-                    state: isSubmittingIMAPConnection ? .connecting : flow?.state,
-                    message: isSubmittingIMAPConnection ? "Connecting IMAP account..." : (flow?.userFacingMessage ?? ""),
-                    isSubmitting: isSubmittingIMAPConnection,
-                    onSubmit: submitIMAPConnection
-                )
-            } else if let selectedProvider {
-                ProviderUnavailableView(provider: selectedProvider)
+                    AccountTypeSelectionView(
+                        accountTypes: selectionState.supportedAccountTypes,
+                        selectedProvider: $selectedProvider,
+                        isDisabled: isSubmittingIMAPConnection || isSubmittingGmailConnection
+                    )
+                }
+                .padding()
+                .frame(maxWidth: 520, alignment: .leading)
+                .frame(minHeight: proxy.size.height, alignment: .topLeading)
             }
+            .background(onboardingBackground)
         }
-        .padding()
-        .frame(maxWidth: 520, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .onDisappear {
             submissionTask?.cancel()
             submissionTask = nil
             isSubmittingIMAPConnection = false
+            isSubmittingGmailConnection = false
         }
         .task {
             let processor = SwiftDataSecretCleanupScheduler(modelContext: modelContext)
             makeIMAPOnboardingFlow().processPendingSecretCleanup(using: processor)
+            makeGmailOnboardingFlow().processPendingSecretCleanup(using: processor)
         }
+    }
+
+    @ViewBuilder
+    private var selectedProviderConnectionView: some View {
+        if selectedProvider == .imap {
+            IMAPConnectionFormView(
+                explanation: imapConnectionExplanation,
+                form: $form,
+                portText: $portText,
+                state: isSubmittingIMAPConnection ? .connecting : flow?.state,
+                message: isSubmittingIMAPConnection ? "Connecting IMAP account..." : (flow?.userFacingMessage ?? ""),
+                isSubmitting: isSubmittingIMAPConnection,
+                onSubmit: submitIMAPConnection
+            )
+        } else if selectedProvider == .gmail {
+            GmailAuthorizationView(
+                explanation: gmailConnectionExplanation,
+                authorizationExplanation: gmailFlow?.authorizationExplanation ?? "Google authorization is required before Ask Ernest can connect Gmail.",
+                state: isSubmittingGmailConnection ? .authorizing : gmailFlow?.state,
+                message: isSubmittingGmailConnection ? "Opening Google authorization..." : (gmailFlow?.userFacingMessage ?? ""),
+                isSubmitting: isSubmittingGmailConnection,
+                onSubmit: submitGmailAuthorization
+            )
+        } else if let selectedProvider {
+            ProviderUnavailableView(provider: selectedProvider)
+        }
+    }
+
+    private var onboardingBackground: Color {
+        #if os(iOS)
+        Color(uiColor: .systemBackground)
+        #elseif os(macOS)
+        Color(nsColor: .windowBackgroundColor)
+        #else
+        Color.clear
+        #endif
     }
 
     private var imapConnectionExplanation: String {
         selectionState.supportedAccountTypes.first { $0.provider == .imap }?.connectionExplanation ?? ""
+    }
+
+    private var gmailConnectionExplanation: String {
+        selectionState.supportedAccountTypes.first { $0.provider == .gmail }?.connectionExplanation ?? ""
     }
 
     private func submitIMAPConnection() {
@@ -74,6 +126,10 @@ struct OnboardingEntryView: View {
         let startingFlow = flow ?? makeIMAPOnboardingFlow()
 
         submissionTask = Task {
+            defer {
+                isSubmittingIMAPConnection = false
+                submissionTask = nil
+            }
             var submittedFlow = startingFlow
             await submittedFlow.submitFromUserInterface(form: submittedForm)
             guard Task.isCancelled == false else {
@@ -86,14 +142,43 @@ struct OnboardingEntryView: View {
             } else {
                 portText = String(submittedFlow.form.port)
             }
-            isSubmittingIMAPConnection = false
-            submissionTask = nil
+        }
+    }
+
+    private func submitGmailAuthorization() {
+        guard isSubmittingGmailConnection == false else {
+            return
+        }
+
+        isSubmittingGmailConnection = true
+        let startingFlow = gmailFlow ?? makeGmailOnboardingFlow()
+
+        submissionTask = Task {
+            defer {
+                isSubmittingGmailConnection = false
+                submissionTask = nil
+            }
+            var submittedFlow = startingFlow
+            await submittedFlow.authorizeFromUserInterface()
+            guard Task.isCancelled == false else {
+                return
+            }
+            gmailFlow = submittedFlow
         }
     }
 
     private func makeIMAPOnboardingFlow() -> IMAPOnboardingFlow {
         IMAPOnboardingFlow(
             accountConnectionService: makeAccountConnectionService(),
+            accountRepository: SwiftDataMailAccountRepository(modelContext: modelContext),
+            secretStore: KeychainSecureSecretStore(),
+            secretCleanupScheduler: SwiftDataSecretCleanupScheduler(modelContext: modelContext)
+        )
+    }
+
+    private func makeGmailOnboardingFlow() -> GmailOnboardingFlow {
+        GmailOnboardingFlow(
+            authorizationService: makeProviderAuthorizationService(.gmail),
             accountRepository: SwiftDataMailAccountRepository(modelContext: modelContext),
             secretStore: KeychainSecureSecretStore(),
             secretCleanupScheduler: SwiftDataSecretCleanupScheduler(modelContext: modelContext)
@@ -140,7 +225,14 @@ private struct AccountTypeSelectionView: View {
     }
 
     private func iconName(for provider: MailProvider) -> String {
-        provider == .imap ? "server.rack" : "envelope"
+        switch provider {
+        case .imap:
+            return "server.rack"
+        case .gmail:
+            return "person.crop.circle.badge.checkmark"
+        case .outlook:
+            return "envelope"
+        }
     }
 }
 
@@ -168,6 +260,80 @@ private struct ProviderUnavailableView: View {
         case .imap:
             return "IMAP"
         }
+    }
+}
+
+private struct GmailAuthorizationView: View {
+    let explanation: String
+    let authorizationExplanation: String
+    let state: OnboardingGmailConnectionState?
+    let message: String
+    let isSubmitting: Bool
+    let onSubmit: () -> Void
+
+    var body: some View {
+        let presentation = GmailAuthorizationPresentation(state: state, message: message)
+
+        VStack(alignment: .leading, spacing: 12) {
+            Text(presentation.title)
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+
+            Text(explanation)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            Text(authorizationExplanation)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+
+            Button(action: onSubmit) {
+                Label(presentation.retryButtonLabel, systemImage: presentation.retryButtonSystemImage)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(isSubmitting)
+            .accessibilityLabel(presentation.retryButtonAccessibilityLabel)
+
+            if message.isEmpty == false {
+                Text(message)
+                    .font(.callout)
+                    .foregroundStyle(messageColor)
+                    .accessibilityLabel(presentation.messageAccessibilityLabel)
+            }
+        }
+        .disabled(isSubmitting)
+    }
+
+    private var messageColor: Color {
+        switch state {
+        case .connected:
+            return .green
+        case .failed:
+            return .red
+        case .idle, .authorizing, nil:
+            return .secondary
+        }
+    }
+}
+
+struct GmailAuthorizationPresentation: Equatable {
+    let title = "Gmail authorization"
+    let retryButtonLabel = "Connect Gmail"
+    let retryButtonSystemImage = "checkmark.shield"
+    let retryButtonAccessibilityLabel: String
+    let messageAccessibilityLabel: String
+
+    init(state: OnboardingGmailConnectionState?, message: String) {
+        retryButtonAccessibilityLabel = Self.retryButtonAccessibilityLabel(for: state)
+        messageAccessibilityLabel = message
+    }
+
+    private static func retryButtonAccessibilityLabel(for state: OnboardingGmailConnectionState?) -> String {
+        guard case .failed(let failure) = state else {
+            return "Connect Gmail"
+        }
+
+        return failure.isRetryable ? "Retry Gmail authorization" : "Connect Gmail"
     }
 }
 

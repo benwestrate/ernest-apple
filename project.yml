@@ -12,6 +12,17 @@ targets:
   AskErnest:
     type: application
     platform: iOS
+    info:
+      path: Config/AskErnestInfo.plist
+      properties:
+        CFBundleDisplayName: Ask Ernest
+        GmailOAuthClientID: $(GMAIL_OAUTH_CLIENT_ID)
+        GmailOAuthRedirectURI: $(GMAIL_OAUTH_REDIRECT_URI)
+        GmailOAuthRedirectScheme: $(GMAIL_OAUTH_REDIRECT_SCHEME)
+        CFBundleURLTypes:
+          - CFBundleURLName: Gmail OAuth
+            CFBundleURLSchemes:
+              - $(GMAIL_OAUTH_REDIRECT_SCHEME)
     sources:
       - path: Apps/AskErnestApp
       - path: Features
@@ -23,14 +34,27 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.askernest.app
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Ask Ernest
+        GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
         TARGETED_DEVICE_FAMILY: "1"
+        GMAIL_OAUTH_CLIENT_ID: ""
+        GMAIL_OAUTH_REDIRECT_URI: com.askernest.oauth.gmail:/oauth2redirect/google
+        GMAIL_OAUTH_REDIRECT_SCHEME: com.askernest.oauth.gmail
   AskErnestMac:
     type: application
     platform: macOS
+    info:
+      path: Config/AskErnestMacInfo.plist
+      properties:
+        CFBundleDisplayName: Ask Ernest
+        GmailOAuthClientID: $(GMAIL_OAUTH_CLIENT_ID)
+        GmailOAuthRedirectURI: $(GMAIL_OAUTH_REDIRECT_URI)
+        GmailOAuthRedirectScheme: $(GMAIL_OAUTH_REDIRECT_SCHEME)
+        CFBundleURLTypes:
+          - CFBundleURLName: Gmail OAuth
+            CFBundleURLSchemes:
+              - $(GMAIL_OAUTH_REDIRECT_SCHEME)
     sources:
       - path: Apps/AskErnestApp
       - path: Features
@@ -42,8 +66,10 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.askernest.mac
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Ask Ernest
+        GENERATE_INFOPLIST_FILE: NO
+        GMAIL_OAUTH_CLIENT_ID: ""
+        GMAIL_OAUTH_REDIRECT_URI: com.askernest.oauth.gmail:/oauth2redirect/google
+        GMAIL_OAUTH_REDIRECT_SCHEME: com.askernest.oauth.gmail
   AskErnestTests:
     type: bundle.unit-test
     platform: iOS

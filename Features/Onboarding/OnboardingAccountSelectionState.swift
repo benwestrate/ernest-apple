@@ -25,7 +25,7 @@ struct OnboardingAccountSelectionState: Equatable, Sendable {
             OnboardingAccountType(
                 provider: .gmail,
                 displayName: "Gmail",
-                connectionExplanation: "Google sign-in will be added in a separate provider flow.",
+                connectionExplanation: "Connect with Google authorization. Ask Ernest stores account tokens securely and never shows them in setup.",
                 requiredConnectionDetails: []
             ),
             OnboardingAccountType(

@@ -34,12 +34,25 @@ struct RootView: View {
 
     private var phoneShell: some View {
         NavigationStack {
-            OnboardingEntryView(
-                productName: configuration.productName,
-                makeAccountConnectionService: makeAccountConnectionService
-            )
-                .navigationTitle(configuration.productName)
+            phoneOnboardingContent
         }
+    }
+
+    @ViewBuilder
+    private var phoneOnboardingContent: some View {
+        let content = OnboardingEntryView(
+            productName: configuration.productName,
+            makeAccountConnectionService: makeAccountConnectionService,
+            makeProviderAuthorizationService: makeProviderAuthorizationService
+        )
+            .navigationTitle(configuration.productName)
+
+        #if os(iOS)
+        content
+            .navigationBarTitleDisplayMode(.inline)
+        #else
+        content
+        #endif
     }
 
     private var macShell: some View {
@@ -69,7 +82,8 @@ struct RootView: View {
         case .onboarding:
             OnboardingEntryView(
                 productName: configuration.productName,
-                makeAccountConnectionService: makeAccountConnectionService
+                makeAccountConnectionService: makeAccountConnectionService,
+                makeProviderAuthorizationService: makeProviderAuthorizationService
             )
         case .triage:
             PlaceholderRouteView(
@@ -86,6 +100,15 @@ struct RootView: View {
 
     private func makeAccountConnectionService() -> MailAccountConnectionServicing {
         IMAPAccountConnectionService()
+    }
+
+    private func makeProviderAuthorizationService(for provider: MailProvider) -> ProviderAuthorizationServicing {
+        switch provider {
+        case .gmail:
+            return GmailAccountAuthorizationService()
+        case .outlook, .imap:
+            return UnavailableProviderAuthorizationService()
+        }
     }
 
     private func processPendingSecretCleanup() {

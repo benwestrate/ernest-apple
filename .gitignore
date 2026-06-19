@@ -11,6 +11,12 @@ xcuserdata/
 *.swp
 tmp-*.png
 
+# Local secrets
+credentials.json
+token.json
+client_*.plist
+Config/LocalSecrets*.xcconfig
+
 # Dependency directories
 node_modules/
 
