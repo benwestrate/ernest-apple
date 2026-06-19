@@ -72,6 +72,27 @@ final class IMAPOnboardingFlowTests: XCTestCase {
         XCTAssertEqual(flow.connectedAccounts, [.fixture])
     }
 
+    func testFreeTierBlocksSecondIMAPConnectionBeforeConnectionAttempt() {
+        let service = RecordingAccountConnectionService(result: .success(.fixture))
+        let repository = RecordingMailAccountRepository(existingAccountCount: 1)
+        let secretStore = RecordingSecureSecretStore()
+        var flow = IMAPOnboardingFlow(
+            accountConnectionService: service,
+            accountRepository: repository,
+            secretStore: secretStore
+        )
+
+        flow.submit(form: .validFixture)
+
+        XCTAssertEqual(service.requests.count, 0)
+        XCTAssertEqual(secretStore.storedSecrets, [])
+        XCTAssertEqual(repository.savedAccounts, [])
+        XCTAssertEqual(flow.connectedAccounts, [])
+        XCTAssertEqual(flow.form.password.rawValue, "")
+        XCTAssertEqual(flow.userFacingMessage, AccountConnectionLimitPresentation.freeTierSingleAccount.message)
+        XCTAssertEqual(flow.state, .blockedByAccountLimit(.freeTierSingleAccount))
+    }
+
     @MainActor
     func testUserInterfaceSubmissionRunsConnectionAndPersistsConnectedState() async {
         let service = RecordingAccountConnectionService(result: .success(.fixture))
@@ -479,6 +500,22 @@ final class IMAPOnboardingFlowTests: XCTestCase {
         XCTAssertTrue(source.contains("Label(\"Connect IMAP\", systemImage: \"checkmark.shield\")"))
         XCTAssertTrue(source.contains(".accessibilityLabel(message)"))
     }
+
+    func testAccountLimitBlockedViewDefinesUpgradeCancelAndAccessibility() throws {
+        let sourceURL = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appending(path: "Features/Onboarding/OnboardingEntryView.swift")
+        let source = try String(contentsOf: sourceURL, encoding: .utf8)
+
+        XCTAssertTrue(source.contains("AccountLimitBlockedView"))
+        XCTAssertTrue(source.contains("presentation.upgradeButtonLabel"))
+        XCTAssertTrue(source.contains("presentation.cancelButtonLabel"))
+        XCTAssertTrue(source.contains("onAccountLimitUpgradeRequested()"))
+        XCTAssertTrue(source.contains("cancelAccountLimitBlock"))
+        XCTAssertTrue(source.contains(".accessibilityLabel(presentation.accessibilityLabel)"))
+    }
 }
 
 private final class RecordingAccountConnectionService: MailAccountConnectionServicing, @unchecked Sendable {
@@ -498,10 +535,16 @@ private final class RecordingAccountConnectionService: MailAccountConnectionServ
 private final class RecordingMailAccountRepository: MailAccountRepository {
     let usesMailDomainModels = true
     private(set) var savedAccounts: [ConnectedMailAccount] = []
+    private let existingAccountCount: Int
     private var saveResults: [MailAccountRepositorySaveResult]
 
-    init(saveResults: [MailAccountRepositorySaveResult] = [.inserted]) {
+    init(existingAccountCount: Int = 0, saveResults: [MailAccountRepositorySaveResult] = [.inserted]) {
+        self.existingAccountCount = existingAccountCount
         self.saveResults = saveResults
+    }
+
+    func connectedAccountCount() throws -> Int {
+        existingAccountCount + savedAccounts.count
     }
 
     func save(_ account: ConnectedMailAccount) throws -> MailAccountRepositorySaveResult {
@@ -515,6 +558,10 @@ private final class RecordingMailAccountRepository: MailAccountRepository {
 
 private final class FailingMailAccountRepository: MailAccountRepository {
     let usesMailDomainModels = true
+
+    func connectedAccountCount() throws -> Int {
+        0
+    }
 
     func save(_ account: ConnectedMailAccount) throws -> MailAccountRepositorySaveResult {
         throw AccountConnectionFailure.accountPersistenceFailed

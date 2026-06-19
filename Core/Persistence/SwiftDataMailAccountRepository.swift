@@ -12,6 +12,11 @@ struct SwiftDataMailAccountRepository: @preconcurrency MailAccountRepository {
         self.now = now
     }
 
+    func connectedAccountCount() throws -> Int {
+        let transactionContext = ModelContext(modelContext.container)
+        return try transactionContext.fetch(FetchDescriptor<PersistedMailAccount>()).count
+    }
+
     func save(_ account: ConnectedMailAccount) throws -> MailAccountRepositorySaveResult {
         let transactionContext = ModelContext(modelContext.container)
         let id = account.id.rawValue
