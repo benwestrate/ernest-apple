@@ -1,0 +1,24 @@
+{
+  "to": "test1@localhost",
+  "messages": [
+    {
+      "from": "unicode.sender@example.com",
+      "subject": "Unicode sender check - cafe resume",
+      "headers": {
+        "X-Ask-Ernest-Test": "unicode-sender"
+      },
+      "body": "Body contains unicode-like words rendered as ASCII fallback for parser stability."
+    },
+    {
+      "from": "long-subject@example.com",
+      "subject": "This is a very long subject intended to exercise preview clipping and row layout behavior in future mail sync and UI tests without relying on real inbox data",
+      "body": "Short body with a long subject."
+    },
+    {
+      "from": "html-only-ish@example.com",
+      "subject": "HTML alternative message",
+      "body": "Plain text fallback.",
+      "html": "<html><body><h1>HTML alternative</h1><p>This exercises multipart parsing later.</p></body></html>"
+    }
+  ]
+}

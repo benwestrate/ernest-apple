@@ -1,0 +1,25 @@
+{
+  "to": "test1@localhost",
+  "messages": [
+    {
+      "from": "client@example.com",
+      "subject": "Can you review the proposal today?",
+      "body": "Hi Ben, can you review the proposal and send feedback before 4 PM?"
+    },
+    {
+      "from": "newsletter@example.com",
+      "subject": "Weekly product digest",
+      "body": "This week in product: launches, benchmarks, and long reads."
+    },
+    {
+      "from": "receipts@example.com",
+      "subject": "Your receipt from Northwind",
+      "body": "Receipt total: $42.18. Payment method ending in 4242."
+    },
+    {
+      "from": "teammate@example.com",
+      "subject": "FYI: launch notes are published",
+      "body": "No action needed. The launch notes are now published for the team."
+    }
+  ]
+}

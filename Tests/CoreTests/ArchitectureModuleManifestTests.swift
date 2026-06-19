@@ -23,5 +23,6 @@ final class ArchitectureModuleManifestTests: XCTestCase {
         XCTAssertTrue(manifest.integrationPaths.contains("Integrations/OutlookProvider"))
         XCTAssertTrue(manifest.integrationPaths.contains("Integrations/IMAPProvider"))
         XCTAssertTrue(manifest.testPaths.contains("Tests/CoreTests"))
+        XCTAssertTrue(manifest.testPaths.contains("Tests/IntegrationTests"))
     }
 }

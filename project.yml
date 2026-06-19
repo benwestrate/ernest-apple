@@ -77,6 +77,8 @@ targets:
       - path: Tests/AppShellTests
       - path: Tests/CoreTests
         optional: true
+      - path: Tests/IntegrationTests
+        optional: true
       - path: Tests/OnboardingTests
         optional: true
     dependencies:
@@ -91,6 +93,8 @@ targets:
     sources:
       - path: Tests/AppShellTests
       - path: Tests/CoreTests
+        optional: true
+      - path: Tests/IntegrationTests
         optional: true
       - path: Tests/OnboardingTests
         optional: true

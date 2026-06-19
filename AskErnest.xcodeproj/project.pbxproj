@@ -23,6 +23,7 @@
 		2011D8C006F59E87784AB5D9 /* SwiftDataMailAccountRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3397BE9D697CF14056837C78 /* SwiftDataMailAccountRepository.swift */; };
 		20DFA862A100CCCDB8CCBF92 /* AskErnestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8983D14AE338252525BE70FB /* AskErnestApp.swift */; };
 		287E56CD244FAD19AF5ACC05 /* SecretValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F10620C50162385152A3C2A /* SecretValue.swift */; };
+		2ACEE6A44327DA6091751B35 /* IMAPMailHarnessIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B01E3D1A7D2449AA08E8D832 /* IMAPMailHarnessIntegrationTests.swift */; };
 		2B3826C57A467DF1584120DB /* MailProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADD349A8581F488B2E7AFD7 /* MailProvider.swift */; };
 		2C7E49ED35B6881F4332D79B /* ArchitectureModuleManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298415EC3D04914720B3F325 /* ArchitectureModuleManifest.swift */; };
 		2D9B8F06671F7D402CD36EAA /* GmailOnboardingFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FC9C71A2C407FE74027526 /* GmailOnboardingFlowTests.swift */; };
@@ -37,6 +38,7 @@
 		3ED082FE7BB2D919006FA0D7 /* ProviderMailPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29D3A98AF86A39C9CB1DB5A1 /* ProviderMailPayload.swift */; };
 		3F4AE75F1CAE67D7D07CAF76 /* GmailOnboardingFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B89C832CB39130969CF04DAC /* GmailOnboardingFlow.swift */; };
 		4032DA576903CB8B491A8FDB /* GmailOnboardingFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B89C832CB39130969CF04DAC /* GmailOnboardingFlow.swift */; };
+		41E8FE4C1E2856CEC1DC627F /* IMAPMailHarnessIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B01E3D1A7D2449AA08E8D832 /* IMAPMailHarnessIntegrationTests.swift */; };
 		43827DB10A5A292A2D61B905 /* OnboardingAccountSelectionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C9E72CD6775595B8ED42CB5 /* OnboardingAccountSelectionState.swift */; };
 		45C0B7123A17F0C709261A0F /* SwiftDataMailAccountRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3397BE9D697CF14056837C78 /* SwiftDataMailAccountRepository.swift */; };
 		4CE4465C0220A980F122BCB3 /* ProviderMailNormalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBAF65395077C69CB373911B /* ProviderMailNormalizer.swift */; };
@@ -146,7 +148,7 @@
 		4D19B52403D423C2D4C87688 /* PersistedAuditEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistedAuditEvent.swift; sourceTree = "<group>"; };
 		4F713364B1F50F20ACBE56CF /* PersistedMailAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistedMailAccount.swift; sourceTree = "<group>"; };
 		580A7A02AAC27E78EEFF17F5 /* AskErnestMacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AskErnestMacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		623CB420FE75C16795F02A35 /* AskErnest.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AskErnest.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		623CB420FE75C16795F02A35 /* AskErnest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AskErnest.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		640832DC894E85729D952DEC /* TrustMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrustMetadata.swift; sourceTree = "<group>"; };
 		6450F50E206D4358B0C71AD6 /* ArchitectureModuleManifestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchitectureModuleManifestTests.swift; sourceTree = "<group>"; };
 		6BC1E32C0F12C5742299ACE5 /* AppPlatform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPlatform.swift; sourceTree = "<group>"; };
@@ -161,6 +163,7 @@
 		8F10620C50162385152A3C2A /* SecretValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecretValue.swift; sourceTree = "<group>"; };
 		93F657230A12BC0ADB57E87B /* PersistedMailMessageRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistedMailMessageRecord.swift; sourceTree = "<group>"; };
 		9DDDE3E88D1AFD0CC7F8B2B8 /* MailIdentifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailIdentifiers.swift; sourceTree = "<group>"; };
+		B01E3D1A7D2449AA08E8D832 /* IMAPMailHarnessIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IMAPMailHarnessIntegrationTests.swift; sourceTree = "<group>"; };
 		B1E1C7E07E8D573C28ADF28E /* PersistencePrivacyPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistencePrivacyPolicy.swift; sourceTree = "<group>"; };
 		B89C832CB39130969CF04DAC /* GmailOnboardingFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GmailOnboardingFlow.swift; sourceTree = "<group>"; };
 		BB6675AF7F1A563B2CF923E3 /* AIAgentRuntimeInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIAgentRuntimeInput.swift; sourceTree = "<group>"; };
@@ -266,6 +269,15 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		73A8823F9B4CE16185180A4C /* IntegrationTests */ = {
+			isa = PBXGroup;
+			children = (
+				B01E3D1A7D2449AA08E8D832 /* IMAPMailHarnessIntegrationTests.swift */,
+			);
+			name = IntegrationTests;
+			path = Tests/IntegrationTests;
+			sourceTree = "<group>";
+		};
 		852A1B44682F70DF43517227 /* Architecture */ = {
 			isa = PBXGroup;
 			children = (
@@ -362,6 +374,7 @@
 				EA9D4C5FED16E90B605ECD1F /* CoreTests */,
 				9D42580FF6BEB9DB04DAE839 /* Features */,
 				EB6EB6BBF0D9ACFEBA6A5AE8 /* Integrations */,
+				73A8823F9B4CE16185180A4C /* IntegrationTests */,
 				8CACCA1E711D3FB10A505E54 /* OnboardingTests */,
 				61DCAA67258436E87F26808D /* Products */,
 			);
@@ -545,6 +558,7 @@
 				91FE2B1B2179620ECF13CA17 /* AskErnestAppShellTests.swift in Sources */,
 				7B472A8E5A808C29F7557B58 /* FileManagerSourceScanning.swift in Sources */,
 				9CC1EE29BBBDBB05BE68E9A3 /* GmailOnboardingFlowTests.swift in Sources */,
+				2ACEE6A44327DA6091751B35 /* IMAPMailHarnessIntegrationTests.swift in Sources */,
 				04855C898810AECCFF2B5B1D /* IMAPOnboardingFlowTests.swift in Sources */,
 				D704A34B58B0EEC1BAD96CA5 /* PersistenceFoundationTests.swift in Sources */,
 			);
@@ -560,6 +574,7 @@
 				A7BD2411426F341DA883B7A1 /* AskErnestAppShellTests.swift in Sources */,
 				58D94DBAF4383F9D3286FC2C /* FileManagerSourceScanning.swift in Sources */,
 				2D9B8F06671F7D402CD36EAA /* GmailOnboardingFlowTests.swift in Sources */,
+				41E8FE4C1E2856CEC1DC627F /* IMAPMailHarnessIntegrationTests.swift in Sources */,
 				064553A739F16E88AAD2A01D /* IMAPOnboardingFlowTests.swift in Sources */,
 				926DEDB8122C881064C4AA0F /* PersistenceFoundationTests.swift in Sources */,
 			);
@@ -772,7 +787,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.straight-west.ernest-ios";
+				PRODUCT_BUNDLE_IDENTIFIER = com.askernest.app;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -811,7 +826,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.straight-west.ernest-ios";
+				PRODUCT_BUNDLE_IDENTIFIER = com.askernest.app;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -831,7 +846,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.straight-west.ernest-ios";
+				PRODUCT_BUNDLE_IDENTIFIER = com.askernest.mac;
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -924,7 +939,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.straight-west.ernest-ios";
+				PRODUCT_BUNDLE_IDENTIFIER = com.askernest.mac;
 				SDKROOT = macosx;
 			};
 			name = Debug;

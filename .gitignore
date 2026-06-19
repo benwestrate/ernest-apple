@@ -10,6 +10,8 @@ xcuserdata/
 *.tmp
 *.swp
 tmp-*.png
+__pycache__/
+*.pyc
 
 # Local secrets
 credentials.json
@@ -22,6 +24,7 @@ node_modules/
 
 # Local agent/runtime metadata
 .agents/
+.mail-harness/
 
 # Optional: build artifacts
 build/
