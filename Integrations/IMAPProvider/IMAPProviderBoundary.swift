@@ -1,6 +1,7 @@
 import Foundation
 import CryptoKit
 import Network
+import Security
 
 struct IMAPProviderBoundary: Equatable {
     let provider: MailProvider = .imap
@@ -105,12 +106,57 @@ enum IMAPAuthenticationError: Error, Equatable {
     case unexpectedResponse
 }
 
+struct IMAPTLSConfiguration: Equatable, Sendable {
+    private enum Mode: Equatable, Sendable {
+        case systemTrust
+        case pinnedCertificate(Data)
+    }
+
+    private let mode: Mode
+
+    static let systemTrust = IMAPTLSConfiguration(mode: .systemTrust)
+
+    static func allowPinnedCertificateForLocalHarness(_ certificateDER: Data) -> IMAPTLSConfiguration {
+        IMAPTLSConfiguration(mode: .pinnedCertificate(certificateDER))
+    }
+
+    fileprivate func makeParameters(verificationQueue: DispatchQueue) -> NWParameters {
+        switch mode {
+        case .systemTrust:
+            return .tls
+        case .pinnedCertificate(let certificateDER):
+            let options = NWProtocolTLS.Options()
+            sec_protocol_options_set_verify_block(
+                options.securityProtocolOptions,
+                { _, trust, complete in
+                    complete(Self.trust(trust, containsPinnedCertificate: certificateDER))
+                },
+                verificationQueue
+            )
+            return NWParameters(tls: options)
+        }
+    }
+
+    private static func trust(_ trust: sec_trust_t, containsPinnedCertificate certificateDER: Data) -> Bool {
+        guard let secTrust = sec_trust_copy_ref(trust).takeRetainedValue() as SecTrust?,
+              let certificateChain = SecTrustCopyCertificateChain(secTrust) as? [SecCertificate] else {
+            return false
+        }
+
+        return certificateChain.contains { certificate in
+            (SecCertificateCopyData(certificate) as Data) == certificateDER
+        }
+    }
+}
+
 struct NetworkIMAPAuthenticator: IMAPAuthenticating {
     private static let maximumResponseBytes = 65_536
     private let timeout: TimeInterval
+    private let tlsConfiguration: IMAPTLSConfiguration
 
-    init(timeout: TimeInterval = 10) {
+    init(timeout: TimeInterval = 10, tlsConfiguration: IMAPTLSConfiguration = .systemTrust) {
         self.timeout = timeout
+        self.tlsConfiguration = tlsConfiguration
     }
 
     func authenticate(host: String, port: Int, username: String, password: SecretValue) throws {
@@ -127,9 +173,9 @@ struct NetworkIMAPAuthenticator: IMAPAuthenticating {
             throw IMAPAuthenticationError.invalidCredentials
         }
 
-        let parameters: NWParameters = .tls
-        let connection = NWConnection(host: NWEndpoint.Host(host), port: endpointPort, using: parameters)
         let queue = DispatchQueue(label: "com.askernest.imap-authenticator")
+        let parameters = tlsConfiguration.makeParameters(verificationQueue: queue)
+        let connection = NWConnection(host: NWEndpoint.Host(host), port: endpointPort, using: parameters)
         let ready = DispatchSemaphore(value: 0)
         let completed = DispatchSemaphore(value: 0)
         let box = IMAPAuthenticationBox()

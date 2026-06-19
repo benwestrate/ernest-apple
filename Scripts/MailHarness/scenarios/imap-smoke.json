@@ -1,0 +1,10 @@
+{
+  "to": "test1@localhost",
+  "messages": [
+    {
+      "from": "alex@example.com",
+      "subject": "IMAP smoke test",
+      "body": "This message proves the local GreenMail IMAP harness can receive seeded mail."
+    }
+  ]
+}

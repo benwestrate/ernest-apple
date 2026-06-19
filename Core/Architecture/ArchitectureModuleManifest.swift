@@ -28,7 +28,8 @@ struct ArchitectureModuleManifest: Equatable {
         ],
         testPaths: [
             "Tests/AppShellTests",
-            "Tests/CoreTests"
+            "Tests/CoreTests",
+            "Tests/IntegrationTests"
         ]
     )
 }
