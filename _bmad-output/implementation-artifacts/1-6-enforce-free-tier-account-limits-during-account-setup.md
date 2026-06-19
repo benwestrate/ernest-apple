@@ -1,6 +1,6 @@
 # Story 1.6: Enforce free-tier account limits during account setup
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -29,20 +29,20 @@ so that I understand what is available before upgrading.
 
 ## Tasks / Subtasks
 
-- [ ] Add account-limit evaluation to onboarding/account setup (AC: 1, 3, 4)
-  - [ ] Check current plan/account state before starting a new provider connection.
-  - [ ] Allow first-account setup on free tier without upgrade interruption.
-  - [ ] Keep enforcement consistent across Gmail, Outlook, and IMAP.
-- [ ] Add limit explanation and upgrade entry point (AC: 1, 2)
-  - [ ] Explain the single-account free-tier limit clearly.
-  - [ ] Present the upgrade path without pressure or loss of current account state.
-  - [ ] Allow cancellation back to the safe existing setup state.
-- [ ] Prevent partial second-account states (AC: 2, 4)
-  - [ ] Block provider authorization/credential entry before it can create an ambiguous account.
-  - [ ] Preserve existing connected account data.
-- [ ] Add tests for free-tier account limit enforcement (AC: 1, 2, 3, 4)
-  - [ ] Feature tests for first-account allowed, second-account blocked, upgrade entry, and cancel behavior.
-  - [ ] Tests for provider-independent enforcement.
+- [x] Add account-limit evaluation to onboarding/account setup (AC: 1, 3, 4)
+  - [x] Check current plan/account state before starting a new provider connection.
+  - [x] Allow first-account setup on free tier without upgrade interruption.
+  - [x] Keep enforcement consistent across Gmail, Outlook, and IMAP.
+- [x] Add limit explanation and upgrade entry point (AC: 1, 2)
+  - [x] Explain the single-account free-tier limit clearly.
+  - [x] Present the upgrade path without pressure or loss of current account state.
+  - [x] Allow cancellation back to the safe existing setup state.
+- [x] Prevent partial second-account states (AC: 2, 4)
+  - [x] Block provider authorization/credential entry before it can create an ambiguous account.
+  - [x] Preserve existing connected account data.
+- [x] Add tests for free-tier account limit enforcement (AC: 1, 2, 3, 4)
+  - [x] Feature tests for first-account allowed, second-account blocked, upgrade entry, and cancel behavior.
+  - [x] Tests for provider-independent enforcement.
 
 ## Dev Notes
 
@@ -114,7 +114,26 @@ GPT-5
 
 - Created Story 1.6 as a ready-for-dev implementation artifact.
 - Scoped this to onboarding account-limit enforcement and left broader monetization flows to Epic 6.
+- Added shared free-tier account-limit evaluation through `AccountConnectionLimitPolicy` and repository account counts.
+- Gated Gmail, Outlook, and IMAP onboarding before new second-account provider work starts while preserving same-account reconnect behavior.
+- Added focused tests proving second Gmail, Outlook, and IMAP account attempts are blocked before provider side effects; full iOS test suite passed with 71 tests.
+- Added a blocked-limit onboarding view with clear free-tier limit copy, `View upgrade options`, `Keep current account`, and accessibility labeling; full iOS test suite passed with 72 tests.
+- Added an OAuth partial-state regression test proving a different account returned during reconnect is blocked before additional secret storage or repository save; full iOS test suite passed with 73 tests.
+- Added explicit provider-independent policy coverage for Gmail, Outlook, and IMAP allow/block decisions; full iOS test suite passed with 74 tests.
+- Final iOS simulator and macOS unit-test regressions both passed with 74 tests.
+
+### Change Log
+
+- 2026-06-19: Implemented free-tier single-account enforcement during onboarding and moved story to review.
 
 ### File List
 
 - `_bmad-output/implementation-artifacts/1-6-enforce-free-tier-account-limits-during-account-setup.md`
+- `_bmad-output/implementation-artifacts/sprint-status.yaml`
+- `Core/MailDomain/MailAccountRepository.swift`
+- `Core/Persistence/SwiftDataMailAccountRepository.swift`
+- `Features/Onboarding/GmailOnboardingFlow.swift`
+- `Features/Onboarding/IMAPOnboardingFlow.swift`
+- `Features/Onboarding/OnboardingEntryView.swift`
+- `Tests/OnboardingTests/GmailOnboardingFlowTests.swift`
+- `Tests/OnboardingTests/IMAPOnboardingFlowTests.swift`
