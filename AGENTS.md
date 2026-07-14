@@ -21,6 +21,10 @@ Use standard Swift formatting: four-space indentation, one primary type per file
 
 Tests use XCTest with conditional `@testable import AskErnest` / `AskErnestMac` imports for shared suites. Add focused tests beside related suites under `Tests/`. Keep integration tests gated when they need local services; `IMAPMailHarnessIntegrationTests` requires the mail harness and `ASK_ERNEST_IMAP_HARNESS=1`. Prefer deterministic fixtures and recording fakes over network access in unit tests.
 
+## Task Completion Requirements
+
+Complete every task by launching the app through the Xcode Device hub, running through the affected workflow, and verifying that all acceptance criteria pass. Automated build and test results supplement, but do not replace, this hands-on verification.
+
 ## Commit & Pull Request Guidelines
 
 Recent commits use concise imperative subjects, for example `Add IMAP mail harness` and `Enforce free-tier account limits in onboarding`. Keep commits scoped to one behavior or artifact update. PRs should describe the change, list tests run, link relevant stories or issues, and include screenshots or simulator notes for UI changes. Call out skipped gated tests.
