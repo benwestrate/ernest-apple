@@ -33,6 +33,7 @@ struct RootView: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel(configuration.accessibilityLabel)
         .task {
+            restorePersistedOnboardingCompletion()
             processPendingSecretCleanup()
         }
     }
@@ -175,6 +176,15 @@ struct RootView: View {
 
     private func completeOnboarding() {
         navigationState.completeOnboarding()
+    }
+
+    private func restorePersistedOnboardingCompletion() {
+        guard platform == .phone, navigationState.isOnboarding else {
+            return
+        }
+
+        let hasPersistedAccount = (try? modelContext.fetch(FetchDescriptor<PersistedMailAccount>()))?.isEmpty == false
+        navigationState.restoreOnboardingCompletionIfNeeded(hasPersistedAccount: hasPersistedAccount)
     }
 
     private func processPendingSecretCleanup() {

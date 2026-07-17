@@ -32,6 +32,30 @@ final class AskErnestAppShellTests: XCTestCase {
         XCTAssertFalse(state.isOnboarding)
     }
 
+    func testPersistedAccountRestoresPhoneOnboardingToTriage() {
+        var state = AppNavigationState(initialRoute: .onboarding)
+
+        state.restoreOnboardingCompletionIfNeeded(hasPersistedAccount: true)
+
+        XCTAssertEqual(state.selectedRoute, .triage)
+    }
+
+    func testMissingPersistedAccountKeepsOnboardingRoute() {
+        var state = AppNavigationState(initialRoute: .onboarding)
+
+        state.restoreOnboardingCompletionIfNeeded(hasPersistedAccount: false)
+
+        XCTAssertEqual(state.selectedRoute, .onboarding)
+    }
+
+    func testPersistedAccountDoesNotOverrideAnExplicitRoute() {
+        var state = AppNavigationState(initialRoute: .triage)
+
+        state.restoreOnboardingCompletionIfNeeded(hasPersistedAccount: true)
+
+        XCTAssertEqual(state.selectedRoute, .triage)
+    }
+
     func testPhonePrimaryRoutesExposeLockedTabIdentity() {
         XCTAssertEqual(AppRoute.triage.title, "Triage")
         XCTAssertEqual(AppRoute.triage.systemImage, "tray.full")

@@ -14,4 +14,12 @@ struct AppNavigationState: Equatable {
     mutating func completeOnboarding() {
         selectedRoute = .triage
     }
+
+    mutating func restoreOnboardingCompletionIfNeeded(hasPersistedAccount: Bool) {
+        guard isOnboarding, hasPersistedAccount else {
+            return
+        }
+
+        completeOnboarding()
+    }
 }
