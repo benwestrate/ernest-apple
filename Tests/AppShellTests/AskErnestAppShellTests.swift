@@ -16,7 +16,74 @@ final class AskErnestAppShellTests: XCTestCase {
         XCTAssertEqual(configuration.productName, "Ask Ernest")
         XCTAssertEqual(configuration.initialRoute, .onboarding)
         XCTAssertTrue(configuration.reservedRoutes.contains(.triage))
+        XCTAssertTrue(configuration.reservedRoutes.contains(.search))
+        XCTAssertTrue(configuration.reservedRoutes.contains(.compose))
         XCTAssertTrue(configuration.reservedRoutes.contains(.macWorkspace))
+    }
+
+    func testCompletedOnboardingRoutesToTriageDashboard() {
+        var state = AppNavigationState(initialRoute: .onboarding)
+
+        XCTAssertTrue(state.isOnboarding)
+
+        state.completeOnboarding()
+
+        XCTAssertEqual(state.selectedRoute, .triage)
+        XCTAssertFalse(state.isOnboarding)
+    }
+
+    func testPersistedAccountRestoresPhoneOnboardingToTriage() {
+        var state = AppNavigationState(initialRoute: .onboarding)
+
+        state.restoreOnboardingCompletionIfNeeded(hasPersistedAccount: true)
+
+        XCTAssertEqual(state.selectedRoute, .triage)
+    }
+
+    func testMissingPersistedAccountKeepsOnboardingRoute() {
+        var state = AppNavigationState(initialRoute: .onboarding)
+
+        state.restoreOnboardingCompletionIfNeeded(hasPersistedAccount: false)
+
+        XCTAssertEqual(state.selectedRoute, .onboarding)
+    }
+
+    func testPersistedAccountDoesNotOverrideAnExplicitRoute() {
+        var state = AppNavigationState(initialRoute: .triage)
+
+        state.restoreOnboardingCompletionIfNeeded(hasPersistedAccount: true)
+
+        XCTAssertEqual(state.selectedRoute, .triage)
+    }
+
+    func testPhonePrimaryRoutesExposeLockedTabIdentity() {
+        XCTAssertEqual(AppRoute.triage.title, "Triage")
+        XCTAssertEqual(AppRoute.triage.systemImage, "tray.full")
+        XCTAssertEqual(AppRoute.search.title, "Search")
+        XCTAssertEqual(AppRoute.search.systemImage, "magnifyingglass")
+        XCTAssertEqual(AppRoute.compose.title, "Compose")
+        XCTAssertEqual(AppRoute.compose.systemImage, "square.and.pencil")
+    }
+
+    func testUITestRuntimeRequiresExplicitKnownLaunchScenario() throws {
+        #if DEBUG
+        let defaultConfiguration = AppUITestRuntimeConfiguration.fromArguments([])
+        let unknownConfiguration = AppUITestRuntimeConfiguration.fromArguments([
+            "--ask-ernest-ui-test-scenario=unknown"
+        ])
+        let populatedConfiguration = AppUITestRuntimeConfiguration.fromArguments([
+            "--ask-ernest-ui-test-scenario=completed-onboarding-populated"
+        ])
+
+        XCTAssertNil(defaultConfiguration.scenario)
+        XCTAssertEqual(defaultConfiguration.shellConfiguration.initialRoute, .onboarding)
+        XCTAssertNil(unknownConfiguration.scenario)
+        XCTAssertEqual(unknownConfiguration.shellConfiguration.initialRoute, .onboarding)
+        XCTAssertEqual(populatedConfiguration.scenario, .completedOnboardingPopulated)
+        XCTAssertEqual(populatedConfiguration.shellConfiguration.initialRoute, .triage)
+        #else
+        throw XCTSkip("UI test runtime configuration is debug-only.")
+        #endif
     }
 
     func testPlatformNavigationStylesRespectNativePresentation() {

@@ -13,6 +13,7 @@ final class ArchitectureModuleManifestTests: XCTestCase {
         XCTAssertEqual(manifest.appShellPath, "Apps/AskErnestApp")
         XCTAssertTrue(manifest.featurePaths.contains("Features/Onboarding"))
         XCTAssertTrue(manifest.featurePaths.contains("Features/Agents"))
+        XCTAssertTrue(manifest.featurePaths.contains("Features/TriageDashboard"))
         XCTAssertTrue(manifest.corePaths.contains("Core/MailDomain"))
         XCTAssertTrue(manifest.corePaths.contains("Core/Persistence"))
         XCTAssertTrue(manifest.corePaths.contains("Core/SecurityEncryption"))
@@ -25,5 +26,7 @@ final class ArchitectureModuleManifestTests: XCTestCase {
         XCTAssertTrue(manifest.integrationPaths.contains("Integrations/IMAPProvider"))
         XCTAssertTrue(manifest.testPaths.contains("Tests/CoreTests"))
         XCTAssertTrue(manifest.testPaths.contains("Tests/IntegrationTests"))
+        XCTAssertTrue(manifest.testPaths.contains("Tests/TriageDashboardTests"))
+        XCTAssertTrue(manifest.testPaths.contains("Tests/UITests"))
     }
 }

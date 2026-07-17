@@ -4,16 +4,21 @@ import SwiftData
 struct RootView: View {
     private let configuration: AppShellConfiguration
     private let platform: AppPlatform
+    private let makeTriageDashboardDataSource: () -> any TriageDashboardDataSource
     @Environment(\.modelContext) private var modelContext
-    @State private var selectedRoute: AppRoute
+    @State private var navigationState: AppNavigationState
 
     init(
         configuration: AppShellConfiguration = .initial,
-        platform: AppPlatform = .current
+        platform: AppPlatform = .current,
+        makeTriageDashboardDataSource: @escaping () -> any TriageDashboardDataSource = {
+            EmptyTriageDashboardDataSource()
+        }
     ) {
         self.configuration = configuration
         self.platform = platform
-        _selectedRoute = State(initialValue: configuration.initialRoute)
+        self.makeTriageDashboardDataSource = makeTriageDashboardDataSource
+        _navigationState = State(initialValue: AppNavigationState(initialRoute: configuration.initialRoute))
     }
 
     var body: some View {
@@ -28,18 +33,42 @@ struct RootView: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel(configuration.accessibilityLabel)
         .task {
+            restorePersistedOnboardingCompletion()
             processPendingSecretCleanup()
         }
     }
 
+    @ViewBuilder
     private var phoneShell: some View {
+        if navigationState.isOnboarding {
+            NavigationStack {
+                routeContent(for: .onboarding)
+                    .navigationTitle(configuration.productName)
+                    #if os(iOS)
+                    .navigationBarTitleDisplayMode(.inline)
+                    #endif
+            }
+        } else {
+            TabView(selection: $navigationState.selectedRoute) {
+                phoneTab(for: .triage)
+                phoneTab(for: .search)
+                phoneTab(for: .compose)
+            }
+        }
+    }
+
+    private func phoneTab(for route: AppRoute) -> some View {
         NavigationStack {
-            routeContent(for: selectedRoute)
-                .navigationTitle(configuration.productName)
+            routeContent(for: route)
+                .navigationTitle(route.title)
                 #if os(iOS)
-                .navigationBarTitleDisplayMode(.inline)
+                .navigationBarTitleDisplayMode(.large)
                 #endif
         }
+        .tabItem {
+            Label(route.title, systemImage: route.systemImage)
+        }
+        .tag(route)
     }
 
     private var macShell: some View {
@@ -47,7 +76,7 @@ struct RootView: View {
             List {
                 Section("Ask Ernest") {
                     Button {
-                        selectedRoute = .onboarding
+                        navigationState.selectedRoute = .onboarding
                     } label: {
                         Label("Getting Started", systemImage: "sparkles")
                     }
@@ -55,7 +84,7 @@ struct RootView: View {
 
                 Section("Inbox") {
                     Button {
-                        selectedRoute = .triage
+                        navigationState.selectedRoute = .triage
                     } label: {
                         Label("Triage", systemImage: "checklist")
                     }
@@ -63,7 +92,7 @@ struct RootView: View {
 
                 Section("Workspace") {
                     Button {
-                        selectedRoute = .macWorkspace
+                        navigationState.selectedRoute = .macWorkspace
                     } label: {
                         Label("Workspace", systemImage: "rectangle.split.3x1")
                     }
@@ -74,7 +103,7 @@ struct RootView: View {
         } detail: {
             ZStack(alignment: .topLeading) {
                 detailBackground
-                routeContent(for: selectedRoute)
+                routeContent(for: navigationState.selectedRoute)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }
@@ -115,7 +144,7 @@ struct RootView: View {
 
     private func routeButton(_ title: String, systemImage: String, route: AppRoute) -> some View {
         Button {
-            selectedRoute = route
+            navigationState.selectedRoute = route
         } label: {
             Label(title, systemImage: systemImage)
         }
@@ -149,9 +178,23 @@ struct RootView: View {
                 onOnboardingCompleted: completeOnboarding
             )
         case .triage:
+            if platform == .phone {
+                TriageDashboardView(dataSource: makeTriageDashboardDataSource())
+            } else {
+                PlaceholderRouteView(
+                    title: "Triage",
+                    message: "Your priority inbox will appear here."
+                )
+            }
+        case .search:
             PlaceholderRouteView(
-                title: "Triage",
-                message: "Your priority inbox will appear here."
+                title: "Search",
+                message: "Search is not available yet. Your triaged inbox remains ready when you return."
+            )
+        case .compose:
+            PlaceholderRouteView(
+                title: "Compose",
+                message: "Compose is not available yet. No message will be sent without your action."
             )
         case .macWorkspace:
             PlaceholderRouteView(
@@ -190,7 +233,16 @@ struct RootView: View {
     }
 
     private func completeOnboarding() {
-        selectedRoute = .triage
+        navigationState.completeOnboarding()
+    }
+
+    private func restorePersistedOnboardingCompletion() {
+        guard platform == .phone, navigationState.isOnboarding else {
+            return
+        }
+
+        let hasPersistedAccount = (try? modelContext.fetch(FetchDescriptor<PersistedMailAccount>()))?.isEmpty == false
+        navigationState.restoreOnboardingCompletionIfNeeded(hasPersistedAccount: hasPersistedAccount)
     }
 
     private func processPendingSecretCleanup() {
