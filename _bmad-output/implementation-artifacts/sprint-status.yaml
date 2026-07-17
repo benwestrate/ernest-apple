@@ -50,7 +50,7 @@ development_status:
   1-5-connect-an-outlook-account-during-onboarding: review
   1-6-enforce-free-tier-account-limits-during-account-setup: review
   1-7-accept-suggested-starter-agents-and-finish-onboarding: review
-  1-8-show-the-first-triaged-inbox-on-iphone: ready-for-dev
+  1-8-show-the-first-triaged-inbox-on-iphone: review
   1-9-show-the-triaged-inbox-on-mac-with-native-multi-column-layout: ready-for-dev
   1-10-support-offline-ready-local-inbox-access-and-local-notifications: ready-for-dev
   epic-1-retrospective: optional
