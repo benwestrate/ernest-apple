@@ -497,6 +497,11 @@ final class IMAPOnboardingFlowTests: XCTestCase {
         XCTAssertTrue(source.contains(".keyboardType(.emailAddress)"))
         XCTAssertTrue(source.contains(".textContentType(.emailAddress)"))
         XCTAssertTrue(source.contains(".textContentType(.password)"))
+        XCTAssertTrue(source.contains("@FocusState private var focusedField"))
+        XCTAssertTrue(source.contains(".focused($focusedField, equals: .emailAddress)"))
+        XCTAssertTrue(source.contains(".focused($focusedField, equals: .password)"))
+        XCTAssertTrue(source.contains(".submitLabel(.next)"))
+        XCTAssertTrue(source.contains(".scrollDismissesKeyboard(.interactively)"))
         XCTAssertTrue(source.contains("Label(\"Connect IMAP\", systemImage: \"checkmark.shield\")"))
         XCTAssertTrue(source.contains(".accessibilityLabel(message)"))
     }

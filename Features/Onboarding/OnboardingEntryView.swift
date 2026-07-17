@@ -819,6 +819,14 @@ struct OutlookAuthorizationPresentation: Equatable {
 }
 
 private struct IMAPConnectionFormView: View {
+    private enum FocusedField: Hashable {
+        case emailAddress
+        case incomingServer
+        case port
+        case username
+        case password
+    }
+
     let explanation: String
     @Binding var form: IMAPConnectionForm
     @Binding var portText: String
@@ -826,6 +834,7 @@ private struct IMAPConnectionFormView: View {
     let message: String
     let isSubmitting: Bool
     let onSubmit: () -> Void
+    @FocusState private var focusedField: FocusedField?
 
     private var password: Binding<String> {
         Binding(
@@ -850,24 +859,41 @@ private struct IMAPConnectionFormView: View {
                 .keyboardType(.emailAddress)
                 #endif
                 .textContentType(.emailAddress)
+                .focused($focusedField, equals: .emailAddress)
+                .submitLabel(.next)
+                .onSubmit { focusedField = .incomingServer }
 
             TextField("Incoming mail server", text: $form.incomingServer)
                 #if os(iOS)
                 .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
                 #endif
+                .focused($focusedField, equals: .incomingServer)
+                .submitLabel(.next)
+                .onSubmit { focusedField = .port }
 
             TextField("Port", text: $portText)
                 #if os(iOS)
                 .keyboardType(.numberPad)
                 #endif
+                .focused($focusedField, equals: .port)
+                .submitLabel(.next)
+                .onSubmit { focusedField = .username }
 
             TextField("Username", text: $form.username)
                 #if os(iOS)
                 .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
                 #endif
+                .focused($focusedField, equals: .username)
+                .submitLabel(.next)
+                .onSubmit { focusedField = .password }
 
             SecureField("Password", text: password)
                 .textContentType(.password)
+                .focused($focusedField, equals: .password)
+                .submitLabel(.done)
+                .onSubmit(onSubmit)
 
             Button(action: onSubmit) {
                 Label("Connect IMAP", systemImage: "checkmark.shield")
@@ -883,6 +909,9 @@ private struct IMAPConnectionFormView: View {
             }
         }
         .disabled(isSubmitting)
+        #if os(iOS)
+        .scrollDismissesKeyboard(.interactively)
+        #endif
     }
 
     private var messageColor: Color {
