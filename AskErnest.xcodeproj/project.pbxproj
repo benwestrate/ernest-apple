@@ -223,6 +223,7 @@
 		EBAF65395077C69CB373911B /* ProviderMailNormalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderMailNormalizer.swift; sourceTree = "<group>"; };
 		F2990142DB1DF89F13A4BED4 /* SharedUIBoundary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedUIBoundary.swift; sourceTree = "<group>"; };
 		F30D74E4408097B0004FD774 /* AppUITestRuntimeConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUITestRuntimeConfiguration.swift; sourceTree = "<group>"; };
+		F48C0EF2A476330CA160B56F /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		F9172115404A9707773DF9EE /* AIRuntimeBoundaryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIRuntimeBoundaryTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -297,6 +298,14 @@
 				640832DC894E85729D952DEC /* TrustMetadata.swift */,
 			);
 			path = AuditTrust;
+			sourceTree = "<group>";
+		};
+		366E5AF24B224433ECE91776 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				F48C0EF2A476330CA160B56F /* Base.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		4A60AE973913F1B907A878A7 /* UITests */ = {
@@ -453,6 +462,7 @@
 			children = (
 				8D5AF0D873D718037CA9BD4E /* AppShellTests */,
 				8CE73B8980275C2721EB0016 /* AskErnestApp */,
+				366E5AF24B224433ECE91776 /* Config */,
 				34627167FA3BE072498055FE /* Core */,
 				EA9D4C5FED16E90B605ECD1F /* CoreTests */,
 				9D42580FF6BEB9DB04DAE839 /* Features */,
@@ -624,20 +634,20 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					1D339B0FB47AD82C4AE15EDD = {
-						DevelopmentTeam = YL5352686Y;
+						DevelopmentTeam = "";
 						TestTargetID = A3BD48EB0B1C4E5F066A1943;
 					};
 					981AAA978D54E0540D86FBEB = {
-						DevelopmentTeam = YL5352686Y;
+						DevelopmentTeam = "";
 					};
 					9D4D245CC55356192662294C = {
-						DevelopmentTeam = YL5352686Y;
+						DevelopmentTeam = "";
 					};
 					A3BD48EB0B1C4E5F066A1943 = {
-						DevelopmentTeam = YL5352686Y;
+						DevelopmentTeam = "";
 					};
 					BC39B4B638AC5C00AB45B9A1 = {
-						DevelopmentTeam = YL5352686Y;
+						DevelopmentTeam = "";
 					};
 				};
 			};
@@ -912,8 +922,9 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = YL5352686Y;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -932,6 +943,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -961,11 +973,11 @@
 		};
 		30531AA98D8EF9A5FD1A3E87 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F48C0EF2A476330CA160B56F /* Base.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = NO;
-				GMAIL_OAUTH_CLIENT_ID = "";
 				GMAIL_OAUTH_REDIRECT_SCHEME = com.askernest.oauth.gmail;
 				GMAIL_OAUTH_REDIRECT_URI = "com.askernest.oauth.gmail:/oauth2redirect/google";
 				INFOPLIST_FILE = Config/AskErnestInfo.plist;
@@ -1003,11 +1015,11 @@
 		};
 		6F2CEB136EFD666F2D7D66AE /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F48C0EF2A476330CA160B56F /* Base.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = NO;
-				GMAIL_OAUTH_CLIENT_ID = "";
 				GMAIL_OAUTH_REDIRECT_SCHEME = com.askernest.oauth.gmail;
 				GMAIL_OAUTH_REDIRECT_URI = "com.askernest.oauth.gmail:/oauth2redirect/google";
 				INFOPLIST_FILE = Config/AskErnestInfo.plist;
@@ -1028,11 +1040,11 @@
 		};
 		86E6A4B0E6E6A4B623434754 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F48C0EF2A476330CA160B56F /* Base.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				GMAIL_OAUTH_CLIENT_ID = "";
 				GMAIL_OAUTH_REDIRECT_SCHEME = com.askernest.oauth.gmail;
 				GMAIL_OAUTH_REDIRECT_URI = "com.askernest.oauth.gmail:/oauth2redirect/google";
 				INFOPLIST_FILE = Config/AskErnestMacInfo.plist;
@@ -1082,8 +1094,9 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = YL5352686Y;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -1096,6 +1109,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1124,11 +1138,11 @@
 		};
 		D11566769DD7352AE88B1CC0 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F48C0EF2A476330CA160B56F /* Base.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				GMAIL_OAUTH_CLIENT_ID = "";
 				GMAIL_OAUTH_REDIRECT_SCHEME = com.askernest.oauth.gmail;
 				GMAIL_OAUTH_REDIRECT_URI = "com.askernest.oauth.gmail:/oauth2redirect/google";
 				INFOPLIST_FILE = Config/AskErnestMacInfo.plist;

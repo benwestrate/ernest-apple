@@ -16,14 +16,24 @@ __pycache__/
 # Local secrets
 credentials.json
 token.json
-client_*.plist
-Config/LocalSecrets*.xcconfig
+/client_*.plist
+/client_secret_*.json
+/GoogleService-Info.plist
+/Config/client_*.plist
+/Config/client_secret_*.json
+/Config/GoogleService-Info.plist
+/Config/LocalSecrets*.xcconfig
+!/Config/LocalSecrets.example.xcconfig
 
 # Dependency directories
 node_modules/
 
 # Local agent/runtime metadata
-.agents/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/bmad-linear/
+!.agents/skills/bmad-linear/**
 .mail-harness/
 
 # Optional: build artifacts

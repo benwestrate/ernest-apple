@@ -21,6 +21,7 @@ struct OnboardingEntryView: View {
     @State private var isSubmittingOutlookConnection = false
     @State private var isSubmittingStarterAgentSetup = false
     @State private var submissionTask: Task<Void, Never>?
+    @State private var submissionID: UUID?
     @State private var starterAgentFlow: StarterAgentSetupFlow?
 
     init(
@@ -91,6 +92,7 @@ struct OnboardingEntryView: View {
         .onDisappear {
             submissionTask?.cancel()
             submissionTask = nil
+            submissionID = nil
             isSubmittingIMAPConnection = false
             isSubmittingGmailConnection = false
             isSubmittingOutlookConnection = false
@@ -210,7 +212,7 @@ struct OnboardingEntryView: View {
     }
 
     private func submitIMAPConnection() {
-        guard isSubmittingIMAPConnection == false else {
+        guard submissionTask == nil else {
             return
         }
 
@@ -220,11 +222,16 @@ struct OnboardingEntryView: View {
         let submittedPort = Int(submittedPortText.trimmingCharacters(in: .whitespacesAndNewlines))
         submittedForm.port = submittedPort ?? 0
         let startingFlow = flow ?? makeIMAPOnboardingFlow()
+        let taskID = UUID()
+        submissionID = taskID
 
         submissionTask = Task {
             defer {
-                isSubmittingIMAPConnection = false
-                submissionTask = nil
+                if submissionID == taskID {
+                    isSubmittingIMAPConnection = false
+                    submissionTask = nil
+                    submissionID = nil
+                }
             }
             var submittedFlow = startingFlow
             await submittedFlow.submitFromUserInterface(form: submittedForm)
@@ -250,17 +257,22 @@ struct OnboardingEntryView: View {
     }
 
     private func submitGmailAuthorization() {
-        guard isSubmittingGmailConnection == false else {
+        guard submissionTask == nil else {
             return
         }
 
         isSubmittingGmailConnection = true
         let startingFlow = gmailFlow ?? makeGmailOnboardingFlow()
+        let taskID = UUID()
+        submissionID = taskID
 
         submissionTask = Task {
             defer {
-                isSubmittingGmailConnection = false
-                submissionTask = nil
+                if submissionID == taskID {
+                    isSubmittingGmailConnection = false
+                    submissionTask = nil
+                    submissionID = nil
+                }
             }
             var submittedFlow = startingFlow
             await submittedFlow.authorizeFromUserInterface()
@@ -272,17 +284,22 @@ struct OnboardingEntryView: View {
     }
 
     private func submitOutlookAuthorization() {
-        guard isSubmittingOutlookConnection == false else {
+        guard submissionTask == nil else {
             return
         }
 
         isSubmittingOutlookConnection = true
         let startingFlow = outlookFlow ?? makeOutlookOnboardingFlow()
+        let taskID = UUID()
+        submissionID = taskID
 
         submissionTask = Task {
             defer {
-                isSubmittingOutlookConnection = false
-                submissionTask = nil
+                if submissionID == taskID {
+                    isSubmittingOutlookConnection = false
+                    submissionTask = nil
+                    submissionID = nil
+                }
             }
             var submittedFlow = startingFlow
             await submittedFlow.authorizeFromUserInterface()

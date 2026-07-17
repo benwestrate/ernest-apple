@@ -59,21 +59,21 @@ Epic 6 remains valid, but Story 6.2 should consume a concrete entitlement capabi
 
 Stories requiring direct updates:
 
-- `_bmad-output/implementation-artifacts/1-2-establish-local-app-architecture-foundation.md`
-- `_bmad-output/implementation-artifacts/2-4-quick-recategorization-and-correction.md`
+- [BEN-5](https://linear.app/ernest-app/issue/BEN-5/12-establish-a-trustworthy-local-app-foundation)
+- [BEN-17](https://linear.app/ernest-app/issue/BEN-17/24-reclassify-a-miscategorized-email-and-confirm-the-correction)
 - `_bmad-output/planning-artifacts/prd.md`
 
 New enabling artifact proposed:
 
-- `_bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md`
+- [Trust, AI, and Entitlement Boundaries](https://linear.app/ernest-app/document/trust-ai-and-entitlement-boundaries-5b570692c640)
 
 Stories that should reference the new contract artifact before implementation:
 
-- `_bmad-output/implementation-artifacts/2-4-quick-recategorization-and-correction.md`
-- `_bmad-output/implementation-artifacts/4-2-correction-learning-signals.md`
-- `_bmad-output/implementation-artifacts/4-3-audit-log-timeline.md`
-- `_bmad-output/implementation-artifacts/5-6-model-selection-and-remote-dependency-clarity.md`
-- `_bmad-output/implementation-artifacts/6-2-enforce-free-tier-capability-limits.md`
+- [BEN-17](https://linear.app/ernest-app/issue/BEN-17/24-reclassify-a-miscategorized-email-and-confirm-the-correction)
+- [BEN-26](https://linear.app/ernest-app/issue/BEN-26/42-turn-user-corrections-into-structured-learning-signals)
+- [BEN-25](https://linear.app/ernest-app/issue/BEN-25/43-review-a-timeline-of-ai-and-user-directed-actions)
+- [BEN-35](https://linear.app/ernest-app/issue/BEN-35/56-choose-ai-models-per-workflow-and-understand-when-remote-ai-is)
+- [BEN-38](https://linear.app/ernest-app/issue/BEN-38/62-enforce-free-tier-limits-on-agents-tools-and-advanced-ai-capability)
 
 ### Artifact Conflicts
 
@@ -133,7 +133,7 @@ Not needed. The proposed contract artifact is an implementation-enabling documen
 
 ### Proposal 1: Reframe Story 1.2 Around User Value
 
-**Artifact:** `_bmad-output/implementation-artifacts/1-2-establish-local-app-architecture-foundation.md`  
+**Artifact:** [BEN-5](https://linear.app/ernest-app/issue/BEN-5/12-establish-a-trustworthy-local-app-foundation)
 **Sections:** Story, Acceptance Criteria, Story Intent
 
 **OLD**
@@ -164,7 +164,7 @@ This keeps necessary greenfield foundation work while making the story express u
 
 ### Proposal 2: Narrow Story 2.4 to Immediate Recategorization
 
-**Artifact:** `_bmad-output/implementation-artifacts/2-4-quick-recategorization-and-correction.md`  
+**Artifact:** [BEN-17](https://linear.app/ernest-app/issue/BEN-17/24-reclassify-a-miscategorized-email-and-confirm-the-correction)
 **Sections:** Story, Acceptance Criteria, Tasks, Relevant Requirements, Testing Requirements
 
 **OLD**
@@ -213,7 +213,7 @@ Epic 2 should own immediate triage usability. Epic 4 should own structured learn
 
 ### Proposal 3: Add Trust, AI, and Entitlement Contract Artifact
 
-**New Artifact:** `_bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md`
+**New Artifact:** [Trust, AI, and Entitlement Boundaries](https://linear.app/ernest-app/document/trust-ai-and-entitlement-boundaries-5b570692c640)
 
 **Purpose**
 
@@ -278,11 +278,11 @@ Define:
 
 **Affected Stories**
 
-- `_bmad-output/implementation-artifacts/2-4-quick-recategorization-and-correction.md`
-- `_bmad-output/implementation-artifacts/4-2-correction-learning-signals.md`
-- `_bmad-output/implementation-artifacts/4-3-audit-log-timeline.md`
-- `_bmad-output/implementation-artifacts/5-6-model-selection-and-remote-dependency-clarity.md`
-- `_bmad-output/implementation-artifacts/6-2-enforce-free-tier-capability-limits.md`
+- [BEN-17](https://linear.app/ernest-app/issue/BEN-17/24-reclassify-a-miscategorized-email-and-confirm-the-correction)
+- [BEN-26](https://linear.app/ernest-app/issue/BEN-26/42-turn-user-corrections-into-structured-learning-signals)
+- [BEN-25](https://linear.app/ernest-app/issue/BEN-25/43-review-a-timeline-of-ai-and-user-directed-actions)
+- [BEN-35](https://linear.app/ernest-app/issue/BEN-35/56-choose-ai-models-per-workflow-and-understand-when-remote-ai-is)
+- [BEN-38](https://linear.app/ernest-app/issue/BEN-38/62-enforce-free-tier-limits-on-agents-tools-and-advanced-ai-capability)
 
 **Rationale**
 
@@ -357,7 +357,7 @@ The course correction is successful when:
 | 3. Artifact Conflict and Impact Analysis | Done | PRD, stories, and contract detail affected. |
 | 4. Path Forward Evaluation | Done | Direct Adjustment selected. |
 | 5. Sprint Change Proposal Components | Done | Proposal drafted with four approved edit proposals. |
-| 6. Final Review and Handoff | Done | Ben approved the proposal for implementation. No `sprint-status.yaml` file was present, so no sprint-status update was required. |
+| 6. Final Review and Handoff | Done | Ben approved the proposal for implementation. Linear is now authoritative for sprint state and requires a current cycle. |
 
 ## 7. Approval and Routing
 
@@ -378,10 +378,10 @@ The course correction is successful when:
 **Applied Artifacts:**
 
 - `_bmad-output/planning-artifacts/prd.md`
-- `_bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md`
-- `_bmad-output/implementation-artifacts/1-2-establish-local-app-architecture-foundation.md`
-- `_bmad-output/implementation-artifacts/2-4-quick-recategorization-and-correction.md`
-- `_bmad-output/implementation-artifacts/4-2-correction-learning-signals.md`
-- `_bmad-output/implementation-artifacts/4-3-audit-log-timeline.md`
-- `_bmad-output/implementation-artifacts/5-6-model-selection-and-remote-dependency-clarity.md`
-- `_bmad-output/implementation-artifacts/6-2-enforce-free-tier-capability-limits.md`
+- [Trust, AI, and Entitlement Boundaries](https://linear.app/ernest-app/document/trust-ai-and-entitlement-boundaries-5b570692c640)
+- [BEN-5](https://linear.app/ernest-app/issue/BEN-5/12-establish-a-trustworthy-local-app-foundation)
+- [BEN-17](https://linear.app/ernest-app/issue/BEN-17/24-reclassify-a-miscategorized-email-and-confirm-the-correction)
+- [BEN-26](https://linear.app/ernest-app/issue/BEN-26/42-turn-user-corrections-into-structured-learning-signals)
+- [BEN-25](https://linear.app/ernest-app/issue/BEN-25/43-review-a-timeline-of-ai-and-user-directed-actions)
+- [BEN-35](https://linear.app/ernest-app/issue/BEN-35/56-choose-ai-models-per-workflow-and-understand-when-remote-ai-is)
+- [BEN-38](https://linear.app/ernest-app/issue/BEN-38/62-enforce-free-tier-limits-on-agents-tools-and-advanced-ai-capability)

@@ -21,6 +21,10 @@ Use standard Swift formatting: four-space indentation, one primary type per file
 
 Tests use XCTest with conditional `@testable import AskErnest` / `AskErnestMac` imports for shared suites. Add focused tests beside related suites under `Tests/`. Keep integration tests gated when they need local services; `IMAPMailHarnessIntegrationTests` requires the mail harness and `ASK_ERNEST_IMAP_HARNESS=1`. Prefer deterministic fixtures and recording fakes over network access in unit tests.
 
+## BMAD Work Tracking
+
+Whenever any `bmad-*` skill reads or changes epics, stories, sprint state, reviews, deferred work, quick-dev specs, or retrospectives, also load and follow `.agents/skills/bmad-linear/SKILL.md` in full. Linear is authoritative for implementation tracking; never create or update `_bmad-output/implementation-artifacts`, `planning-artifacts/epics.md`, or `sprint-status.yaml`. PRDs, architecture, UX, research, readiness reports, and repository context remain Git-backed Markdown. If the BMAD workflow and the Linear contract disagree about implementation artifact storage, the Linear contract wins.
+
 ## Task Completion Requirements
 
 Complete every task by launching the app through the Xcode Device hub, running through the affected workflow, and verifying that all acceptance criteria pass. Automated build and test results supplement, but do not replace, this hands-on verification.

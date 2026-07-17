@@ -9,7 +9,7 @@ stepsCompleted:
 filesIncluded:
   prd: /Users/ben/.codex/worktrees/4dbc/ios/_bmad-output/planning-artifacts/prd.md
   architecture: /Users/ben/.codex/worktrees/4dbc/ios/_bmad-output/planning-artifacts/architecture.md
-  epics: /Users/ben/.codex/worktrees/4dbc/ios/_bmad-output/planning-artifacts/epics.md
+  epics: https://linear.app/ernest-app/project/ask-ernest-0810e2847d0a
   ux: /Users/ben/.codex/worktrees/4dbc/ios/_bmad-output/planning-artifacts/ux-design-specification.md
 ---
 # Implementation Readiness Assessment Report
@@ -26,7 +26,7 @@ filesIncluded:
 - `/Users/ben/.codex/worktrees/4dbc/ios/_bmad-output/planning-artifacts/architecture.md` (26,428 bytes, modified 2026-05-13 17:11:06 CDT)
 
 ### Epics & Stories
-- `/Users/ben/.codex/worktrees/4dbc/ios/_bmad-output/planning-artifacts/epics.md` (47,892 bytes, modified 2026-05-13 19:44:23 CDT)
+- `https://linear.app/ernest-app/project/ask-ernest-0810e2847d0a` (47,892 bytes, modified 2026-05-13 19:44:23 CDT)
 
 ### UX
 - `/Users/ben/.codex/worktrees/4dbc/ios/_bmad-output/planning-artifacts/ux-design-specification.md` (33,696 bytes, modified 2026-05-13 19:44:23 CDT)
@@ -327,9 +327,9 @@ Found: `/Users/ben/.codex/worktrees/4dbc/ios/_bmad-output/planning-artifacts/ux-
 
 ### Review Scope
 
-- Master epics file reviewed: `/Users/ben/.codex/worktrees/4dbc/ios/_bmad-output/planning-artifacts/epics.md`
-- Ready-for-dev story artifacts reviewed: 38 story files under `/Users/ben/.codex/worktrees/4dbc/ios/_bmad-output/implementation-artifacts/`
-- Enabling contract artifact reviewed: `/Users/ben/.codex/worktrees/4dbc/ios/_bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md`
+- Epic definitions reviewed: six milestones in the [Ask Ernest Linear project](https://linear.app/ernest-app/project/ask-ernest-0810e2847d0a)
+- Ready-for-dev stories reviewed: 38 BMAD-keyed issues in the [Ask Ernest Linear project](https://linear.app/ernest-app/project/ask-ernest-0810e2847d0a)
+- Enabling contract reviewed: [Trust, AI, and Entitlement Boundaries](https://linear.app/ernest-app/document/trust-ai-and-entitlement-boundaries-5b570692c640)
 
 ### Epic Structure Validation
 
@@ -395,7 +395,7 @@ READY
 ### Recommended Next Steps
 
 1. Proceed to Sprint Planning (`SP`) to sequence the ready-for-dev stories into the implementation plan.
-2. Treat `_bmad-output/implementation-artifacts/0-1-trust-ai-entitlement-contracts.md` as an implementation reference/prerequisite for dependent trust, AI, and entitlement stories.
+2. Treat [Trust, AI, and Entitlement Boundaries](https://linear.app/ernest-app/document/trust-ai-and-entitlement-boundaries-5b570692c640) as an implementation reference/prerequisite for dependent trust, AI, and entitlement stories.
 3. Preserve the corrected category vocabulary during sprint planning: fixed Email GPS categories are Your Name / For You, To Respond, Review, Responded, Waiting On, Receipts / Financials, and Newsletters; user-defined/custom agents are a separate agent area.
 
 ### Final Note

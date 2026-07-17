@@ -29,9 +29,10 @@ enum ProviderAuthorizationFailure: Error, Equatable, Sendable {
 
     var isRetryable: Bool {
         switch self {
-        case .cancelled, .denied, .networkUnavailable, .providerUnavailable, .authorizationFailed:
+        case .cancelled, .denied, .networkUnavailable, .providerUnavailable, .authorizationFailed,
+             .secureStorageUnavailable, .accountPersistenceFailed:
             return true
-        case .configurationUnavailable, .secureStorageUnavailable, .accountPersistenceFailed:
+        case .configurationUnavailable:
             return false
         }
     }

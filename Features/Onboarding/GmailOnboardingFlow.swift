@@ -36,6 +36,7 @@ struct GmailOnboardingFlow {
     private let secretStore: SecureSecretStoring
     private let secretCleanupScheduler: SecretCleanupScheduling
     private let secretCleanupFallbackScheduler: SecretCleanupScheduling
+    private let emergencySecretCleanupScheduler: SecretCleanupScheduling
     private let accountLimitPolicy: AccountConnectionLimitPolicy
 
     private(set) var state: OnboardingGmailConnectionState = .idle
@@ -49,6 +50,7 @@ struct GmailOnboardingFlow {
         secretStore: SecureSecretStoring,
         secretCleanupScheduler: SecretCleanupScheduling = NoopSecretCleanupScheduler(),
         secretCleanupFallbackScheduler: SecretCleanupScheduling = FileBackedSecretCleanupFallback(),
+        emergencySecretCleanupScheduler: SecretCleanupScheduling = FileBackedSecretCleanupFallback(),
         accountLimitPolicy: AccountConnectionLimitPolicy = AccountConnectionLimitPolicy()
     ) {
         self.authorizationService = authorizationService
@@ -56,6 +58,7 @@ struct GmailOnboardingFlow {
         self.secretStore = secretStore
         self.secretCleanupScheduler = secretCleanupScheduler
         self.secretCleanupFallbackScheduler = secretCleanupFallbackScheduler
+        self.emergencySecretCleanupScheduler = emergencySecretCleanupScheduler
         self.accountLimitPolicy = accountLimitPolicy
     }
 
@@ -95,16 +98,27 @@ struct GmailOnboardingFlow {
             let authorizationService = authorizationService
             let result = try await authorizationService.authorize(ProviderAuthorizationRequest(provider: .gmail))
             try Task.checkCancellation()
+            guard result.connectedAccount.provider == .gmail else {
+                throw ProviderAuthorizationFailure.authorizationFailed
+            }
             guard try applyAccountLimitGate(for: .gmail, reconnectAccountID: result.connectedAccount.id) else {
                 return
             }
 
             let secretReference = try secretStore.store(result.credential, for: result.connectedAccount.id)
             do {
+                try secretCleanupFallbackScheduler.schedule(secretReference)
+                deferredSecretCleanupReferences.append(secretReference)
+            } catch {
+                try? secretStore.delete(secretReference)
+                throw ProviderAuthorizationFailure.secureStorageUnavailable
+            }
+            do {
                 try Task.checkCancellation()
             } catch {
                 do {
                     try secretStore.delete(secretReference)
+                    cancelDeferredSecretCleanup(secretReference)
                 } catch {
                     do {
                         try deferSecretCleanup(secretReference)
@@ -122,6 +136,7 @@ struct GmailOnboardingFlow {
             } catch {
                 do {
                     try secretStore.delete(secretReference)
+                    cancelDeferredSecretCleanup(secretReference)
                 } catch {
                     do {
                         try deferSecretCleanup(secretReference)
@@ -177,17 +192,17 @@ struct GmailOnboardingFlow {
         if deferredSecretCleanupReferences.contains(reference) {
             return
         }
-        deferredSecretCleanupReferences.append(reference)
         do {
             try secretCleanupScheduler.schedule(reference)
         } catch {
-            deferredSecretCleanupSchedulingFailures.append(reference)
             do {
                 try secretCleanupFallbackScheduler.schedule(reference)
             } catch {
-                try FileBackedSecretCleanupFallback().schedule(reference)
+                try emergencySecretCleanupScheduler.schedule(reference)
             }
+            deferredSecretCleanupSchedulingFailures.append(reference)
         }
+        deferredSecretCleanupReferences.append(reference)
     }
 
     private mutating func cancelDeferredSecretCleanup(_ reference: StoredSecretReference) {

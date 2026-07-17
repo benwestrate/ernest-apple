@@ -9,7 +9,7 @@ stepsCompleted:
 filesIncluded:
   prd: /Users/ben/Developer/repos/ernest-worktrees/ios/_bmad-output/planning-artifacts/prd.md
   architecture: /Users/ben/Developer/repos/ernest-worktrees/ios/_bmad-output/planning-artifacts/architecture.md
-  epics: /Users/ben/Developer/repos/ernest-worktrees/ios/_bmad-output/planning-artifacts/epics.md
+  epics: https://linear.app/ernest-app/project/ask-ernest-0810e2847d0a
   ux: /Users/ben/Developer/repos/ernest-worktrees/ios/_bmad-output/planning-artifacts/ux-design-specification.md
 ---
 # Implementation Readiness Assessment Report
@@ -26,7 +26,7 @@ filesIncluded:
 - `/Users/ben/Developer/repos/ernest-worktrees/ios/_bmad-output/planning-artifacts/architecture.md`
 
 ### Epics & Stories
-- `/Users/ben/Developer/repos/ernest-worktrees/ios/_bmad-output/planning-artifacts/epics.md`
+- `https://linear.app/ernest-app/project/ask-ernest-0810e2847d0a`
 
 ### UX
 - `/Users/ben/Developer/repos/ernest-worktrees/ios/_bmad-output/planning-artifacts/ux-design-specification.md`

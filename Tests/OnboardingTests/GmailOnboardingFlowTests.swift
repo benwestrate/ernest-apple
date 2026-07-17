@@ -123,6 +123,11 @@ final class GmailOnboardingFlowTests: XCTestCase {
         XCTAssertEqual(presentation.messageAccessibilityLabel, message)
     }
 
+    func testStorageAndPersistenceFailuresRemainRetryableWhenCopyOffersRetry() {
+        XCTAssertTrue(ProviderAuthorizationFailure.secureStorageUnavailable.isRetryable)
+        XCTAssertTrue(ProviderAuthorizationFailure.accountPersistenceFailed.isRetryable)
+    }
+
     func testOutlookAuthorizationPresentationKeepsRetryAffordanceAccessibleAfterRetryableFailure() {
         let message = ProviderAuthorizationFailure.networkUnavailable.userFacingMessage(for: .outlook)
         let presentation = OutlookAuthorizationPresentation(
@@ -156,6 +161,23 @@ final class GmailOnboardingFlowTests: XCTestCase {
         XCTAssertEqual(flow.state, .connected(.gmailFixture))
         XCTAssertEqual(flow.connectedAccounts, [.gmailFixture])
         XCTAssertEqual(flow.userFacingMessage, "Gmail account connected.")
+    }
+
+    @MainActor
+    func testGmailFlowRejectsMismatchedProviderBeforeSecretStorage() async {
+        let repository = RecordingMailAccountRepository()
+        let secretStore = RecordingSecureSecretStore()
+        var flow = GmailOnboardingFlow(
+            authorizationService: RecordingProviderAuthorizationService(result: .success(.outlookFixture)),
+            accountRepository: repository,
+            secretStore: secretStore
+        )
+
+        await flow.authorizeFromUserInterface()
+
+        XCTAssertEqual(flow.state, .failed(.authorizationFailed))
+        XCTAssertEqual(secretStore.storedSecrets, [])
+        XCTAssertEqual(repository.savedAccounts, [])
     }
 
     @MainActor

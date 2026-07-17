@@ -1,0 +1,9 @@
+interface:
+  display_name: "BMAD Linear"
+  short_description: "Track BMAD implementation work in Linear"
+  default_prompt: "Use $bmad-linear to manage this BMAD implementation workflow through Linear."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "linear"
+      description: "Read and update BMAD projects, milestones, issues, documents, cycles, and comments in Linear"

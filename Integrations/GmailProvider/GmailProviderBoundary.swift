@@ -172,6 +172,9 @@ final class SystemGmailAuthorizer: GmailAuthorizing, @unchecked Sendable {
         let userInfo = try await fetchUserInfo(accessToken: token.accessToken)
         let grantedScopes = token.scope.split(separator: " ").map(String.init)
         guard token.refreshToken?.isEmpty == false,
+              userInfo.emailVerified,
+              userInfo.subject.isEmpty == false,
+              userInfo.email.isEmpty == false,
               request.scopes.allSatisfy({ gmailGrantedScopes(grantedScopes, satisfy: $0) }) else {
             throw ProviderAuthorizationFailure.authorizationFailed
         }
@@ -320,8 +323,7 @@ final class SystemGmailAuthorizer: GmailAuthorizing, @unchecked Sendable {
     }
 
     private static func formEncode(_ value: String) -> String {
-        var allowed = CharacterSet.urlQueryAllowed
-        allowed.remove(charactersIn: "&+=?")
+        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-._~"))
         return value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value
     }
 }
@@ -421,11 +423,13 @@ private struct GmailOAuthTokenResponse: Codable, Equatable {
 private struct GmailOAuthUserInfo: Decodable {
     let subject: String
     let email: String
+    let emailVerified: Bool
     let name: String?
 
     enum CodingKeys: String, CodingKey {
         case subject = "sub"
         case email
+        case emailVerified = "email_verified"
         case name
     }
 }
@@ -473,7 +477,8 @@ private final class OAuthAuthorizationSessionRunner: NSObject, ASWebAuthenticati
     private var session: ASWebAuthenticationSession?
 
     func open(authorizationURL: URL, callbackScheme: String) async throws -> URL {
-        try await withCheckedThrowingContinuation { continuation in
+        try Task.checkCancellation()
+        return try await withCheckedThrowingContinuation { continuation in
             let completionHandler = OAuthAuthorizationSessionCompletion.make { [weak self] result in
                 Task { @MainActor in
                     self?.session = nil
