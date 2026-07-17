@@ -1,0 +1,5 @@
+// Safe defaults shared by generated app targets.
+GMAIL_OAUTH_CLIENT_ID =
+
+// 1Password mounts this optional local file. It must never be committed.
+#include? "LocalSecrets.xcconfig"

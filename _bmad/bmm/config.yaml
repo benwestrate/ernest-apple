@@ -6,8 +6,16 @@
 project_name: ios
 user_skill_level: intermediate
 planning_artifacts: "{project-root}/_bmad-output/planning-artifacts"
-implementation_artifacts: "{project-root}/_bmad-output/implementation-artifacts"
 project_knowledge: "{project-root}/docs"
+
+implementation_tracking: linear
+linear_workspace_slug: ernest-app
+linear_team_name: Ben Westrate
+linear_team_id: fb90a60a-6211-4b28-b5de-345ae4f5d476
+linear_project_name: Ask Ernest
+linear_project_id: 3a9b8f0c-f75d-460f-949c-e3d9226ce839
+linear_required_label: BMAD
+linear_current_cycle_required: true
 
 # Core Configuration Values
 user_name: Ben

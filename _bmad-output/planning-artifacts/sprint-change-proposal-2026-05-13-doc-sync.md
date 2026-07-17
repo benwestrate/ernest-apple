@@ -20,7 +20,7 @@ routedTo: Developer agent
 
 ## 1. Issue Summary
 
-The latest implementation readiness run marked the project `NEEDS WORK` because a small set of planning and story-note artifacts still contain stale wording after the prior approved course correction. The canonical PRD and canonical ready-for-dev story files are corrected, but `epics.md`, the UX specification, and two story notes still reference older category vocabulary or older story summaries.
+The latest implementation readiness run marked the project `NEEDS WORK` because a small set of planning and story-note artifacts still contain stale wording after the prior approved course correction. The canonical PRD and canonical Linear stories are corrected, but the Linear epic definitions, the UX specification, and two story descriptions still reference older category vocabulary or older story summaries.
 
 This is not a scope change, architecture change, or MVP reset. It is a source-of-truth synchronization cleanup so implementers do not see conflicting guidance.
 
@@ -30,8 +30,8 @@ This is not a scope change, architecture change, or MVP reset. It is a source-of
 
 No epic scope changes are required. The epic sequence, story set, and FR coverage remain valid.
 
-- Epic 1 remains valid. Only the inline Story 1.2 summary in `epics.md` needs to match the canonical story file.
-- Epic 2 remains valid. Only the inline Story 2.4 summary in `epics.md` needs to match the canonical story file.
+- Epic 1 remains valid. Only the inline Story 1.2 summary in the [Ask Ernest Linear project](https://linear.app/ernest-app/project/ask-ernest-0810e2847d0a) needs to match [BEN-5](https://linear.app/ernest-app/issue/BEN-5/12-establish-a-trustworthy-local-app-foundation).
+- Epic 2 remains valid. Only the inline Story 2.4 summary in the [Ask Ernest Linear project](https://linear.app/ernest-app/project/ask-ernest-0810e2847d0a) needs to match [BEN-17](https://linear.app/ernest-app/issue/BEN-17/24-reclassify-a-miscategorized-email-and-confirm-the-correction).
 - Epic 4 remains the owner of correction-learning and audit semantics.
 - Epic 5 and Epic 6 are unaffected.
 
@@ -39,8 +39,8 @@ No epic scope changes are required. The epic sequence, story set, and FR coverag
 
 No new stories are required and no story should be removed. Two story-note files need wording updates:
 
-- `_bmad-output/implementation-artifacts/2-1-triage-dashboard-and-category-summary.md`
-- `_bmad-output/implementation-artifacts/2-5-priority-first-triage-pass.md`
+- [BEN-16](https://linear.app/ernest-app/issue/BEN-16/21-show-the-triage-dashboard-and-category-summary-on-iphone-and-mac)
+- [BEN-18](https://linear.app/ernest-app/issue/BEN-18/25-move-through-priority-email-first-in-a-focused-triage-flow)
 
 ### Artifact Conflicts
 
@@ -48,7 +48,7 @@ No new stories are required and no story should be removed. Two story-note files
 
 **Architecture:** No change required. Architecture remains compatible with the corrected vocabulary.
 
-**Epics:** Update stale UX and story-summary wording in `_bmad-output/planning-artifacts/epics.md`.
+**Epics:** Update stale UX and story-summary wording in [Ask Ernest Linear project](https://linear.app/ernest-app/project/ask-ernest-0810e2847d0a).
 
 **UX Design:** Update stale transferable-pattern and navigation wording in `_bmad-output/planning-artifacts/ux-design-specification.md`.
 
@@ -66,9 +66,9 @@ Rollback is not useful because no implemented code exists to revert. MVP review 
 
 ## 4. Detailed Change Proposals
 
-### Proposal 1: Update `epics.md` UX-DR3
+### Proposal 1: Update the Linear epic UX-DR3
 
-**File:** `_bmad-output/planning-artifacts/epics.md`  
+**File:** [Ask Ernest Linear project](https://linear.app/ernest-app/project/ask-ernest-0810e2847d0a)
 **Section:** UX Design Requirements
 
 OLD:
@@ -85,9 +85,9 @@ UX-DR3: Implement the canonical top-level v1 Email GPS categories as Your Name /
 
 Rationale: `Other Agents` is a placeholder/user-defined agent area, not a fixed Email GPS category.
 
-### Proposal 2: Update `epics.md` Story 2.4 summary
+### Proposal 2: Update the Linear Story 2.4 summary
 
-**File:** `_bmad-output/planning-artifacts/epics.md`  
+**File:** [Ask Ernest Linear project](https://linear.app/ernest-app/project/ask-ernest-0810e2847d0a)
 **Section:** Story 2.4
 
 OLD:
@@ -104,9 +104,9 @@ So that I can fix visible triage mistakes immediately and keep my inbox organize
 
 Rationale: Story 2.4 should not claim correction-learning behavior that belongs to Epic 4.
 
-### Proposal 3: Update `epics.md` Story 1.2 summary
+### Proposal 3: Update the Linear Story 1.2 summary
 
-**File:** `_bmad-output/planning-artifacts/epics.md`  
+**File:** [Ask Ernest Linear project](https://linear.app/ernest-app/project/ask-ernest-0810e2847d0a)
 **Section:** Story 1.2
 
 OLD:
@@ -167,7 +167,7 @@ Rationale: The navigation can include a user-defined agent area, but it should n
 
 ### Proposal 6: Update Story 2.1 UX guardrail
 
-**File:** `_bmad-output/implementation-artifacts/2-1-triage-dashboard-and-category-summary.md`  
+**File:** [BEN-16](https://linear.app/ernest-app/issue/BEN-16/21-show-the-triage-dashboard-and-category-summary-on-iphone-and-mac)
 **Section:** UX Guardrails
 
 OLD:
@@ -186,7 +186,7 @@ Rationale: Story 2.1 drives the dashboard category implementation and must use t
 
 ### Proposal 7: Update Story 2.5 relevant requirement note
 
-**File:** `_bmad-output/implementation-artifacts/2-5-priority-first-triage-pass.md`  
+**File:** [BEN-18](https://linear.app/ernest-app/issue/BEN-18/25-move-through-priority-email-first-in-a-focused-triage-flow)
 **Section:** Relevant Requirements
 
 OLD:
@@ -219,6 +219,6 @@ Deliverables:
 Success criteria:
 
 - No remaining `Other Agents` references that treat it as a fixed top-level Email GPS category.
-- No remaining Story 1.2 developer-facing summary in `epics.md`.
+- No remaining Story 1.2 developer-facing summary in the Linear epic definitions.
 - No remaining Story 2.4 summary claiming Ernest learned from the immediate correction.
 - No remaining Today / Waiting On / Needs Reply / FYI transferable-pattern guidance.

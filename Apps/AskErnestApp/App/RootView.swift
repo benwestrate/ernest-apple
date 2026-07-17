@@ -45,14 +45,72 @@ struct RootView: View {
     private var macShell: some View {
         NavigationSplitView {
             List {
-                routeButton(configuration.productName, systemImage: "tray.full", route: .onboarding)
-                routeButton("Triage", systemImage: "checklist", route: .triage)
-                routeButton("Workspace", systemImage: "rectangle.split.3x1", route: .macWorkspace)
+                Section("Ask Ernest") {
+                    Button {
+                        selectedRoute = .onboarding
+                    } label: {
+                        Label("Getting Started", systemImage: "sparkles")
+                    }
+                }
+
+                Section("Inbox") {
+                    Button {
+                        selectedRoute = .triage
+                    } label: {
+                        Label("Triage", systemImage: "checklist")
+                    }
+                }
+
+                Section("Workspace") {
+                    Button {
+                        selectedRoute = .macWorkspace
+                    } label: {
+                        Label("Workspace", systemImage: "rectangle.split.3x1")
+                    }
+                }
             }
+            .listStyle(.sidebar)
             .navigationTitle(configuration.productName)
         } detail: {
-            routeContent(for: selectedRoute)
+            ZStack(alignment: .topLeading) {
+                detailBackground
+                routeContent(for: selectedRoute)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            }
         }
+        .toolbar {
+            ToolbarItemGroup(placement: .automatic) {
+                Button {
+                    // Compose action
+                } label: {
+                    Label("Compose", systemImage: "square.and.pencil")
+                }
+
+                Button {
+                    // Refresh action
+                } label: {
+                    Label("Refresh", systemImage: "arrow.clockwise")
+                }
+            }
+
+            ToolbarItem(placement: .automatic) {
+                TextField("Search", text: .constant(""))
+                    .frame(minWidth: 160)
+            }
+        }
+    }
+
+    private var detailBackground: some View {
+        #if os(iOS)
+        Color(uiColor: .systemBackground)
+            .ignoresSafeArea()
+        #elseif os(macOS)
+        Color(nsColor: .windowBackgroundColor)
+            .ignoresSafeArea()
+        #else
+        Color.clear
+            .ignoresSafeArea()
+        #endif
     }
 
     private func routeButton(_ title: String, systemImage: String, route: AppRoute) -> some View {
