@@ -1,6 +1,6 @@
 # Story 1.8: Show the first triaged inbox on iPhone
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -33,20 +33,20 @@ so that I can immediately see what matters.
 
 ## Tasks / Subtasks
 
-- [ ] Route completed iPhone onboarding to the triage dashboard (AC: 1, 4)
-  - [ ] Make the triage dashboard the first post-onboarding destination on iPhone.
-  - [ ] Preserve global access to Search and Compose.
-- [ ] Build first-use grouped category summary on iPhone (AC: 1, 2, 3)
-  - [ ] Render canonical v1 categories in the locked grouped-summary direction.
-  - [ ] Include category identity, count, and preview information.
-  - [ ] Visually emphasize the highest-priority category.
-- [ ] Implement first-use empty/loading states (AC: 5)
-  - [ ] Use calm loading or empty states while mail/category data is preparing.
-  - [ ] Avoid broken or ambiguous first-inbox presentation.
-- [ ] Add tests for iPhone first inbox (AC: 1, 2, 3, 4, 5)
-  - [ ] UI tests for post-onboarding routing.
-  - [ ] Feature tests for category ordering, row content, and priority emphasis.
-  - [ ] Accessibility checks for row labels and touch targets.
+- [x] Route completed iPhone onboarding to the triage dashboard (AC: 1, 4)
+  - [x] Make the triage dashboard the first post-onboarding destination on iPhone.
+  - [x] Preserve global access to Search and Compose.
+- [x] Build first-use grouped category summary on iPhone (AC: 1, 2, 3)
+  - [x] Render canonical v1 categories in the locked grouped-summary direction.
+  - [x] Include category identity, count, and preview information.
+  - [x] Visually emphasize the highest-priority category.
+- [x] Implement first-use empty/loading states (AC: 5)
+  - [x] Use calm loading or empty states while mail/category data is preparing.
+  - [x] Avoid broken or ambiguous first-inbox presentation.
+- [x] Add tests for iPhone first inbox (AC: 1, 2, 3, 4, 5)
+  - [x] UI tests for post-onboarding routing.
+  - [x] Feature tests for category ordering, row content, and priority emphasis.
+  - [x] Accessibility checks for row labels and touch targets.
 
 ## Dev Notes
 
@@ -113,12 +113,45 @@ GPT-5
 ### Debug Log References
 
 - Split from inline Epic 1 content in `_bmad-output/planning-artifacts/epics.md`.
+- Baseline: iOS and macOS suites each passed 88 tests with the gated IMAP harness test skipped.
+- Routing task: focused app-shell tests passed 14 tests; full iOS and macOS suites each passed 90 tests with the gated IMAP harness test skipped.
+- Grouped-summary task: focused dashboard/architecture tests passed 5 tests; full iOS and macOS suites each passed 94 tests with the gated IMAP harness test skipped.
+- Edge-state task: focused dashboard tests passed 8 tests; full iOS and macOS suites each passed 98 tests with the gated IMAP harness test skipped.
+- Test-coverage task: focused UI tests passed 2 tests; final iOS suite passed 99 unit tests and 2 UI tests, and final macOS suite passed 99 tests. The gated IMAP harness test was skipped in both unit suites.
+- Relaunch recovery: focused app-shell tests passed 18 tests; final iOS and macOS suites each passed 102 tests with the gated IMAP harness test skipped.
 
 ### Completion Notes List
 
 - Created Story 1.8 as a ready-for-dev implementation artifact.
 - Explicitly limited this story to first-use iPhone triage arrival.
+- Routed completed iPhone onboarding into a native Triage/Search/Compose tab shell while retaining the existing Mac sidebar.
+- Added provider-agnostic category summaries, canonical Email GPS ordering, newest-three preview normalization, and a Things-style grouped iPhone list with explicit priority emphasis.
+- Added static loading skeletons, an honest empty dashboard that retains all categories, sanitized retryable failure handling, and explicit VoiceOver summary text.
+- Added debug-only deterministic empty and populated launch scenarios plus an iOS UI-test target covering post-onboarding routing, global tabs, category content, priority semantics, empty-state copy, accessibility labels, and minimum row sizing.
+- Hardened the IMAP onboarding form with explicit focus state, Return-key field chaining, and interactive keyboard dismissal; focused onboarding tests and both complete platform suites remain green.
+- Restored completed phone onboarding from the persisted SwiftData mail account so relaunching the app returns to Triage without changing the persistence schema or Mac navigation.
 
 ### File List
 
 - `_bmad-output/implementation-artifacts/1-8-show-first-triaged-inbox-on-iphone.md`
+- `_bmad-output/implementation-artifacts/sprint-status.yaml`
+- `Apps/AskErnestApp/App/Navigation/AppNavigationState.swift`
+- `Apps/AskErnestApp/App/Navigation/AppRoute.swift`
+- `Apps/AskErnestApp/App/Navigation/AppShellConfiguration.swift`
+- `Apps/AskErnestApp/App/AppUITestRuntimeConfiguration.swift`
+- `Apps/AskErnestApp/App/AskErnestApp.swift`
+- `Apps/AskErnestApp/App/RootView.swift`
+- `Features/TriageDashboard/TriageDashboardView.swift`
+- `Features/TriageDashboard/GroupedCategorySummaryRow.swift`
+- `Features/TriageDashboard/TriageDashboardDataSource.swift`
+- `Features/TriageDashboard/TriageDashboardModel.swift`
+- `Features/TriageDashboard/TriageDashboardModels.swift`
+- `Features/Onboarding/OnboardingEntryView.swift`
+- `Tests/AppShellTests/AskErnestAppShellTests.swift`
+- `Tests/CoreTests/ArchitectureModuleManifestTests.swift`
+- `Tests/OnboardingTests/IMAPOnboardingFlowTests.swift`
+- `Tests/TriageDashboardTests/TriageDashboardTests.swift`
+- `Tests/UITests/AskErnestFirstInboxUITests.swift`
+- `Core/Architecture/ArchitectureModuleManifest.swift`
+- `project.yml`
+- `AskErnest.xcodeproj/project.pbxproj`

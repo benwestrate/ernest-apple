@@ -7,7 +7,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    DEVELOPMENT_TEAM: ""
+    DEVELOPMENT_TEAM: YL5352686Y
 targets:
   AskErnest:
     type: application
@@ -100,6 +100,8 @@ targets:
         optional: true
       - path: Tests/OnboardingTests
         optional: true
+      - path: Tests/TriageDashboardTests
+        optional: true
     dependencies:
       - target: AskErnest
     settings:
@@ -117,9 +119,22 @@ targets:
         optional: true
       - path: Tests/OnboardingTests
         optional: true
+      - path: Tests/TriageDashboardTests
+        optional: true
     dependencies:
       - target: AskErnestMac
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.askernest.mac.tests
+        GENERATE_INFOPLIST_FILE: YES
+  AskErnestUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests/UITests
+    dependencies:
+      - target: AskErnest
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.askernest.app.uitests
         GENERATE_INFOPLIST_FILE: YES

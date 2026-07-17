@@ -10,7 +10,7 @@ struct AppShellConfiguration: Equatable {
     static let initial = AppShellConfiguration(
         productName: "Ask Ernest",
         initialRoute: .onboarding,
-        reservedRoutes: [.triage, .macWorkspace],
+        reservedRoutes: [.triage, .search, .compose, .macWorkspace],
         accessibilityLabel: "Ask Ernest app shell",
         allowsMotionDependentNavigation: false
     )

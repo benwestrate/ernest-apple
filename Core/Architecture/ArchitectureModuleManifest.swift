@@ -11,7 +11,8 @@ struct ArchitectureModuleManifest: Equatable {
         appShellPath: "Apps/AskErnestApp",
         featurePaths: [
             "Features/Onboarding",
-            "Features/Agents"
+            "Features/Agents",
+            "Features/TriageDashboard"
         ],
         corePaths: [
             "Core/MailDomain",
@@ -30,7 +31,9 @@ struct ArchitectureModuleManifest: Equatable {
         testPaths: [
             "Tests/AppShellTests",
             "Tests/CoreTests",
-            "Tests/IntegrationTests"
+            "Tests/IntegrationTests",
+            "Tests/TriageDashboardTests",
+            "Tests/UITests"
         ]
     )
 }
